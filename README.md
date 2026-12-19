@@ -28,3 +28,7 @@ python3 verify_proofs.py --audit-only
 ## Research methodology
 
 The authors used Generalised Superintelligence’s Discovery Engine, a model-agnostic AI research system, to develop the mathematical arguments, conduct computational experiments, formalize proofs in Lean and prepare the manuscripts. The research was conducted from 14 to 18 December 2026. The authors take full responsibility for the results and all claims made in these papers.
+
+## License
+
+The original work in this repository, including the papers, Lean proofs and verification code, is licensed under the [Apache License, Version 2.0](LICENSE).
