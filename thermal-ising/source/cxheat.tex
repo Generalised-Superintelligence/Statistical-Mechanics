@@ -1,0 +1,72 @@
+\hd{Temperature derivatives and latent heat}
+\tagline{Corollary.}
+Let $d(E)=d_0(E)-d_1(E)$ and $d=d(E^\dagger)\ne0$ in \eqref{count}. For some $a>0$,
+\begin{equation}
+ z_\infty'(\beta)=-E^\dagger d\,e^{-\beta E^\dagger}
+                  \big(1+O(e^{-a\beta})\big). \label{zprime}
+\end{equation}
+In particular the slope of the transition line has the sign of $d$ at sufficiently small $T>0$.
+
+An exponential bound on a remainder gives no control of its derivative. We compare the finite sums at two inverse temperatures. The comparison will have an error proportional to the lengths of the increments, so it survives division by their difference.
+
+\subh{The cost of replacing an occupancy by its activity}
+Keep the fixed cutoff $N$ of Section 6, increasing it until the derivative tail of Section 5 is also $O_N(e^{-\beta(E_{\rm cut}+a_0)})$ for some $a_0>0$. Write $x$ for inverse temperature and $z_x=z_N(x)$. The preceding comparison gives $|z_x|=O_N(e^{-xA})$. In a box with exterior $q\in\calP_i$, let $I_\gamma$ mark the presence of a fully decorated outermost hull. Its activity is
+\[
+ w_\gamma=\exp(-x E_\gamma+z_x G_\gamma),\qquad
+ G_\gamma=\sum_{j\in F_\gamma}(g_j-i),\qquad |G_\gamma|\le C_N .
+\]
+Put $L=(1-\theta)A$. Deletion bounds $\E_x I_\gamma$ by $C_N e^{-xL}$ and $\E_x I_\gamma I_\lambda$ by $C_N e^{-2xL}$ for distinct objects. Write $U_{\gamma\lambda}$ for their pair energy, set to zero for incompatible objects. Reinserting $\gamma$ gives
+\[
+ \E_x I_\gamma=w_\gamma\,\E_x\!\left[
+   \one_{\rm free}\exp\Big(-x\sum_\lambda U_{\gamma\lambda}I_\lambda\Big)\right].
+\]
+The event requires every incompatible object, including $\gamma$, to be absent. Its complement has probability $O_N(e^{-xL})$. On the event, the absolute interaction sum is at most $\theta E_\gamma$. Also $\sum_\lambda|U_{\gamma\lambda}|\le C_N$ uniformly. Using $|e^v-1|\le |v|e^{|v|}$, the occupancy bound, and then the estimate on $z_x$, gives
+\[
+ \big|\E_x I_\gamma-e^{-xE_\gamma}\big|
+ \le C_N(1+x)e^{-2xL}.
+\]
+Fix $R>E_{\rm cut}$ smaller than $2L$ and smaller than any omitted level at this cutoff. Per site, the expected pair energy and the error in replacing the individual occupancies in the energy sum by the listed activities are $O_N(e^{-xR})$. All these estimates hold before the volume limit.
+
+\hd{A comparison at two temperatures}
+Set
+\[
+ F_i(x)=\sum_{E\le E_{\rm cut}}d_i(E)e^{-xE},\qquad
+ Q_i(x)=\PP_N(x)-i z_x ,
+\]
+where $\PP_N(x)$ is the common pressure at the root. Subtracting $i z_x$ removes the reference weight. For $y$ near $x$, Jensen's inequality bounds the change of this log sum below by the expected change of the log weight in the ensemble at $x$. The energy multiplier is $x-y$. The change in the exchange term costs at most $C_N|z_y-z_x|e^{-xL}$ per site. For each listed activity, convexity gives
+\[
+ (x-y)E e^{-xE}\ \ge\ e^{-xE}-e^{-(2x-y)E}.
+\]
+Averaging over the anchors and taking the volume limit yields
+\[
+ Q_i(y)-Q_i(x)\ \ge\ F_i(x)-F_i(2x-y)
+       -C_N\big(|y-x|e^{-xR}+|z_y-z_x|e^{-xL}\big).
+\]
+Use orbit zero from $x$ to $y$ and orbit one from $y$ to $x$. Adding cancels the common pressure and bounds $z_y-z_x$ below. Interchanging the roles of the orbits bounds it above. Divide by $y-x>0$ and let $y$ decrease to $x$ to get
+\[
+ \big|z_N'(x)-(F_0'-F_1')(x)\big|
+       \le C_N\big(e^{-xR}+e^{-xL}|z_N'(x)|\big).
+\]
+Since $F_i'=O_N(e^{-xA})$, absorption first gives $z_N'=O_N(e^{-xA})$. Substitution gives an error of order $e^{-xR}$ since $R<2L\le L+A$. Restoring the cutoff tails in the value and the derivative gives, for some $a_1>0$,
+\begin{equation}
+ \binom{z_\infty}{z_\infty'}=
+ \sum_{E\le E_{\rm cut}}\binom{1}{-E} d(E)e^{-\beta E}
+        +O(e^{-\beta(E_{\rm cut}+a_1)}).
+ \label{twoseries}
+\end{equation}
+The first unequal coefficient gives \eqref{zprime}.
+
+\subh{The energy difference of the two phases}
+Let $\delta e$ and $\delta b$ be the differences of the mean energy at $J_{\rm coex}$ and of the mean exchange signal, each averaged over period cells. Subtract the lower-signal phase from the higher one. Apply the supporting-plane argument of Appendix G to the kernel of exponent $p$. The argument uses only summability of the row, periodicity of the laws and the strictly separated signals. It gives
+\[
+ \delta e+(J_{\rm coex}-J_0)\delta b=z_\infty'(\beta)\delta b/\dv .
+\]
+Equivalently, the left side is the energy difference evaluated at $J_0$ in the two coexisting states. Since $\delta b=\dv+O(e^{-a\beta})$, we obtain, after decreasing $a$ if necessary,
+\begin{equation}
+ \delta e=-T J_{\rm coex}'(T)\,\delta b
+ =-(E^\dagger+T)d\,e^{-E^\dagger/T}
+        \big(1+O(e^{-a/T})\big).
+ \label{heat}
+\end{equation}
+At the corresponding \emph{fixed} exchange, the two negative energies support the pressure as a function of $\beta$ by conditional Jensen, as in \eqref{support}. Its derivative jump is at least $|\delta e|$, strictly positive for sufficiently small $T>0$. This singularity belongs to the infinite-volume pressure. \hfill$\square$
+\par

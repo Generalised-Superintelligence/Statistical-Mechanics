@@ -1,0 +1,28 @@
+\sectionpage{4. Checkerboards}{4 \quad The entire checkerboard sequence}
+We anchor at $(\pi,\pi)$. Write $b(t)=\theta_t(\pi)$ with $\theta_t(k)=\sum_{n\in\Z}e^{-tn^2}\cos(nk)$ and $\dd\omega(t)=t^{a-1}\dd t/\Gamma(a)$. The long-range part of \eqref{fourier} is
+\[
+ \tfrac12\int_0^\infty(\theta_t(\theta)\theta_t(\phi)-1)\,\dd\omega(t).
+\]
+Jacobi's product \cite{DLMF} gives
+\[
+ \theta_t(k)=b(t)\prod_{j\ge1}\left[1+
+ \frac{2e^{-(2j-1)t}}{(1-e^{-(2j-1)t})^2}(1+\cos k)\right],
+ \qquad b(t)>0.
+\]
+Thus $\theta_t(k)-b(t)\ge b'(t)(1+\cos k)$, since the linear coefficient is the angular second derivative at $\pi$, equal to $b'(t)$. Set
+\[
+ \gamma=\tfrac18\int b'(t)^2\dd\omega(t),\qquad
+ P=s_{00}+s_{10}+s_{01}+s_{11}.
+\]
+Subtract the two restrictions with one argument $\pi$ and restore the value at $(\pi,\pi)$. The remaining product has the lower bound just given, and $\E P^2$ has multiplier $4(1+\cos\theta)(1+\cos\phi)$. In terms of the two $K^-$ line energies and the N\'eel energy $e_{\Ne}$ this gives
+\[
+ e_{J,0}\ \ge\ e_{\Ne}+\sum_{i=1}^2(\mathcal F_i^- -F_1^-)+\gamma\E P^2.
+\]
+
+\subh{One site cannot take both line gains for free}
+Write $g=F_1^--\min_hF_h^-$, including the constant. At a site call a direction active if the site has a same-sign neighbour in that direction, either way. Inactivity means $H=1$. The line lemma bounds the expected gain on that axis by $g$ times its activity probability. On a square the number of corners where both incident edges connect equal spins is $P^2/4$, as the three sign splits show. A site active in both directions has at least one such corner, so its probability is at most $\E P^2/4$ by stationarity. Hence
+\[
+ e_{J,0}\ge e_{\Ne}-g+(\gamma-g/4)\E P^2 .
+\]
+For $J\le\Jst$, the gain increases to $\eps=2(\Jst-D_1^-)$. Below we prove $4\gamma>\eps$. The claimed patterns attain the bound. Equality forces $P=0$ on every square almost surely. Multiplying spins by $(-1)^{x+y}$ now gives a sign array with zero mixed first difference. Such an array is $a(x)+b(y)$, so at most one summand varies, since two nonconstant summands give at least three values. The line equality from Section 3 selects precisely the stated checkerboards or the limiting stripe. The uniformity within each orbit follows by stationarity. In particular $s_1>\Jst$, since otherwise stripe two would tie or improve on the sole phase at $\Jst$.
+\par

@@ -1,0 +1,161 @@
+\section{Which boundaries have a second coefficient?}\label{a:roughsec}
+The surface term can fail even when the normal is continuous. We give a criterion and show why corners alone do not predict failure. The argument first extends the theorem to an averaged regularity condition, then dispenses with any rate assumption on one of the two sets.
+
+Let $D$ be a bounded open set with one-sided Lipschitz boundary. Use finitely many rigidly moved graph charts $s<g(y)$, $y\in\RR^{d-1}$, with surface Jacobian $J(y)=\sqrt{1+|\nabla g(y)|^2}$, and upward unit normal $(-\nabla g,1)/J$ almost everywhere. Write $(H_\tau)$ if, on compact subpatches $U$ of the chart bases, for some $0<\tau\le1$ and all sufficiently small $w$,
+\begin{equation}\label{a:grad}
+ \int_U |\nabla g(y+w)-\nabla g(y)|\,\dd y\le C_U |w|^\tau .
+\end{equation}
+It suffices to have one such atlas. For $L\ge1$ define
+\[
+ T_{D,L}(u)=\int_{1/L}^\infty
+       \frac{D_D(t,u)-t\1_{\{t<1\}}V_D(u)}{t^2}\,\dd t ,
+ \qquad D_D(t,u)=|D\setminus (D-tu)|.
+\]
+Here $D_D$ denotes the translation deficit from Section~\ref{sec:area-boxes}. For a Lipschitz boundary all normal integrals use the almost-everywhere normal.
+
+\begin{theorem}\label{a:rough}
+Suppose $A,\Gamma$ are bounded open sets with one-sided Lipschitz boundaries and $\Gamma$ satisfies $(H_\tau)$. For every fixed $\alpha>0$ the following statements hold.
+\begin{enumerate}
+\item Equation~\eqref{a:general} holds with $T_A$ replaced by $T_{A,L}$ and error $o(1)$. The finite limit of $L^{1-d}S_\alpha(LA)-\mathcal D b_\alpha\log L$ exists if and only if
+\begin{equation}\label{a:iff}
+ \mathfrak E_\Gamma(A):=
+ \int_{\partial\Gamma}\!\int_0^1
+   \frac{t V_A(\nu_p)-D_A(t,\nu_p)}{t^2}\,\dd t\,\ds_p <\infty .
+\end{equation}
+If finite, it is the constant in \eqref{a:general}, with $T_A$ understood almost everywhere for the indicated integral. Otherwise the normalized remainder tends to $-\infty$.
+\item If $A$ also satisfies $(H_{\tau'})$ for some $\tau'>0$, equation~\eqref{a:general} holds as written, with a positive power gain. In particular the chord formula~\eqref{a:convex} holds for every pair of bounded open convex bodies with nonempty interiors, including polytopes.
+\end{enumerate}
+One can interchange $A$ and $\Gamma$ throughout by Fourier duality.
+\end{theorem}
+
+\begin{proof}
+We give the modifications to the smooth proof. For Lipschitz boundaries the local area in balls of radius $u$ is $O(u^{d-1})$ for small $u$, and the volume of the boundary layer of thickness $u$ is $O(u)$. Both follow by the finite graph cover. In particular the cube bound in \eqref{a:schatten} and all rescaled perimeter and layer estimates in Section~\ref{sec:area-boxes} remain valid. On a chart satisfying \eqref{a:grad}, integration along segments and Fubini give
+\begin{equation}\label{a:avtaylor}
+ \int_U |g(y+w)-g(y)-\nabla g(y)\cdot w|\,\dd y
+     \le C_U |w|^{1+\tau}.
+\end{equation}
+Here segments stay in a larger compact subpatch and a Lipschitz function is absolutely continuous on lines, with the directional derivative formula almost everywhere on almost every parallel line.
+
+\paragraph{Averaged tangent comparison in momentum space.}
+Choose a smooth ambient partition equal in sum to one near the boundary, subordinate to graph cylinders with compactly contained supports. Away from this neighbourhood the plane-wave integral in \eqref{a:planes} is negligible by the commutator bound. On one patch write
+\[
+ k=(y,g(y)+t/r),\qquad p=(y,g(y)),\qquad r\,\dd k=\dd y\,\dd t .
+\]
+Distance to the boundary on the support is bounded below by a positive multiple of $|t|/r$, by the graph Lipschitz bound and the margin to the chart edges. Thus the commutator still decays rapidly in $|t|$. In the tangent comparison use the half-space projection with normal $\nu_p$ and parameter $t/J(y)$. In particular both symbols at frequency zero give $\1_{\{t<0\}}$ almost everywhere.
+
+For $|\xi|\le r^\theta$, $|t|\le r^\eta$, $0<\eta<\theta<1$, the shifted point is in the same graph cylinder for large $r$ on the patch under consideration. For fixed $y,\xi$ the original and tangent conditions on $t$ have thresholds
+\[
+ r[g(y+\xi'/r)-g(y)]-\xi_d,\qquad
+ \nabla g(y)\cdot\xi'-\xi_d .
+\]
+Consequently the measure of the disagreement in $(y,t,\xi)$ on this range is at most $C r^{-\tau+\theta(d+1+\tau)}$, by \eqref{a:avtaylor}. The inputs to the changed projections may depend on $y,t$. Their Fourier transforms are bounded uniformly by $C D_z^m$ by support and \eqref{a:regular}. Plancherel and Cauchy--Schwarz in $y,t$ now bound the integral of the low-frequency $L^2$ errors by
+\[
+ C D_z^m r^{(\eta-\tau+\theta(d+1+\tau))/2}.
+\]
+The high-frequency bound integrated over the same $y,t$ costs $C D_z^m r^{\eta-\theta\sigma}$. Take $\theta=\tau/[2(d+1+\tau)]$ and $\eta=\theta\sigma/4$. Both errors have a power gain. All remaining factors in the resolvent telescope have polynomial bounds in $D_z$. In the limiting expression the replacement of a partition weight at $k$ by its value at $p$ costs $O(D_z^m/r)$ by rapid decay, which also permits extending the $t$ integral to the line. Finally $\dd y\,\dd t=\ds_p\,\dd(t/J(y))$ at fixed $y$ in the iterated integral. This proves \eqref{a:flattrace} with some $\kappa>0$. The line trace and functional reduction are unchanged.
+
+\paragraph{Spatial localization without a rate.}
+Fix a dyadic $r$. Use the same type of smooth partition in a boundary neighbourhood of the unscaled $A$. In a chart use centers
+\[
+ z=L(y,g(y))+t e_d,\qquad L^{1-d}\dd z=\dd y\,\dd t,
+ \qquad |t|\le C_A r.
+\]
+In these coordinates the bulk indicator is $\1_{\{t<0\}}$. At almost every $y$ the graph is differentiable, so the window masks converge in measure to the tangent masks with signed normal offset $t/J(y)$. The boxes retain their original orientation in physical coordinates. For fixed $r$ the continuity and domination in \eqref{eq:area-box-cr} apply. The change $t\mapsto t/J(y)$ and summation of the weights give exactly \eqref{eq:area-box-tangent}. The uniform dyadic bound \eqref{eq:area-box-uniform} gives \eqref{eq:area-box-remainder} for any such $A$.
+
+If $A$ satisfies $(H_{\tau'})$, the same comparison is quantitative. For a window displacement $w$ of length $O(r)$ measured in the rigid chart axes, the two masks disagree on a $t$ interval of length at most
+\[
+ L|g(y+w'/L)-g(y)-\nabla g(y)\cdot w'/L|.
+\]
+Integration in $y,w$ bounds the integral in $y,t$ of the mask difference in volume by $C r^{d+1}(r/L)^{\tau'}$. Using the exponent $\rho$ of Section~\ref{a:remainder}, Jensen's inequality on a chart strip of measure $O(r)$ gives a normalized error $O(r(r/L)^{\tau'\rho})$ after the box factor $r^{-d}$. The partition weight error is $O(r^2/L)$ and is absorbed. The balance with $r^{-\delta}$ gives a power $\tau'\rho\delta/(1+\tau'\rho+\delta)$.
+
+\paragraph{Translation deficits and calibration.}
+For a set $D$ satisfying $(H_\tau)$, use the partition on the points lost when translating by $hu$, with $h>0$ small and $|u|=1$. On a vertical line the lost interval has length
+\[
+ \big(h u_d-[g(y+hu')-g(y)]\big)_+ .
+\]
+Evaluating the partition weight on the graph costs $O(h^2)$ after integration. Applying \eqref{a:avtaylor} and the Lipschitz bound of the positive part gives
+\[
+ D_D(h,u)=h\int_{\partial D}(u\cdot n)_+\,\dd S+O(h^{1+\tau})
+          =hV_D(u)+O(h^{1+\tau})
+\]
+uniformly, using flux balance. Thus $T_D$ is continuous and $T_{D,L}-T_D=O(L^{-\tau})$.
+
+To identify $c_\Gamma$ in this class, take a spatial ellipsoid and exchange the sets as in Theorem~\ref{a:both}. In the exchanged problem the momentum ellipsoid has the original slab calibration and the spatial set $\Gamma$ satisfies the spatial estimates just proved. The same thin ellipsoids therefore give $c_\Gamma=C_\Gamma$ in every direction. Finally the exact rescaling in \eqref{eq:area-r-deficit} gives the formula with $T_{A,L}$. For any Lipschitz $A$, $D_A(t,u)\le t V_A(u)$ by slicing into intervals and bounding the lost length on each by $t$. More explicitly, on almost every line the number of occupied intervals integrates over the transverse base to $V_A(u)$ by the area formula for projection of the boundary. The part at $t\ge1$ is finite. Monotone convergence on $0<t<1$ now proves both directions of \eqref{a:iff}, including the sign of divergence. The power assertion follows by combining the bounds.
+
+\paragraph{Convex bodies.}
+Every bounded open convex body with nonempty interior admits such charts with $\tau=1$. At each boundary point take the vertical direction from the center of an inscribed ball to the point. A supporting plane and the ball give exterior and interior levels on a small cylinder. The upper endpoint graph is concave and locally Lipschitz. Its gradient is locally of bounded variation. Indeed mollify on a slightly larger base. The Hessians are negative semidefinite, so their absolute matrix norms are bounded by the negative Laplacian. Integration against a smooth cutoff and integration by parts bound these integrals uniformly by the local Lipschitz bound times a cutoff constant. Passing to the limit gives the variation bound and hence \eqref{a:grad}. The two-sheet projection and chord calculation in \eqref{a:convex} use only the Lipschitz area formula and the integrable logarithm of the chords. Pairs with $a=0$ give zero and require no chord value.
+\end{proof}
+
+\subsection{A link with fractional perimeter}
+For the unit Fermi ball the integration in \eqref{a:iff} uses ordinary sphere measure. In that case the purely geometric functional has a precedent in the second-order fractional perimeter of Cesaroni and Novaga \cite{CN}. Indeed for $0<s<1$ write
+\[
+ P_s(A)=\int_A\int_{A^c}|x-y|^{-d-s}\,\dd y\,\dd x
+       =\int_{S^{d-1}}\int_0^\infty D_A(t,u)t^{-1-s}\,\dd t\,\dd S_u .
+\]
+Then
+\[
+ \lim_{s\uparrow1}
+ \left(P_s(A)-\frac{\int_{S^{d-1}}V_A(u)\,\dd S_u}{1-s}\right)
+       =\int_{S^{d-1}} T_A(u)\,\dd S_u
+\]
+in the extended sense by the same monotone convergence at zero and domination at infinity. Theorem~\ref{a:rough} transfers this finiteness question to the entropy of a Fermi gas. For a general admissible $\Gamma$ the measure on directions is weighted by the distribution of its surface normals.
+
+\subsection{The logarithmic law can converge arbitrarily slowly}
+\begin{corollary}\label{a:failure}
+Let $\Gamma$ be the unit Fermi disk. For every nonnegative function $q(L)=o(\log L)$ there is a fixed bounded connected planar region $A$ with one-sided $C^1$ boundary such that for every fixed $\alpha>0$
+\[
+ \frac{\mathcal D b_\alpha \log L-S_\alpha(LA)/L}{1+q(L)}
+       \longrightarrow +\infty .
+\]
+Nevertheless $S_\alpha(LA)/(L\log L)\to\mathcal D b_\alpha$. Thus no prescribed smaller order bounds the remainder for all such regions, even with a constant allowed to depend on the region.
+\end{corollary}
+\begin{proof}
+Write $E(L)$ for \eqref{a:iff} with lower integration limit $1/L$. Theorem~\ref{a:rough} gives
+\[
+ \mathcal D b_\alpha\log L-S_\alpha(LA)/L
+          =\tfrac12 K_2 b_\alpha E(L)+O_{A,\alpha}(1).
+\]
+For every Lipschitz region $E(L)=o(\log L)$. Indeed $D_A(t,u)/t\to V_A(u)$ by slicing into finitely many intervals on almost every line and dominating by their count. Integrate over directions and average the bounded deficit ratio over logarithmic scales.
+
+Choose $1<L_0<L_1<\cdots\to\infty$ so that for every integer $j\ge1$,
+\[
+  (1+q(L))/\log L\le 2^{-j}j^{-3}\qquad (L\ge L_{j-1}).
+\]
+Start with a smooth region having a horizontal segment on its upper boundary. Add successive groups of bumps on a compact subsegment. Group $j$ has total base length $w_j=c_0 2^{-j}$ divided into $N_j$ equal widths $\ell_j=w_j/N_j$, with $N_j$ a finite integer so large that $4\ell_j\le1/L_j$. Leave a gap of length $\ell_j$ after each bump in the group and choose $c_0$ small enough to fit all groups. The bumps are copies of a fixed nonnegative smooth profile, flat at both ends, with peak at the midpoint and height scaled to $s_j\ell_j$, $s_j=1/j$. The slopes are $O(s_j)$ and tend to zero. The graph is $C^1$ at the sole accumulation point too, since comparison to the nearer base endpoint bounds the difference quotient there by the largest slope in the remaining tail.
+
+For each bump take lines with slope $|m|\le s_j/8$ and height over the midpoint between $s_j\ell_j/3$ and $s_j\ell_j/2$ above the baseline. The line lies above both base endpoints and below the peak. It has an isolated occupied interval of length at most $2\ell_j$ in that bump. Intervals selected for different bumps on a common line are distinct. The angular measure of these directions is at least $c s_j$, and the transverse measure of the corresponding lines for each direction is at least $c s_j\ell_j$.
+
+On a line with occupied intervals $I_k$, the loss is at most $\sum_k\min(t,|I_k|)$ by using the self-overlap of each interval alone. Thus each indicated short interval contributes at least $t/2$ to a lower bound on the deficit from linearity for $4\ell_j\le t\le 1$. If $L_{j-1}\le L\le L_j$, this includes all $1/L\le t\le1$. Integrate the nonnegative bounds, keeping just group $j$, to obtain
+\[
+ E(L)\ge c N_j s_j^2\ell_j \log L
+       =c c_0 2^{-j}j^{-2}\log L
+       \ge c c_0 j(1+q(L)).
+\]
+The constants in these bounds are independent of $j,L$. This proves the claim on every interval of the sequence and for the same region at all fixed orders.
+\end{proof}
+
+\subsection{A cancellation even when the two area coefficients fail}
+Under the hypotheses of Theorem~\ref{a:rough}, including when \eqref{a:iff} diverges,
+\begin{equation}\label{a:cancel}
+ \lim_{L\to\infty}L^{1-d}
+ \left[S_\alpha(LA)-\pi^2 b_\alpha\operatorname{Var}N_L\right]
+   =\mathcal D\,[c_\alpha-b_\alpha(1+\gamma_{\rm E})].
+\end{equation}
+Indeed apply the same proof to $f(t)=t(1-t)$. The mixed estimate for this polynomial follows from the monomial bound in Section~\ref{sec:area-functional-reduction}. The slab input for $f$ follows from Appendix~\ref{a:one} by taking $g(x)=x$, or from its determinant tests by taking the quadratic coefficient of the limiting functional there. More explicitly, $g_v(x)/v^2\to x$ in $C^1$ as $v\to0$ and the residual functional is continuous in this norm, so its constant is $(1+\gamma_{\rm E})/\pi^2$. The leading factor for $f$ is $1/\pi^2$. All localization estimates used for the entropy apply to $f$, a Lipschitz test vanishing at both endpoints. Subtract the two formulas at the \emph{same} cutoff $1/L$. The entire $T_{A,L}$ term cancels before taking any limit, giving \eqref{a:cancel}.
+
+\subsection{Rotating the Fermi sea can restore a finite coefficient}
+\begin{corollary}\label{a:rotate}
+Keep the spatial region from Corollary~\ref{a:failure} and take $\Gamma_\theta$ to be a unit square rotated by angle $\theta$ from the coordinate axes. Always subtract the leading term for that orientation. At alignment, $\theta\in(\pi/2)\mathbb Z$, the conclusion of Corollary~\ref{a:failure} persists. At every other fixed angle the area coefficient exists and is finite. It tends to $-\infty$ as the angle approaches alignment.
+\end{corollary}
+\begin{proof}
+Square normals are atoms of the surface normal measure. At alignment use just the horizontal direction in the short-interval argument above. The angular factor $s_j$ can be omitted while retaining the transverse measure $c s_j\ell_j$. This gives at least the previous divergence rate.
+
+Fix a nonhorizontal unit direction $u=(u_1,u_2)$. Near the accumulation point the graph satisfies $|u_1|\sup|g'|<|u_2|/2$ in a small enough patch. The expression inside the positive part in the vertical loss formula has constant sign. A smooth ambient weight evaluated on the graph gives a compactly supported Lipschitz weight $w(x)$. When the sign is positive, the integral error for the graph increment is
+\[
+ \int w(x)\,[g(x+t u_1)-g(x)-tu_1 g'(x)]\,\dd x
+ =\int_0^{t u_1}\int [w(x-h)-w(x)]g'(x)\,\dd x\,\dd h=O_u(t^2).
+\]
+Use a support margin so the shifted points stay on the patch. When the sign is negative both positive parts vanish. Evaluating the weight on the graph again costs $O_u(t^2)$, and outside this patch the boundary is smooth. Hence $D_A(t,u)=tV_A(u)+O_u(t^2)$ for each nonhorizontal $u$. This proves finiteness by \eqref{a:iff} at every nonaligned angle.
+
+For each fixed $t>0$ the directional deficit is continuous in $u$. Fatou's lemma applied to its nonnegative integrand in \eqref{a:iff} gives divergence as a square normal tends to horizontal. The tails for $t\ge1$ are uniformly bounded, as are $T_{\Gamma_\theta}$ by rotation of a fixed continuous function, and the other surface terms in \eqref{a:general}. This gives the asserted sign. The limit in $L$ is taken at fixed angle throughout.
+\end{proof}

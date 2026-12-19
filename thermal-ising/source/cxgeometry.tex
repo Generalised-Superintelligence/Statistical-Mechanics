@@ -1,0 +1,142 @@
+\sectionpage{D. From spin windows to filled objects}{D \quad From spin windows to filled objects}
+We give the geometric construction behind Appendix C.
+Both a defect set and its complement use the eight neighbors of a site.
+The point of using the same adjacency is that one can read the label
+on a face without choosing a polygonal resolution of a diagonal contact.
+
+\hd{Windows}
+Let $\mathcal P$ be a finite family of spin configurations closed under
+translations. Put $V_R=[-R,R]^2\cap\mathbb Z^2$. The cell at $i$ records
+the spins at $i+V_R$. Require agreement on overlaps for neighboring cells.
+These checks suffice. To read a stored spin, keep its physical location
+fixed and move the center of the window one step at a time to that
+location, keeping the offset in $V_R$. Each step preserves the reading.
+
+A cell is regular if it agrees with a member of $\mathcal P$.
+The label is the pattern in absolute coordinates. For each distinct pair
+of patterns choose a coordinate on which they differ. For $R$ large
+enough, $V_{R-1}$ contains the resulting finite test set. Translates
+of the test set distinguish all patterns by translation closure.
+Consequently each regular cell determines its label, and neighboring
+regular cells have the same label. Write $S$ for a connected component
+of the remaining cells.
+
+\subh{The label of a face}
+Every neighbor of $S$ outside $S$ is regular. Two such neighbors in
+the same component of $S^c$ have the same label. Here is a proof by
+integration of edge increments. For related boundary connectivity
+arguments see \cite{Timar}.
+
+Apply any real test to the labels of the outside neighbors, with values
+$f(y)$. Give the oriented edge from $x$ to $y$ increment $f(y)$ when
+$x\in S$, $y\notin S$, the negative of the reverse increment when
+$x\notin S$, $y\in S$, and zero otherwise. The sum around a triangle
+is zero. Indeed, if it has two outside vertices and one inside vertex,
+the two outside labels agree. The other cases cancel directly.
+Hence the sum around each unit square is zero. Integrating first along
+a horizontal axis and then vertically gives a potential. The square
+identity gives its horizontal differences, and the triangles give the
+diagonals. The potential is constant on $S$ and on each component of
+$S^c$. The jump between these two constants gives the test value at
+every contact with that component. Indicator tests prove the assertion.
+
+\hd{Bodies and holes}
+Let $F(S)$ consist of $S$ and the bounded components of its complement.
+A cell escapes to infinity if and only if it can reach arbitrarily
+large first coordinates while avoiding $S$. Outside a sufficiently
+large square all sites communicate. A row or column missing $S$
+permits escape. In particular
+\[
+ F(S)\subseteq \pi_1(S)\times\pi_2(S),\qquad |F(S)|\le |S|^2.
+\]
+For distinct defect components the bodies either lie strictly one
+inside the other or are disjoint with no neighboring sites. To see
+this, the second component lies in a single face of the first.
+If it lies in a bounded face, the first component can reach infinity
+without touching the second, by way of a rightmost site. The whole
+second body then lies in that face and avoids even the neighbors of
+the first component. If each component lies in the unbounded face of
+the other, each connected body avoids the other component and thus
+stays in its unbounded face. A step leaving a body starts on its
+support, which excludes contact in this case too.
+
+At cutoff $N$ keep legal arrays agreeing with $q$ off $D$ for which
+every body lies in $D$ and has area at most $N$. The maximal bodies
+give precisely the objects of Appendix B. The label at their outside
+contacts is $q$. One way to see this is to replace each maximal body
+by the pattern read at its outside contacts. Each replacement is legal
+by the face argument, leaves the other outside contacts untouched and
+removes every defect of the body. The final array is regular everywhere
+and agrees with $q$ far away. Conversely, paste the bodies, each with
+outside label $q$, into the pure array. No two pasted bodies touch,
+so the overlap checks hold. These two operations are inverse.
+
+Let $S^+$ be the closed one-step neighborhood of $S$ and write
+$j=|S|$. For each bounded face $H$ put $D_H=H\setminus S^+$.
+These sets are disjoint, with total area at most $|F(S)|$ and each
+strictly smaller than $F(S)$. For each axial direction, an edge out
+of $F(S)$ starts on $S$, and an edge out of a $D_H$ ends in $S^+$.
+In the latter count the endpoint determines the edge and hence the
+face. Thus
+\[
+ P(F(S))+\sum_H P(D_H)\le 4(j+|S^+|)\le40j .
+\]
+Record $S$ and all cells on $S^+$. This fixes every face label.
+There are at most $(405\,|\mathcal A|^9)^j$ records through a given
+site of the body, where $\mathcal A$ is the cell alphabet.
+Indeed a walk of $2j$ steps, including stationary steps, can visit
+all of $S$ without leaving it by traversing a spanning tree in both
+directions. Start on the vertical line through the given site.
+Its initial height is within $2j$ of that site by the projection
+bound and connectedness. Thus there are at most
+$(4j+1)9^{2j}\le405^j$ supports. The cells on the fence cost at
+most $|\mathcal A|^{9j}$. The entire filling costs at most
+$2^{|F(S)|}$ choices by recovery of the spins at the centers.
+
+\subh{Emptying a hole}
+Replace the cells on $D_H$ by the pattern of the face. This is legal
+since the collar already has that label. Every defect body in the
+face lies in $D_H$. The removed cells extended by this pattern outside
+$D_H$ therefore give an array of the preceding cutoff. Together with
+the emptied array they determine the original one. At fixed emptied
+array the difference of scores is exactly the score of this filling
+in the old source plus the field of the retained marks. Indeed the
+local terms and the internal pair terms give the isolated score, and
+the two half sums of cross pairs give the field once. The cleared
+marks vanish. This field is common to all preimages and has the
+bounds of Appendix C since the old exterior and the retained sites
+are disjoint. After all faces are emptied a single array remains.
+
+Suppose at $z=0$ its relative score in every allowed field is at most
+$-(B_0+10G)j$. At the center $x$ of the strip the change on $D_H$ is
+exactly $x(i_H-i(q))|D_H|$. The remaining sites cost at most $9Gj$
+since $|x|\le1$. Moving to $z$ costs at most $G|F(S)|/N\le G$.
+This proves the emptied-score inequality of Appendix C.
+
+\hd{Two window sizes}
+Choose a smaller radius $r$ already sufficient for agreement of
+neighboring regular labels. Let $E_r$ be its set of bad centers.
+If $i+V_R$ has no center in $E_r$, the small windows there carry
+one absolute label. Reading their centers shows that $i$ is regular
+at radius $R$. Thus $|E_R|\le |V_R||E_r|$ for $R\ge r$.
+Assume the zero-source score is $-\beta$ times the physical energy
+change, which costs at least $\kappa|E_r|$. Suppose marks vanish
+off $E_r$. With $B=M_0(v+r_{\rm short})$ denoting the total mass
+of the two source kernels, the score is at most
+$-(\beta\kappa-B)|E_r|$ even with a source. The emptied array has
+$E_R=S$. It suffices that
+\[
+ (B_0+10G)|V_R|+B\le\beta\kappa .
+\]
+One can therefore choose the tail mass relative to the defect cost
+of the small window before fixing the larger radius.
+
+Finally, in a coordinate rectangle a body fits whenever its support
+does. At full cutoff, a spin flip at $i$ is available as soon as
+$i-V_R\subseteq D$.
+Deleting $i$ from the domain pins the spin at $i$ to the exterior
+value. Restoring the site leaves the score of every retained array
+unchanged since the cell was pure. This proves the geometric tests
+in Appendix C. The energy identity, moment bounds, zero-source
+symmetries and scalar inequalities are separate inputs.
+\hfill$\square$

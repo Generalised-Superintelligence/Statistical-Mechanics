@@ -1,0 +1,91 @@
+\sectionpage{15. Axis comparison for all large widths}{15 \quad Axis comparison for all large widths}
+Here and through Section 17, $h\ge256$. Set $m_0=513/2$. To compare any width with this fixed reference, define
+\[
+ A_\infty(x)=\int_0^2 [b(2-s)+4 b((1-s)_+)]G_s(x)\,\dd s .
+\]
+We will prove
+\begin{equation}
+ |A_m^\circ(x)-A_\infty(x)|\le(26+x^2/6)\tau^2<0.00014
+ \quad(0\le x\le8),\qquad |d(0)-8/3|<0.00004. \label{limits}
+\end{equation}
+In particular, by the triangle inequality and Section 14, $A_m(x)\ge A_{m_0}^\circ(x)-0.0003$ uniformly on this interval.
+
+\subh{Constant term}
+By \eqref{R}, $d^\circ(0)=8\int_0^\infty(\tau v)\coth(\tau v)D_\tau(v)^{-2}\dd v$. Its limit is $8 I_2(0)=8/3$. Comparing hyperbolic series gives $0\le z\coth z-1\le z^2/3$. Also
+\[
+ 0\le D_0^{-2}-D_\tau^{-2}
+ \le 2(\cosh(\tau v)-1) D_0^{-3}
+ \le \tau^2v^2 D_0^{-2}.
+\]
+The two changes have opposite signs. As $\int v^2D_0^{-2}\dd v\le4\int v^2e^{-2v}\dd v=1$, the principal error is at most $8\tau^2$. At $h\ge256$ the alias error $m(2h+6)T$ is less than $10^{-100}$, proving the second bound.
+
+\subh{Comparing the summands}
+Write $s=n/m$. In $A_m^\circ$ the term multiplying $G_s(x)/m$ is
+\[
+ b_\tau(2-s)+2b_\tau((1+\tau-s)_+)+2b_\tau((1-\tau-s)_+).
+\]
+The preceding denominator estimate before dropping the extra factor gives
+\[
+ 0\le b(u)-b_\tau(u)\le
+ \tau^2\int_0^\infty\frac{v^3\sinh(uv)\cosh(\tau v)}{(1+\cosh v)^3}\dd v
+ \le\frac{24\tau^2}{(3-u-\tau)^4}.
+\]
+Since all arguments are at most $2-s$, $G_s\le s^2/2$, and $\sup_{s\ge0}s^2/(1+s-\tau)^4=1/[16(1-\tau)^2]$, replacing $b_\tau$ by $b$ costs at most $7.5\tau^2/(1-\tau)^2$ after summation. The total grid weight is below two. To remove the offsets note that the points around one are $1\pm\tau$. Below one, use a central second difference and $b''(u)\le12/(2-u)^4$. Above one both terms vanish. The additional cost is at most $0.75\tau^2/(1-\tau)^2$ by the same supremum, since only grid weight below one contributes.
+
+\sectionpage{16. Error of the limiting integral}{16 \quad Error of the limiting integral}
+We give the remaining estimate in \eqref{limits}. The expression after Section 15 is the composite trapezoid rule on $[0,2]$ of step $1/m$. To see the endpoint terms and control the error, write
+\begin{align*}
+ b(2-s)&=2/s^2+\beta(s),\qquad c(v)=(1+e^{-v})^{-4},\\
+ \beta(s)&=2\int_0^\infty v[(c(v)-1)e^{-sv}-c(v)e^{-(4-s)v}]\dd v.
+\end{align*}
+The regular part extends smoothly to zero. The integrand $F(s)$ of $A_\infty(x)$ has values $F(0)=1$ and $F(2)=0$, giving precisely the endpoint contribution $1/(2m)$. By
+\[
+ \frac{2G_s(x)}{s^2}=2\int_0^1(1-u)\cos(sxu)\,\dd u ,
+\]
+the singular term after multiplication by $G_s$ contributes at most $x^2/3$ to the total variation of $F'$ on $[0,2]$.
+
+\subh{Regular terms}
+For $0\le k\le2$, the two terms of $\beta^{(k)}$ are bounded in magnitude by $8(k+1)!/(1+s)^{k+2}$ and $2(k+1)!/(4-s)^{k+2}$, respectively, since $1-c(v)\le4e^{-v}$. The two exponential terms in $4b(1-s)$ on $0\le s\le1$ have bounds $8(k+1)!/(1+s)^{k+2}$ and $8(k+1)!/(3-s)^{k+2}$. Use $|G_s|\le s^2/2$, $|\partial_s G_s|\le s$, $|\partial_{ss} G_s|\le1$ in the product rule. The first bound contributes at most
+\[
+ \int_0^2\left[\frac{24s^2}{(1+s)^4}+
+          \frac{32s}{(1+s)^3}+\frac8{(1+s)^2}\right]\dd s=\frac{400}{27}.
+\]
+For the other three the corresponding bounds are $4$, $9$ and $9/2$, using $4-s\ge2$ and $3-s\ge2$ on their respective domains. The derivative jump at one costs at most $2b'(0)\le2$. Thus $\operatorname{Var}(F')\le35+x^2/3$.
+
+\subh{Trapezoid estimate}
+On a subinterval $[a,b]$ the interpolation error after integration is bounded by the integral of $(s-a)(b-s)/2$ against the absolute second derivative measure, including a possible atom. Summation bounds the trapezoid error by $\operatorname{Var}(F')/(8m^2)$. Including Section 15, the total error is at most
+\[
+ \tau^2\left(\frac{35+x^2/3}{2}+\frac{8.25}{(1-\tau)^2}\right)
+ <(26+x^2/6)\tau^2 .
+\]
+This proves \eqref{limits}. The final scalar allowances are checked in \code{check\_hermite\_constants.py}.
+
+\sectionpage{17. Uniform triangle comparison}{17 \quad Uniform triangle comparison}
+Use $j=2m-n=1,\ldots,h$, $z_j=j/m$ and the functions
+\[
+ a=1-3z/4,\qquad b_*=1-z/4,\qquad v=2-z,\qquad
+ L(z)=\Delta_a(x)G_v(y)+\Delta_{b_*}(x)G_{b_*}(y)+\Delta_v(x)G_a(y).
+\]
+The nominal comparison at $m$ is $P_m^0=m^{-1}\sum_{j=1}^h b(z_j)L(z_j)$, with limit $\int_0^1 b(z)L(z)\dd z$. We use $0\le x\le8$ or put all three $\Delta$ factors equal to two for the far bound. The claim in both cases is
+\begin{equation}
+ P_m(x,y)\le P_{m_0}^0(x,y)+0.009 . \label{Pcap}
+\end{equation}
+
+\subh{Mass and rounding}
+We have $m^2 H_n^\circ=b_\tau(z_j)\le b(z_j)$. By the integral, $b$ is increasing and convex, with $b(0)=0$, $b(1)=1$, $\int_0^1 b=1/3$ by $I_2$. Midpoint cells cover $[1/(2m),1]$. Thus $m^{-1}\sum b(z_j)\le1/3$, which with the alias bound gives \eqref{basic}. The actual scaled pair is $(a-\delta,b_*+\delta)$ at $z_j$, where
+\[
+ \delta=\frac{((j-1)\bmod4)-1}{4m}.
+\]
+The bracket is Lipschitz in $\delta$ with constant at most $(5/2)x+4$, by the bounds on $G$ in Section 16 and $|\partial_s\Delta_s(x)|\le x$. For the far bound set $x=0$ in derivative estimates. The sequence $4m|\delta|-1$ has period $(0,-1,0,1)$ and partial sums in $[-1,0]$. Summation by parts against increasing $b$ bounds $m^{-1}\sum b(z_j)|\delta|$ by $(1/3+1/m)/(4m)$.
+
+\subh{Comparison at the two mesh sizes}
+On $[0,1]$, $b'\le8$, $b''\le12$ by the integral. The product rule yields
+\[
+ L\le6,\quad |L'|\le17x/8+6,\quad |L''|\le53x^2/32+37x/8+13/4 .
+\]
+For example the coefficient of $x^2$ comes from $(3/4)^2\cdot2+(1/4)^2/2+1/2$. Thus the midpoint error on the covered interval is at most
+\[
+ \frac{72+16(17x/8+6)+53x^2/32+37x/8+13/4}{24m^2}<0.00038 .
+\]
+The missing initial piece is nonnegative and at most $3/(4m^2)$ since $b(z)\le z$. In the upper comparison to the integral one drops it. Including rounding and aliases, \code{check\_mixed\_triangle.py} gives an upper discrepancy below $0.0083$. Returning from the integral to the reference sum costs below $0.0004$, proving \eqref{Pcap}.
+\par

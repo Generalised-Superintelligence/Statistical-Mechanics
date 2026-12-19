@@ -1,0 +1,78 @@
+\sectionpage{A. Localization in real space}{A \quad A real-space decomposition for the inverse cube}
+For $p=3$ there is another way to isolate the weak tail in Section 2.
+It uses a period average and four signed differences. We control
+the exterior field on the average in squared norm. The differences
+admit a direct absolute bound across a cut.
+
+\subh{Removing the low frequencies}
+Let $n$ be a common period of the reference patterns, $S=\{0,\ldots,n-1\}^2$
+and $W(a)=|a|^{-3}$ for $a\ne0$, with $W(0)=0$. Let $A$ average over
+$S$, and put $Q=A^*A$, $R=I-Q$. The identity
+\[
+ W=QV+E,\qquad V=\sum_{j=0}^4 R^jW,\qquad E=R^5 W
+\]
+has two useful estimates. With $d(a)=1+|a|_1$,
+\begin{equation}
+ \sum_a d(a)^{1/2}|V(a)|<\infty,\qquad
+ \sum_a d(a)^3 |E(a)|<\infty. \label{twomom}
+\end{equation}
+The first follows by finite translation of the inverse cube.
+For the second, take any shift $z$ in the fixed finite stencil of
+$R^5$ and write $v=(2a\cdot z+|z|^2)/|a|^2$. For large $|a|$,
+\[
+ W(a+z)=W(a)\big(1-\tfrac32 v+\tfrac{15}8 v^2\big)+O_n(|a|^{-6}).
+\]
+The displayed polynomial in $z$ has degree at most four. Each $R$
+is an average of first differences, so the fifth iterate kills the
+polynomial exactly. This proves \eqref{twomom}.
+
+\subh{What the two kernels see}
+For a finite change from $q$ to $s$ put
+$f(a)=\sum_i(s_i s_{i+a}-q_i q_{i+a})$. The summands vanish off a
+finite set at each $a$, and $f$ is bounded uniformly in $a$ for
+this change. Moving $Q$ onto $f$ gives
+$Qf(a)=\sum_i X_i X_{i+a}$, where $X_i=(As)_i$.
+The reference term vanishes because $Aq=0$.
+
+For $E$ write $a=b+\sum_{j=1}^m u_j$, where $|b|_1\le2n$,
+$u_j\in\{\pm n e_1,\pm n e_2\}$ and $m\le |a|_1$.
+Write $b_l=b+\sum_{k<l}u_k$ and
+$\Delta_u f(x)=f(x+u)-f(x)$. Telescoping twice gives
+\[
+ f(a)= f(b)+\sum_{j=1}^m\Delta_{u_j} f(b)
+       +\sum_{l<j}\Delta_{u_l}\Delta_{u_j}f(b_l).
+\]
+All displacements in the first two terms are bounded by $3n$.
+In the last term the exact identity
+\[
+ \Delta_u\Delta_v f(x)
+   =\sum_i(s_{i-u}-s_i)(s_{i+x+v}-s_{i+x})
+\]
+follows by translation. The reference differences vanish by periodicity.
+Both identities can be obtained by first differencing the two
+configurations, so they require no summation of an infinite background.
+
+\subh{The cutoff}
+Include in the finite core the nearest-neighbor exchange, the first
+two terms of the path expansion after summing their coefficients,
+and the entire contribution on a large finite set of displacements.
+For each remaining $a$ there is one average pair and at most
+$|a|_1^2$ difference pairs, the latter at offsets of length at most
+$2n+n|a|_1$. Every variable vanishes outside the centers of bad tests
+containing $S$ and the four period steps. Thus, per bad center, the
+absolute tail energy is bounded by the omitted sum of
+$(|V(a)|+4d(a)^2|E(a)|)/2$. If the finite-change cost per bad
+center is at least $\kappa$, choose the omitted sum below
+$\kappa/16$. The core then retains at least $15\kappa/16$ per
+bad center. All coefficients are fixed before the finite change is
+chosen.
+
+Across a cut of perimeter $P$, the difference pairs cost at most
+$8nP$ times the omitted cubic moment of $E$, even in absolute value.
+Indeed a translation $r$ has at most $|r|_1P$ starting sites on the
+inside with endpoint outside. For the average pairs, Section 4
+bounds the squared norm of the exterior field by $P$ times the
+square of the omitted half moment of $V$. Both coefficients tend
+to zero. Symmetry conventions can be imposed by averaging the
+identity over the eight symmetries of the square, keeping the
+rotated observables separately. This preserves the estimates.

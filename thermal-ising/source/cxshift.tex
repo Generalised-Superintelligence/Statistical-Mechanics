@@ -1,0 +1,76 @@
+\sectionpage{6. From finite changes to a thermal shift}{6 \quad Which fluctuations move the boundary?}
+We now relate the thermodynamic calculation to a problem about individual finite spin changes. This step is needed even if the lowest-energy changes of an infinite perfect pattern are known exactly. An infinite-volume partition function contains arbitrarily many such changes, with interactions between them.
+
+\subh{A counting principle}
+For $q\in\calP_i$ and a nonempty finite flip set $F$, write $E_q(F)$ for the energy cost at $J_0$. Suppose these costs are at least $A>0$ in both orbits. Fix any level
+\[
+ A\le E_{\rm cut}<2A.
+\]
+For a prescribed energy $E\le E_{\rm cut}$ let $d_i(E)$ be the number per lattice site of flip sets of energy $E$ in a fixed pattern of orbit $i$. Count each set once, for example by its lexicographically first site, and average the anchor over a period cell. We show that only finitely many shapes occur and that this density is well defined, also independently of orientation.
+
+\tagline{Proposition.}
+If $E^\dagger\le E_{\rm cut}$ is the first energy where $d_0$ and $d_1$ differ, then for some $a>0$,
+\begin{equation}
+ z_\infty=\big(d_0(E^\dagger)-d_1(E^\dagger)\big)
+          e^{-\beta E^\dagger}\big(1+O(e^{-a\beta})\big).
+ \label{count}
+\end{equation}
+If all counts through $E_{\rm cut}$ agree, $z_\infty=O(e^{-\beta(E_{\rm cut}+a)})$ for some $a>0$. Changing the range $R_0$ used to construct the curve does not change the exchange at sufficiently low temperatures, by the supporting-line argument of Section 5.
+
+\subh{One decorated hull below twice the gap}
+Choose $\theta>0$ with $2(1-\theta)A>E_{\rm cut}$ and take $M^2\|V_*\|_1\le\theta\kappa$ in addition to the earlier requirements. Denote one outermost contour with its complete internal configuration by $\gamma^+$. It is an object in the reference $q$, with energy $E_{\gamma^+}$ when placed alone. It may have arbitrarily many descendants before imposing a cutoff.
+
+For any legal family of these objects the energy is the sum of their separate energies plus the pair interactions of their fields. The sum of absolute interactions incident to $\gamma^+$ is at most $M^2\|V_*\|_1$ times its total number of bad centers, hence at most $\theta E_{\gamma^+}$ by \eqref{input}. This bound counts the charges of all its descendants.
+
+\hd{A uniform estimate before taking pressure}
+It follows that any configuration with at least two outermost hulls costs at least $2(1-\theta)A$. Below the cutoff there is only one. Its number of bad centers is at most $E_{\rm cut}/\kappa$, so its support, filled area and diameter are bounded by Section 2. There are only finitely many possible configurations up to the period translations. Enlarging $E_{\rm cut}$ slightly preserves the strict inequality. Finiteness for this enlarged interval gives a positive gap above the chosen cutoff.
+
+For a fixed shape the admissible anchors form a periodic set. The number in $D$ differs from its cell density times $|D|$ by $O(P(D))$. Indeed, translating the indicator by $a$ changes its sum by at most $2|a|_1P(D)$, by counting exits one coordinate step at a time. Average this bound over a period cell. Requiring the entire decorated hull to fit in $D$ excludes only a boundary strip of fixed thickness. Summing over the finite catalogue proves the count, including ties, and shows that enlarging the cell or changing the anchor convention preserves the density.
+
+\subh{Freezing a sufficiently large area cutoff}
+Choose a \emph{fixed} integer $N$ large enough to contain these objects and to make the tail of \eqref{increment} satisfy
+\[
+ |z_\infty-z_N|\le C_N e^{-\beta(E_{\rm cut}+a_0)},\qquad a_0>0.
+\]
+This is possible since the exponent in \eqref{increment} grows as $\sqrt N$. Although $N$ can be very large, it does not vary with $\beta$. For all sufficiently large $\beta$ the interval between zero and $z_N$ is inside \eqref{strip} since $|z_{N-1}|\le Ce^{-a\beta}$.
+
+Compute the two cutoff pressures at $z=u=0$ and $V=V_*$. With a fixed exterior $q$ the allowed configurations form a gas of decorated outermost hulls of area at most $N$, separated by at least two. Distinct possible decorations of the same hull are mutually exclusive. An object's activity is $w_\gamma=e^{-\beta E_{\gamma^+}}$. We suppress the decoration superscript in sums. Each site is in at most $C_N$ possible decorated hulls and each one excludes at most $C_N$ others. The sum of the absolute pair interaction strengths over all possible ordered pairs is at most $C_N |D|$ by summability, even counting mutually incompatible alternatives in the bound.
+
+Multiply all interactions between distinct objects by $t\in[0,1]$, keeping their individual energies unchanged. For any prescribed compatible list, deleting those objects is injective with the list fixed, and the incident interaction bound above gives
+\[
+ \pr_t(\gamma_1,\ldots,\gamma_k\text{ present})
+       \le \exp[-\beta(1-\theta)\textstyle\sum_j E_{\gamma_j^+}].
+\]
+Integrating the derivative of the log sum over $t$ now costs at most
+\[
+ C_N\beta |D|\, e^{-2\beta(1-\theta)A}.
+\]
+Thus pair interactions between the objects contribute only above the chosen energy cutoff. The hard exclusion remains to be accounted for.
+
+\hd{The first term that does not cancel}
+With inter-object interactions zero, replace all activities by $t w_\gamma$ for $0\le t\le1$. The derivative of the log sum equals
+\[
+ \sum_\gamma w_\gamma\,
+  \pr_t(\text{no object incompatible with }\gamma\text{ is present}),
+\]
+where incompatibility includes the object itself. This follows by removing the distinguished factor in the differentiated sum. Each individual presence probability is at most $t w_\gamma$ by deletion. The union bound on the excluded objects shows that the derivative differs from $\sum_\gamma w_\gamma$ by at most $C_N |D| e^{-2\beta A}$. Integrating from zero completes the error estimate for the gas.
+
+In the bulk limit the single-object sum per site is the sum of the densities times the activities. The boundary changes no such density because $N$ is fixed. The energies of all remaining object shapes lie a fixed positive distance above $E_{\rm cut}$ by finiteness at this cutoff. Consequently, for some $a_1>0$,
+\begin{equation}
+ \PP_{N,i}(0,V_*,0,\beta)=\sum_{E\le E_{\rm cut}}
+           d_i(E)e^{-\beta E}+O_N(e^{-\beta(E_{\rm cut}+a_1)}).
+ \label{series}
+\end{equation}
+At $z=0$ the reference contribution to the log sum is zero. No entropy per site arises from the finite number of translates of the reference.
+
+Now apply the mean value theorem to $\PP_{N,1}-\PP_{N,0}$ between $0$ and $z_N$. In this interval the derivative is $1+O(e^{-a\beta})$. Thus
+\[
+ z_N=
+ \frac{\PP_{N,0}(0,V_*,0,\beta)-\PP_{N,1}(0,V_*,0,\beta)}
+      {1+O(e^{-a\beta})}.
+\]
+Using the finite expansion \eqref{series} and the cutoff tail proves \eqref{count} and the assertion for equal counts. The same formula also proves independence of the reference within each orbit. Hold the opposite pattern fixed. If two choices gave different multiplicities, truncate at the first differing energy $E$, subtract the two expansions of the same $z_\infty$ and multiply by $e^{\beta E}$. In the limit this would give a nonzero difference equal to zero. \hfill$\square$
+
+\subh{Reading the sign}
+An excess of low-cost changes in the lower-signal pattern raises its log partition function. Increasing $J$ then restores the balance by rewarding the higher exchange signal. In original variables the leading displacement is $T z_\infty/\dv$. This comparison involves the density of \emph{all} finite changes at the first unequal energy. Comparing single-spin costs alone can give no answer or miss a lower energy collective change.
+\par

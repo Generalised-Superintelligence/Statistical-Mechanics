@@ -1,0 +1,128 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,graphicx}
+\usepackage[left=25mm,right=25mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{tikz,hyperref}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{164F68}
+\definecolor{grayblue}{HTML}{485E72}
+\definecolor{mist}{HTML}{D4E4E9}
+\definecolor{clay}{HTML}{9B451A}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+pdftitle={Stripe order at positive temperature in the square-lattice dipolar Ising model},pdfauthor={Kishan Kumar and Yashraj Shukla}}
+\newcommand{\hd}[1]{\subsection*{#1}}
+\newcommand{\subh}[1]{\subsubsection*{#1}}
+\newcommand{\tagline}[1]{\textbf{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\arctanh}{\operatorname{arctanh}}
+\newcommand{\lineF}{\mathcal F}
+\newcommand{\Jst}{J_*}
+\newcommand{\sq}{\operatorname{sq}}
+\newcommand{\Ne}{\mathrm N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fer}{\mathrm F}
+\newcommand{\bk}{\boldsymbol{k}}
+\newcommand{\tf}{\tfrac}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\phase}[3]{\begin{tikzpicture}[x=.155cm,y=.155cm,baseline=(current bounding box.center)]
+\foreach \i in {0,...,13}{\foreach \j in {0,...,7}{
+\pgfmathtruncatemacro{\result}{mod(floor(\i/#1)+floor(\j/#2),2)}
+\ifnum\result=1 \fill[ink] (\i,\j) rectangle +(.94,.94);
+\else \fill[mist] (\i,\j) rectangle +(.94,.94);\fi}}
+\node[font=\sffamily\scriptsize,text=grayblue] at (7,-1.42) {#3};
+\end{tikzpicture}}
+\pagestyle{plain}
+\hypersetup{hidelinks}
+\raggedbottom
+\linespread{1.055}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt plus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\footskip}{12mm}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+\allowdisplaybreaks[2]
+\title{Stripe order at positive temperature\\in the square-lattice dipolar Ising model}
+\author{Kishan Kumar and Yashraj Shukla}
+\date{}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\fontsize{17}{21}\selectfont\bfseries\@title\par}
+    \vskip 1em
+    {\fontsize{13}{16}\selectfont\bfseries Generalised Superintelligence\par}
+    \vskip .35em
+    {\large\@author\par}
+  \end{center}
+  \vskip .4em}
+\makeatother
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+
+\newcounter{sectionmarkid}
+\newcommand{\sectionpage}[2]{%
+  \stepcounter{sectionmarkid}%
+  \pdfbookmark[1]{#1}{part.\arabic{sectionmarkid}}\section*{#2}}
+\newcommand{\Dlt}[2]{\Delta_{#1}(#2)}
+\newcommand{\W}{\mathcal W}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Cref}{\mathrm{ref}}
+\newcommand{\const}{\mathrm{c}}
+\newcommand{\principal}{\circ}
+\newcommand{\law}{\nu}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\holes}{\mathcal H}
+\newcommand{\dil}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\bx}{\mathbf x}
+\newcommand{\bd}{\partial}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\op}[1]{\operatorname{#1}}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\et}{\eta_{\beta,u}}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\avg}{\operatorname{av}}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\vg}{\nabla}
+\newcommand{\ww}{\mathcal W}
+\newcommand{\bbone}{\mathbf1}
+\input{thintro}
+\input{thstand}
+\input{thlocal}
+\input{thcontour}
+\input{thinduction}
+\input{threplica}
+\input{thvariation}
+\input{thsurface}
+\input{thexists}
+\input{thwide}
+\input{thscope}
+\end{document}

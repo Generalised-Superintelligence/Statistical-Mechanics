@@ -1,0 +1,38 @@
+\section{A consequence for particle counts}
+Let $N_L$ count particles in $LA$ in the same spinless gas, and let
+\[
+ \mathcal D=\frac{K_d}4\int_{\partial A}\!\int_{\partial\Gamma}
+                   |n_x\cdot\nu_p|\,\ds_p\,\ds_x.
+\]
+The count is a sum of independent Bernoulli variables with parameters the eigenvalues of $C_{LA}$, as follows from the determinantal generating function. In particular
+$\operatorname{Var}N_L=\TC(C_{LA}-C_{LA}^2)$. This gives another way to express the result. In the difference below all directional finite parts cancel.
+\begin{corollary}\label{a:count}
+For the sets of Theorem~\ref{a:both}, with $\gamma_{\rm E}$ Euler's constant,
+\begin{equation}\label{a:varent}
+ S_\alpha(LA)=\pi^2 b_\alpha\operatorname{Var}N_L+
+ L^{d-1}\mathcal D\big[c_\alpha-b_\alpha(1+\gamma_{\rm E})\big]
+ + O(L^{d-1-\epsilon}).
+\end{equation}
+The centered log generating function \(\log{\mathbb E}e^{v(N_L-\mathbb E N_L)}\) equals $L^{d-1}$ times the right side of \eqref{a:general} with the replacements
+\[
+ b_\alpha\longmapsto \frac{v^2}{2\pi^2},\qquad
+ c_\alpha\longmapsto
+ 2\log\!\left[G(1+iv/(2\pi))G(1-iv/(2\pi))\right],
+\]
+locally uniformly on $|\Im v|<\pi$ with a positive power gain on compact subsets. Use the branch equal to zero at $v=0$, and Barnes' $G$-function.
+\end{corollary}
+
+\begin{proof}
+The centered log generating function is the trace of
+$g_v(u)=\log(1+(e^v-1)u)-vu$ by the determinantal identity. It vanishes at zero and one. Its derivative with respect to $v$ is $(e^v-1)u(1-u)/(1+(e^v-1)u)$, giving $\Ufun(g_v)=v^2/2$. For complex $v$ in a compact subset of the strip these analytic tests and their derivatives are bounded in a common complex neighbourhood of $[0,1]$, by compactness and nonvanishing of the line segment joining $1$ to $e^v$. The monomial estimate and analytic approximation in Section~\ref{sec:area-functional-reduction} give the mixed power estimate uniformly on each such subset.
+
+For real $v$ the same localization and calibration proof now applies with $b=\Ufun(g_v)/\pi^2$. Absolute values replace positivity of the trace test wherever needed, using $|g_v(u)|\le C u(1-u)$. Inversion preserves the spectrum and hence the trace for complex tests too. The scalar input for the slab with $V=Wm$ is the fixed-positive-parameter sine determinant asymptotic in \cite[Eq.~(1.4)]{Charlier}, applied at $e^v$ on an interval of length $V/2$. The linear term $vV/(2\pi)$ cancels by centering. This gives the two stated replacements for real $v$.
+
+To pass to the strip, the dyadic expression defining the local constant $c_\Gamma(n)$ for this test is holomorphic in $v$. Indeed the finite-box traces are holomorphic by locally uniform summability against $\TC C_D$, and the dyadic tail is locally uniform by \eqref{eq:area-box-slab-bound} with these tests. The power estimate \eqref{a:better} is likewise local uniform before identifying that constant. The analytic continuation of the explicit coefficient agrees on the real axis and hence in the strip. This avoids differentiation of a pointwise asymptotic. The second derivative at zero gives the variance with $b=1/\pi^2$, $c=(1+\gamma_{\rm E})/\pi^2$, by the Barnes product in Appendix~\ref{a:one}. Subtracting the resulting expansion proves \eqref{a:varent}.
+\end{proof}
+
+For each fixed $j\ge2$ the $2j$-th cumulant divided by $L^{d-1}$ therefore tends to
+\[
+  \mathcal D\,\frac{2(-1)^{j+1}(2j)!}{j(2\pi)^{2j}}\zeta(2j-1),
+\]
+while every fixed odd cumulant of order at least three is $o(L^{d-1})$. The formulas follow by Taylor expansion of the Barnes product. In particular the limits of the higher cumulants need only the projected boundary measure $\mathcal D$. No summation of a formal infinite series of entropy cumulants is involved.

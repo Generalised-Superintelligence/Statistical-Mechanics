@@ -1,0 +1,81 @@
+\hd{A test of the transition on growing length scales}
+The argument with bits also localizes the response without the
+contour expansion. Fix either crossing of widths $h$ and $h+1$ at
+$p=3$. Write $\delta=J-J_0$, $d=b_1-b_0$, $m=(b_0+b_1)/2$.
+For a translation-invariant Gibbs measure let $b$ be its mean exchange
+signal. Use the symmetric local signal
+$X_x=\tfrac12\sum_{|e|=1}s_xs_{x+e}$, so $\E X_x=b$.
+Let $Z_x$ be the average of $X$ on a common period cell based at $x$,
+less $m$. Take the test window to contain the bonds of that cell
+and of the four cells based at neighboring sites. Write $\rho$
+for the probability that neither orbit fits this window.
+
+\tagline{Proposition.}
+For some $\kappa>0$ and every $\beta>0$, each $b\in(b_0,b_1)$ occurs
+at an exchange $J$. For every law realizing such a $b$,
+\begin{equation}
+ \beta|J-J_0|\min(b-b_0,b_1-b)\le e^{-\beta\kappa},
+ \qquad \rho\le e^{1-\beta\kappa}.
+ \label{midlocation}
+\end{equation}
+At $b=m$ the probability that the narrow orbit fits differs from
+$1/2$ by at most $4e^{1-\beta\kappa}/d$, and
+\begin{equation}
+ \left|\cov(Z_0,Z_x)-d^2/4\right|
+ \le (16+32|x|_1)e^{1-\beta\kappa}.
+ \label{midcov}
+\end{equation}
+
+\subh{Keeping the sign of the exchange}
+In the bit argument preceding \eqref{prediction}, include the exchange
+difference in the exponential moment. More precisely, add
+$\delta\sum_{x\in\Lambda}(X_x(q)-X_x(s))$ to $uD$ before multiplying
+by $\beta$. This cancels the change of internal bonds between $J_0$
+and $J$. The surviving boundary terms are subextensive. Taking each
+orbit in turn as reference and using Jensen gives
+\begin{equation}
+ u\rho+\delta(b_j-b)
+ \le \beta^{-1}\log(1+e^{-\beta(\kappa-u)}),
+ \qquad 0\le u\le\kappa,\quad j=0,1 .
+ \label{signedbit}
+\end{equation}
+Use $u=0$ and the reference making the second term nonnegative.
+Then use $u=1/\beta$ if $\beta\kappa\ge1$. This proves \eqref{midlocation}.
+
+To see existence, choose $\tau=\min(b-b_0,b_1-b)$ and
+$r=e^{-\beta\kappa}/(\beta\tau)$. At $J_0-r$ all responses are at
+most $b$, and at $J_0+r$ all are at least $b$, by \eqref{signedbit}.
+Stationary Gibbs laws exist by translation averaging. Their graph
+is closed by summability of the interaction and compactness of the
+configuration space. Thus the exchanges admitting a response at
+most $b$ form a closed set, as do those admitting one at least $b$.
+The two sets cover the interval and meet. A convex combination at
+a meeting point gives the desired mean.
+
+\subh{Reading the orbit from one cell}
+On a good window $Z_x$ equals $-d/2$ or $d/2$ according to the orbit.
+On a bad window the signal before centering still lies in $[-2,2]$.
+Consequently the probability of failing to match the narrow orbit,
+multiplied by $d$, differs from $b-b_0$ by at most $4\rho$. At the
+midpoint $\E Z_x=0$ and $|\E Z_0^2-d^2/4|\le16\rho$. Across one
+step the two cell readings agree unless the window at the starting
+site fails. Since $|Z|\le4$, each step changes $\E Z_0Z_x$ by at
+most $32\rho$. Summing along a shortest path proves \eqref{midcov}.
+The estimate controls exponentially long distances at low temperature.
+For fixed temperature it leaves the limit as $|x|\to\infty$ open.
+\hfill$\square$
+
+\subh{Outside the narrow interval}
+For $\delta\ne0$ choose the orbit with larger $b_j$ if $\delta>0$
+and the other orbit if $\delta<0$. Write $P$ for the probability of
+failing to fit this chosen orbit on a fixed observation set. Enlarge
+the test window to include that set, reducing $\kappa$ if necessary.
+On a good window every failure costs $d|\delta|$ in the signed
+exchange term. On a bad window the loss in that term is at most
+$4|\delta|$. Thus $d|\delta|P\le\delta(b_j-b)+(4+d)|\delta|\rho$.
+With $u=(4+d)|\delta|$ in \eqref{signedbit}, we get
+\[
+  \beta d|\delta|P\le e^{-\beta\kappa/2}
+  \qquad\text{if}\qquad (4+d)|\delta|\le\kappa/2 .
+\]
+This bound alone cannot decide which orbit wins at $\delta=0$.

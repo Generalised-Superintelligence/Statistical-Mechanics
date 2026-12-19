@@ -1,0 +1,47 @@
+\sectionpage{18D. Verified comparisons below three}{18D \quad Extending the comparisons to whole cells}
+Use $z$ step $1/144$, power step $1/20$, and the twelve width groups below. Use the attenuation from Section 16 with $.1$ replaced by $.05$, setting the first cell's lower weight to zero. For the triangle cost use Section 18B, including its restoration fee. For $L$ take $t_0$ in the additive correction, $t_1$ in $V$, and the minimum of $U(x)$ over the group at each node. This uses $t_1 x\le2.2$ centrally. For the comparison numerator use $B_z,B_y^*$ at $t_0$ and take $t_1$ in both $A$ and $\tau^2/3$ of the subtraction. Use $t_1$ in the denominator $V$.
+
+\subh{Bounds at $y\le5$}
+The monotonicities of Section 16 still hold since $\tau y\le1$ here. The first quotient of $F$ lies between $\min(B_z,B_y^*)$ and $B_z$. Moreover $B_y^*\ge B_5^*|_{t_0=0}>.07$, and $A\tau^2/3\le2.08/75$. This proves positivity after all substitutions.
+
+Write $F_*$ for this substituted numerator. Use the integral representation for $b_k(y)$ from Section 16. Since $|b_k|\le a_{k+2}$ and $|b_k''|\le2a_{k+3}$,
+\[
+ 0\le F_*\le B_z,\quad |(F_*)_z|\le 2B_z,\quad
+ |(F_*)_{zz}|\le4B_z,\quad |(F_*)_{yy}|\le .31 B_z .
+\]
+Indeed the series gives $B_z''\le4B_z$, so $B_z'\le2B_z$ by integrating against $2B_z'$. For $y$ the first quotient costs $(8/30)B_z$, and $|(y^2 B_y^*)''|\le2a_2$ by the integral for $G_b$. Its multiplier is at most $1/75$. This yields the last bound.
+
+\subh{Integration errors}
+Use the $z$ chord errors in Section 16 with constants $48,72,6$ for $L$ before $U$, $\Dp$, and the triangle density. The reciprocal log slope for $x\ge1/4$ is at most four, with log curvature in $[-32,4]$. For $L$ the added factor $t_0^2(1/3-z^2t_0^2/45)$ has relative slope below one and relative second derivative below one when positive. Together with the bounds for $1/V$ this gives the stated constants.
+
+For $F_*/V$ use the absolute second derivative bound $16B_z/V$ by the product rule. The same bound holds with $B_z$ in the numerator. Its log slope has absolute value at most four. Thus subtract $e_{16} A_0$ for the integral error, where $A_0$ upper bounds $\int_0^D w_p B_z/V$ without attenuation by the chord rule. This uses the local ratio bound for $B_z/V$, so no relative error on a small numerator is needed.
+
+\hd{Verification results}
+For the central region $1/4\le x\le11$, $0\le y\le\min(x,5)$, use cells of side $1/48$. The angular curvature bounds of Section 17 apply with $3A_0$ replaced by $.31A_0$ and the upper principal mass in place of $K_*$. In particular for each coupled triangle the three products of squared lengths sum to at most nine. The error on a cell is calculated for its actual smooth upper plans, with the constant mass fee. Take the same alternative at all eight vertices including both power endpoints.
+
+For $11\le x\le160$, $0\le y\le5$, use cells of side $1/4$, freezing the mixed comparison at $11$. Use the bracket alone with curvature sum $.31A_0+8K_*+26\Dp(11,0)/11^2$. This region is empty at widths two and three. For $x\ge160$ use the bound of Section 18C on cells of $y$-length $1/48$, omitting the triangle curvature. All these tests use the upper $c$ in the width group and include the $10^{-8}$ reserve.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Widths & $y\ge5$ & Central & $11\le x\le160$ & $x\ge160$\\
+\midrule
+2 & .51093249 & .00394638 & -- & --\\
+3 & .54205074 & .00705540 & -- & --\\
+4 & .53607995 & .00068530 & .01212091 & --\\
+5 & .52887918 & .00560711 & .03106867 & --\\
+6 & .52346883 & .01150720 & .04940202 & --\\
+7 & .51959177 & .00171827 & .02209271 & --\\
+8 & .51680095 & .00335076 & .02739350 & --\\
+9--10 & .51299502 & .00165579 & .02298802 & --\\
+11--13 & .51019823 & .00160503 & .02337636 & --\\
+14--20 & .50765622 & .00145696 & .02313028 & --\\
+21--31 & .50654847 & .00145809 & .02324298 & --\\
+32 and up & .50568396 & .00284278 & .02399923 & .01622422\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{Arithmetic in \code{check\_lower\_powers.py}}
+Use the rounding rules of Section 18 with trigonometric arguments up to 320. For $\Dp$ replace $1/4$ in the reweighting by $1/16$. Round the product of the two reweighted reciprocals upward at scale $10^6$. Column sums of the quadrature weights are below $32S$. For the triangles round the first factor up at scale $10^7$ and the weighted second factor up at scale $S$, giving column sums below $4S$. Thus both nonnegative dot products have integer partial sums below $2^{53}$. The \code{--integer} option uses signed 64-bit integer products throughout. The two runs agreed. Each table entry is a certified lower bound on an intermediate inequality.
+\par

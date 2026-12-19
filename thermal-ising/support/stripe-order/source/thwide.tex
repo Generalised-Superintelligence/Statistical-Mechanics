@@ -1,0 +1,108 @@
+\sectionpage{11. Direct extensions}{11 \quad An interval at every summable power}
+The following two direct applications do not use the phase diagram from the companion papers. The first works at every $p>2$. The second also treats width two for the dipolar power and gives a local energy estimate at the first ordinary stripe crossing.
+
+\subh{An independent width-one interval}
+Use Section 2 with $p>2$ and
+\[
+ Q_t(Y)=b_t\prod_{j\ge1}(1+a_jY),\qquad
+ \dd\omega_p(t)=\frac{t^{p/2-1}}{2\Gamma(p/2)}\dd t .
+\]
+Then $F_p(X,Y)=\int [Q_t(X)Q_t(Y)-1]\dd\omega_p$. Define
+\[
+ 2J_-=\int Q_t(0)Q_t'(1)\dd\omega_p,\qquad
+ 2J_+=\int Q_t(1)Q_t'(0)\dd\omega_p .
+\]
+The endpoint derivatives are $Q_t'(0)=2\Theta_t''(\pi)$ and $Q_t'(1)=-2\Theta_t''(0)$ with angular derivatives on the right. At small $t$, Poisson summation bounds the terms at $\pi$ by an exponentially small factor times a power of $t^{-1}$, while the terms at zero grow at most polynomially in $t^{-1}$. At infinity both derivatives decay exponentially. The integrals are finite. Moreover
+\[
+ Q_t(1)Q_t'(0)-Q_t(0)Q_t'(1)
+   =Q_t(0)Q_t(1)\sum_{j\ge1}\left(a_j-\frac{a_j}{1+a_j}\right)>0 .
+\]
+Thus $0<J_-<J_+$. At any $J\in[J_-,J_+]$ both edge comparisons in Section 2 can use tangents at $w=0$. Each also gains a positive multiple of $w^2$ by keeping $Q_t''\ge 2b_t a_1a_2$ on $1\le t\le2$. The mixed-product gain there is a positive multiple of $v=\min(XY,u)$. Since $v\le1/4$, $(2|w|+4v)^2\le8(w^2+v)$. Thus the excess symbol is bounded below by $c_p(1+\cos\theta\cos\phi)^2$ for $c_p>0$.
+
+The unsquared multiplier acts by adding to a spin the average of its four diagonal neighbors. This vanishes exactly when all four neighbors are opposite, and has magnitude at least $1/2$ otherwise. The failed-bond argument in Section 2 applies also to the square of this output. This proves \eqref{peierls} uniformly on the closed interval. In particular, for \emph{every} $p>2$ the model has four pure low-temperature stripe states on a nonempty interval.
+
+More generally a small field preserves \eqref{peierls} for any single orbit, since \eqref{filter} gives $|\sum_x(s_x-q_x)|\le M|\calB(s)|$ after enlarging $b$.
+
+\hd{A hand-checkable dipolar crossing}
+For $p=3$ use $F$ of Section 2 and put
+\[
+ L(w)=F(0,1+w),\quad R(w)=F(1,w),\quad
+ s_1=R(1/2)-F_*,\quad m_1=2s_1,\quad c=2[R'(1/2)-m_1].
+\]
+The width-two word $++--$ uses only the frequencies $\pm\pi/2$, so it ties width one at $J=s_1$. Here are three scalar estimates sufficient to exclude other patterns at this crossing.
+
+\subh{1 \quad The mixed coefficient}
+The lower bound $a$ of Section 2 can be taken greater than $.82$. Indeed with $x=e^{-t}$ keep only the first differentiated factor, giving
+\[
+ a\ge\frac{16}{\sqrt\pi}\int_0^\infty\sqrt t\,x^2
+      \prod_{j\ge1}(1-x^{2j})^2(1-x^{2j+1})^4\dd t .
+\]
+This is Jacobi's product for $b_t^2 a_1^2$ after cancellation. Keep degrees $2,3,4$ in the product, with all multiplicities. The remaining product is at least $1-(4x^5+2x^6)/(1-x^2)$ by the union bound. This gives the lower polynomial
+\[
+ P(x)=(1-x^2)(1-x^3)^4(1-x^4)^2(1-x^2-4x^5-2x^6).
+\]
+For $c_j=[x^j]P$ and $m_j=\lfloor\sqrt{10^{12}/(j+2)^3}\rfloor$, the subtotals of $c_j(m_j+\one_{c_j<0})$ for $j=0$--$7,8$--$14,15$--$21,22$--$28$ are respectively $543561,-393398,-97828,50579$. Squaring checks the roots. Integrating termwise gives $a\ge8\sum c_j/(j+2)^{3/2}\ge.823312$.
+
+\subh{2 \quad The left derivative}
+In the integral for $K_n^-$ of Section 2 put $t=j\pi+s$ for odd $j$. Use $\sqrt{2j\pi s+s^2}\le\sqrt{2j\pi s}(1+s/(4j\pi))$ and integrate. With $d_o(k)$ the number of odd divisors of $k$ and $x=1/23>e^{-\pi}$ this gives
+\begin{align*}
+ L'(0)=2\sum_{n\ge1}n^2K_n^-
+ &\le4\sqrt2\pi\sum_{k\ge1}d_o(k)\sqrt k\,(1+3/(8\pi k))x^k\\
+ &\le4(1.415)(22/7)\left[1.12x+1.415(1.06)x^2+
+                    \tfrac12\sum_{k\ge3}k^2x^k\right]<.925 .
+\end{align*}
+For $k\ge3$ both $d_o(k)$ and $\sqrt k$ are at most $(k+1)/2$, giving the last estimate.
+
+\hd{Interpolation at the two frequencies}
+\subh{3 \quad The right derivative}
+The contribution of the zero transverse mode to $R(w)-R(0)$ is $2\arcsin^2\sqrt w$, by Section 2. It contributes $\pi^2/4$ to $m_1$ and $\pi$ to $R'(1/2)$. Every other mode contributes a positive mixture of
+\[
+ \frac{w}{1-dw},\qquad d=\frac{4e^{-t}}{(1+e^{-t})^2}<\frac12\quad(t\ge2\pi).
+\]
+This follows by subtracting the geometric cosine sum at $w=0$. Each such term gives a nonnegative contribution to $c$ and a negative one to $3R'(1/2)-4m_1$, since the latter is $(2d-1)/(1-d/2)^2$. Thus with $\alpha=13/20$ we have
+\[
+ c\ge2(\pi-\pi^2/4)>1.34,\qquad
+ L'(0)+3R'(1/2)-4m_1<.925+3\pi-\pi^2<3\alpha/4 .
+\]
+
+\subh{The pointwise estimate}
+Use $H(w)=F_*+m_1 w+c w(w-1/2)$. For some $\rho>0$,
+\begin{equation}
+ F-H(w)-\alpha u(w+1/4)\ \ge\
+       \rho\,[u+w^2(w-1/2)^2]. \label{sone}
+\end{equation}
+For $w\ge0$, $H$ is the Hermite interpolant of $R$ at $0,1/2,1/2$. The positive power series of the right edge gives $R'''(0)>0$ and $R'''\ge R'''(0)$ for $0\le w<1$. The Hermite remainder is at least $R'''(0) w(w-1/2)^2/6$. Pass to $1$ by continuity. The mixed coefficient is at least $a-5\alpha/4>0$.
+
+For $w\le0$ use the tangent to the convex $L$ and $u=XY-w$. The remaining lower bound is
+\[
+ (-w)[m_1-c/2-L'(0)-\alpha/4+(c-\alpha)w]
+    +[a-\alpha(w+1/4)]XY .
+\]
+The first bracket takes its minimum at $-1$, where it equals $4m_1-3R'(1/2)-L'(0)+3\alpha/4>0$. The other bracket is positive. This proves \eqref{sone}.
+
+The two zeros encode the two widths. A discrete argument is needed since $w(w-1/2)$ is negative between them.
+
+\subh{An explicit margin for Section 2}
+The same right-edge calculation also bounds the slope beyond $2w$ from below. Keep the first nonzero mode at $t=2\pi+s$. Its cosine sum increases from $w=0$ by at least $2w e^{-t}(1-e^{-t})/(1+e^{-t})^3\ge 2w e^{-t}(49/50)$. Also $\sqrt{4\pi s+s^2}\ge(17/5)\min(s,(s+2)/3,2)$. The integral of this minimum against $e^{-s}\dd s$ is $1-2/(3e)-1/(3e^4)>223/300$. Using $e^{2\pi}<550$ the additional slope exceeds $8(49/50)(17/5)(223/300)/550>.034$. Together with the preceding mixed and left estimates this permits $c_0=.017$ in \eqref{diag} for $4/5\le J\le1$, hence $\kappa=.017/4$ at radius one before enlargement.
+
+\hd{The local tests and width two}
+Let $Q$ average the four nearest neighbors, $n_x=s_x(Qs)_x$, and $C_{i,j}=\cos(i\theta)\cos(j\phi)$. The multiplier of $Q$ is $w$. The identity
+\[
+ (1+C_{1,2}+C_{1,1}+C_{2,1})/8=w(w-1/2)+2u(w+1/4)
+\]
+has a nonnegative Fourier average on any periodic sign array. Indeed $1+ab+bc+ca\ge0$ for three spins at $(0,0),(1,2),(2,1)$, and we average over translations and reflections. The Fourier average of $w(w-1/2)$ equals the site average of $n_x(n_x-1/2)$, nonnegative since $n_x$ is a half-integer. Therefore at $J=s_1$, \eqref{sone} bounds the energy excess from below by the sum of the site averages of
+\[
+ (c-\alpha/2)n_x(n_x-1/2),\qquad
+ (\rho/16)[(1-T_1)(1-T_2)s]_x^2,\qquad
+ \rho[Q(Q-1/2)s]_x^2,
+\]
+where $T_i$ denotes a unit shift. Each expression has only finitely many possible values. Moreover for $J=s_1+z$ with $|z|\le1/2$ the same estimates relative to the better width retain a strictly positive first coefficient, since $c-\alpha/2>1$ and
+\[
+ -n\le n(n-1/2),\qquad n-1/2\le n(n-1/2)
+\]
+at the allowed values. For $z\ne0$, the combined first test vanishes only at $n=0$ for $z<0$ or $n=1/2$ for $z>0$.
+
+If the mixed difference vanishes everywhere the array is $a(x_1)+b(x_2)$, hence one-dimensional since it has only two values. Along the varying axis $Q(Q-1/2)s=0$ becomes $(1+T)^2(1+T^2)s=0$ after clearing a nonzero constant and a shift. Bounded solutions have period four and mean zero. These are precisely the two widths and their translates. The first test selects the correct one off the tie.
+
+By compactness, each bad square forces a failed test in some fixed enlargement. Otherwise a subsequence would give a configuration with a bad square and no failure anywhere. Use the union bound and periodize finite changes as in Section 2. This proves \eqref{peierls} for the union at $s_1$, and for each single orbit in the indicated punctured interval. Thus for each $s_1<J\le s_1+1/2$ Theorem 2 gives eight distinct width-two pure Gibbs states. No numerical phase-diagram input is needed.
+\par

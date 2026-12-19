@@ -1,0 +1,568 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,graphicx,xcolor,tikz}
+\usepackage[left=25mm,right=25mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{164F68}
+\definecolor{clay}{HTML}{9B451A}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={No magnetization jumps at any field for long-range antiferromagnetic tails},pdfauthor={Kishan Kumar and Yashraj Shukla}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TC}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ds}{\mathrm dS}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Kdim}{(2\pi)^{1-d}}
+\newcommand{\Ufun}{\mathcal U}
+\newcommand{\MR}{\mathcal M}
+\newcommand{\MA}{\mathcal A}
+\newcommand{\Trm}{\operatorname{tr}}
+
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\linehead}[1]{\par\medskip{\sffamily\bfseries\color{sea}#1}\par\nobreak\smallskip}
+\newcommand{\hd}[1]{\subsection*{#1}}
+\newcommand{\papersection}[2]{\pdfbookmark[1]{#1. #2}{sect#1}\hd{#1\quad #2}}
+\newcommand{\mh}[1]{{\sffamily\bfseries\color{ink}#1}}
+\pagestyle{plain}
+\hypersetup{hidelinks}
+\raggedbottom
+\linespread{1.065}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt plus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\footskip}{12mm}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+\allowdisplaybreaks[2]
+\title{No magnetization jumps at any field\\for long-range antiferromagnetic tails}
+\author{Kishan Kumar and Yashraj Shukla}
+\date{}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\fontsize{17}{21}\selectfont\bfseries\@title\par}
+    \vskip 1em
+    {\fontsize{13}{16}\selectfont\bfseries Generalised Superintelligence\par}
+    \vskip .35em
+    {\large\@author\par}
+  \end{center}
+  \vskip .4em}
+\makeatother
+\begin{document}
+
+\maketitle
+\begin{abstract}
+For a classical Ising model on $\ZZ^d$ with an antiferromagnetic
+tail of order $|x|^{-s}$, $d<s\le d+1$, we prove continuous
+differentiability of the free energy at every magnetic field.
+The proof compares two samples by exchanging spins across random
+cuts. The comparison also gives a modulus of continuity for the
+magnetization.
+\end{abstract}
+\section*{Introduction}
+Consider Ising spins on $\ZZ^d$ with energy
+\[
+ H_B=-J\sum_{\langle i,j\rangle}\sigma_i\sigma_j+
+ g\sum_{i<j}\frac{\sigma_i\sigma_j}{|i-j|^s}-B\sum_i\sigma_i,
+ \qquad g>0,\quad d<s\le d+1 .
+\]
+Each bond occurs once. Distance is Euclidean. Biskup, Chayes and Kivelson
+\cite[Problem 1]{BCK} ask at which nonzero fields the free energy is continuously
+differentiable. The answer given here is \textbf{every field}. The proof yields
+a modulus of continuity, including a logarithmic bound in the dipolar case
+$d=2,\ s=3$. It applies to any finite $J$.
+
+\begin{center}
+\begin{tikzpicture}[x=.455cm,y=.455cm]
+\foreach \shift/\flag in {0/0,18/1}{
+\begin{scope}[shift={(\shift,0)}]
+\foreach \x in {0,...,11}{\foreach \y in {0,...,5}{
+  \pgfmathtruncatemacro{\mask}{mod((\x+0.6*\y>4.3 ? 1 : 0)+(\x-0.55*\y>6.7 ? 1 : 0)+\flag,2)}
+  \ifnum\mask=0\fill[sea] (\x,\y) circle (.26);\else
+  \fill[clay] (\x,\y) circle (.26);\fi}}
+\draw[ink,thick] (4.6,-.5)--(1,5.5);
+\draw[ink,thick] (6.425,-.5)--(9.725,5.5);
+\end{scope}}
+\node[text=ink,font=\sffamily] at (5.5,6.55){First copy};
+\node[text=ink,font=\sffamily] at (23.5,6.55){Second copy};
+\draw[<->,ink,thick] (12.3,2.5)--(16.7,2.5);
+\end{tikzpicture}
+\end{center}
+{\small\color{ink}Each color identifies a copy of origin. Exchange sites between two samples wherever the cut pattern is odd. All observables inside an uncut region move together.}
+
+\linehead{Why the exchange helps}
+A spin flip can change the field energy throughout a region. Exchanging the
+region between two copies at the same field leaves their total field energy
+exactly unchanged. The short-range cost is confined to the cuts. A suitable
+random choice of cuts weights a pair approximately by its distance. The
+resulting quadratic form controls the square of the difference of the two
+magnetizations, with a coefficient that diverges precisely in the indicated
+power range.
+
+The argument works for bounded classical spins on a finite alphabet and
+finite-dimensional quantum spins with arbitrary finite-range interactions.
+It allows phase coexistence at the same magnetization.
+It requires neither the identity of the ordered phases nor any decay estimate
+for their correlations.
+
+\papersection{1}{Statement and conventions}
+Write $\Lambda_L=\{0,\ldots,L-1\}^d$, $N=L^d$. At each site $i$ let
+$X_i$ be a self-adjoint observable with $\|X_i\|\le1$. The on-site Hilbert
+spaces are identical and finite dimensional. A finite classical spin set is
+included by taking diagonal matrices. We use a fixed tensor product of the
+on-site spaces, with no restriction on the total spin.
+For a translation-invariant Hamiltonian in open boxes put
+\begin{equation}
+ H_L(B)=H_L^{\rm loc}+\sum_{i<j\in\Lambda_L}
+ \frac{W(j-i)}{|j-i|}X_iX_j-B\sum_{i\in\Lambda_L}X_i .
+ \label{ham}
+\end{equation}
+The local part is a sum of self-adjoint terms $h_Z$ supported on finite
+nonempty sets $Z\subset\Lambda_L$. We assume
+\begin{equation}
+ \sum_{Z\ni0}\|h_Z\|(1+\diam Z)<\infty,\qquad
+ K=\sup_L\frac1N\sum_{Z\subset\Lambda_L} (|Z|-1)\diam Z\,\|h_Z\|<\infty .
+ \label{loc}
+\end{equation}
+The first sum is on the infinite lattice and implies the second by counting
+sites. Finite-range terms, including ones that do not commute, are allowed.
+Assume $W$ is real, even, nonnegative and positive definite on $\ZZ^d$,
+meaning that its matrices on finite sets are positive semidefinite, and
+\begin{equation}
+ W(0)<\infty,\qquad
+ \sum_{z\ne0}W(z)/|z|<\infty,\qquad \sum_z W(z)=\infty.
+ \label{mass}
+\end{equation}
+Use pressure in energy units, namely
+$P_L(B)=T N^{-1}\log\Tr e^{-H_L(B)/T}$ at $T>0$ and
+$P_L(B)=-N^{-1}\min\operatorname{spec}H_L(B)$ at $T=0$.
+
+\begin{theorem}\label{main}
+For every $T\ge0$ the limiting pressure $P=\lim_L P_L$ is continuously
+differentiable on $\RR$. Write $m=P'$. For $B_2\ge B_1$,
+$t=B_2-B_1$, $x=m(B_2)-m(B_1)$ and every $R>0$,
+\begin{equation}
+ \boxed{\quad A_R x^2\le 8K+4W(0)+2R t x,\qquad
+ A_R=\sum_{z\in\ZZ^d}\frac{W(z)}{1+|z|/R}.\quad}
+ \label{master}
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{power}
+The assertion holds for pair interaction $g|z|^{-d-\alpha}X_iX_j$,
+$0<\alpha\le1$, $g>0$, plus any local part as in \eqref{loc}.
+Uniformly in $T,B_1$ and $0<t\le1/2$,
+\[
+ 0\le x\le C
+ \begin{cases}
+ t^{(1-\alpha)/(1+\alpha)}, & 0<\alpha<1,\\
+ [\log(2/t)]^{-1/2}, & \alpha=1.
+ \end{cases}
+\]
+\end{corollary}
+The constant may depend on the interaction and the dimension.
+No assertion of optimality of these moduli is needed.
+
+\papersection{2}{A sign law from random cuts}
+\begin{lemma}\label{cut}
+On any finite subset of Euclidean space and for $a,q>0$ there
+are random signs $\xi_i$ with fair marginals and correlations
+\[
+ \E\xi_i\xi_j=(1+a|i-j|)^{-q}.
+\]
+In particular this kernel is positive definite. For $a=1/R$ and $q=1$,
+\begin{equation}
+ \Pr(\xi_i\ne\xi_j)=\frac{|i-j|}{2(R+|i-j|)} .
+ \label{prob}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put the set in a ball of radius $b>0$ about the origin.
+Choose a uniform unit vector $u$ and independently choose $c$ uniformly
+from $[-b,b]$. Label each point by the sign of $u\cdot i-c$. Given $u$,
+two labels differ with probability $|u\cdot(i-j)|/(2b)$.
+Thus their correlation is $1-r/M$ where $r=|i-j|$ and
+$M=b/\E|u_1|$. The same construction works in dimension one.
+
+Let $z=aM/(1+aM)$ and take the product of $n$ independent labelings,
+where $n$ has probability generating function
+\[
+ f(v)=\left(\frac{1-z}{1-zv}\right)^q .
+\]
+Indeed the binomial expansion has nonnegative coefficients summing to
+$f(1)=1$. Multiply all the resulting labels by one independent fair sign.
+The correlation is $f(1-r/M)=(1+ar)^{-q}$. A correlation matrix is
+positive semidefinite by averaging squares.
+\end{proof}
+
+\linehead{The first moment of the error is finite}
+For the power in Corollary~\ref{power} set $s=d+\alpha$ and use
+$W(z)=g(1+|z|)^{1-s}$. The lemma gives positive definiteness. For $r\ge1$,
+\[
+ 0\le g r^{-s}-\frac{g(1+r)^{1-s}}{r}
+ \le g(s-1) r^{-s-1}
+\]
+by integration of the derivative of $v^{1-s}$. Move this difference into
+$H_L^{\rm loc}$. Its first moment is finite since $s>d$.
+Lattice shells in the maximum norm have order $n^{d-1}$ sites at Euclidean
+distances between $n$ and $\sqrt d\,n$. This proves \eqref{mass} and, by
+summing shells up to $R$, for $R\ge2$,
+\begin{equation}
+ A_R\ge c
+ \begin{cases}
+ R^{1-\alpha},&0<\alpha<1,\\
+ \log R,&\alpha=1 .
+ \end{cases}\label{growth}
+\end{equation}
+The finiteness of $A_R$ follows from $1/(1+r/R)\le R/r$ at positive $r$.
+
+\papersection{3}{An exchange between two equilibrium samples}
+Fix $L$. Use two copies of the same box at the same temperature. Copy $a$
+has field $B_a$ and state $\rho_a$, a Gibbs state at $T>0$ or any state
+supported on the ground space at $T=0$. Put
+\[
+ \rho=\rho_1\otimes\rho_2,\quad H=H_L(B_1)^{(1)}+H_L(B_2)^{(2)},\quad
+ D_i=X_i^{(2)}-X_i^{(1)},\qquad
+ x_L=\frac1N\sum_i\langle D_i\rangle ,
+\]
+with $\langle F\rangle=\Tr(\rho F)$. For every unitary $U$,
+\begin{equation}
+ 0\le\langle U^*HU-H\rangle .\label{passive}
+\end{equation}
+At zero temperature this is the minimum principle. Otherwise $\rho$ is
+the Gibbs state of $H$. In a basis of increasing energies its eigenvalues
+are decreasing. Acting by $U$ changes the populations by a doubly stochastic
+matrix. The sum of the first $k$ populations cannot increase, since the
+weights on the original populations lie in $[0,1]$ and sum to $k$.
+Summing against successive energy differences proves \eqref{passive}.
+
+Take the signs of Lemma~\ref{cut} with \eqref{prob}. Let $U$ exchange
+the two tensor factors at exactly those sites with $\xi_i=-1$.
+In a classical system this permutes pairs of configurations. Average
+\eqref{passive} over the signs.
+
+\linehead{Field and local terms}
+The change of field energy at a swapped site is $tD_i$, so the expected
+total is $tN x_L/2$. For each $Z$, the sum of the two copies of $h_Z$
+is invariant if all signs in $Z$ agree. Otherwise the change in norm is
+at most $4\|h_Z\|$. Compare each sign to one fixed site of $Z$ and use
+\eqref{prob}. The expected cost summed over $Z$ is at most $2KN/R$.
+
+\linehead{Long-range terms}
+The change of $X_i^{(1)}X_j^{(1)}+X_i^{(2)}X_j^{(2)}$ is zero if the signs
+agree and $-D_iD_j$ otherwise. Define $P_R(z)=W(z)/(1+|z|/R)$.
+On multiplying by the bond strength and its separation probability,
+the expected change of this part of the energy is
+\[
+ -\frac1{4R}\sum_{i\ne j}P_R(i-j)\langle D_iD_j\rangle .
+\]
+Here both orders of every pair occur. Adding the diagonal costs at most
+$4NW(0)$ after multiplication by $4R$, since $\|D_i\|\le2$. We obtain
+\begin{equation}
+ Q_{L,R}:=\frac1N\sum_{i,j}P_R(i-j)\langle D_iD_j\rangle
+ \le 8K+4W(0)+2Rt x_L .\label{finite}
+\end{equation}
+The calculation requires no factorization of sites within a copy.
+
+\papersection{4}{Recovering the uniform mode}
+The matrix $P_R(i-j)$ on a finite box is positive semidefinite. Indeed
+it is the average of the matrix $W(i-j)$ conjugated by the diagonal sign
+matrices of Lemma~\ref{cut}. Hence for every real $b$,
+\begin{equation}
+ \sum_{i,j}P_R(i-j)\langle (D_i-b)(D_j-b)\rangle\ge0 .
+ \label{psd}
+\end{equation}
+Factor the real positive matrix and sum the expected squares of the resulting
+self-adjoint linear combinations. Scalars in an operator expression multiply
+the identity.
+
+\linehead{The only boundary term}
+Let $a_i=\sum_{j\in\Lambda_L}P_R(i-j)$ and let
+\[
+ e_{L,R}=\frac1N\sum_i(A_R-a_i)=
+ \sum_z P_R(z)\left[1-\prod_{k=1}^d(1-|z_k|/L)_+\right].
+\]
+This is nonnegative and tends to zero at fixed $R$ by summability.
+Expand \eqref{psd} with $b=x_L$. It gives
+\begin{align*}
+ Q_{L,R}&\ge\frac1N\sum_i a_i(2x_L\langle D_i\rangle-x_L^2)\\
+ &\ge A_R x_L^2-4e_{L,R}.
+\end{align*}
+Here $2x_L\langle D_i\rangle-x_L^2\le\langle D_i\rangle^2\le4$.
+Use the definition of $x_L$ and $a_i\le A_R$ to obtain
+\begin{equation}
+ \boxed{\quad A_Rx_L^2\le 8K+4W(0)+2Rt x_L+4e_{L,R}.\quad}\label{box}
+\end{equation}
+This holds before taking limits, even for inhomogeneous $h_Z$ common to
+both copies, with the same norm budget. The pressure limit will be used
+only to identify the response.
+
+\linehead{What prevents a jump}
+Fix the cut scale $R$ while sending the volume to infinity. An order-one
+difference of the two means would cost order $A_R$ on the left.
+The right side at equal fields is bounded independently of $R$.
+It remains to connect this observation to the one-sided slopes of the
+limiting pressure, which can come from \emph{different} nearby fields.
+One cannot infer differentiability from the behavior of a single choice
+of finite-volume state at a single field.
+
+\papersection{5}{The thermodynamic limit}
+\linehead{Existence and supporting slopes}
+For clarity, the standard pressure facts used here have short finite-box
+proofs. The finite pressure changes by at most $\|H-\widetilde H\|/N$
+under a change of Hamiltonian, by eigenvalue comparison. Truncate the
+interactions at a fixed range. The neglected norm per site tends uniformly
+to zero by \eqref{loc} and \eqref{mass}. Tile a large box by disjoint cubes
+of side $n$, leaving a boundary remainder of at most $O_d(nL^{d-1})$
+sites. For fixed range, deleting all terms crossing between these cubes,
+or involving the remainder, costs at most $C(1/n+n/L)$ per site. The
+decoupled pressures add with volume weights, including the entropy of the
+unused sites. Letting $L\to\infty$ and then $n\to\infty$ makes the upper
+and lower limits agree. Removing the truncation proves existence.
+
+At $T>0$ choose the eigenbasis of $H_L(B)$ and apply scalar Jensen to
+each diagonal entry of $\exp(-H_L(B')/T)$ in that basis. Sum and apply
+Jensen again with the Gibbs probabilities. This gives
+\begin{equation}
+ P_L(B')\ge P_L(B)+(B'-B)m_L(B),\qquad
+ m_L(B)=N^{-1}\sum_i\Tr(\rho_B X_i).
+ \label{support}
+\end{equation}
+At zero temperature evaluate $H_L(B')$ in $\rho_B$ instead.
+Consequently $P_L$ and $P$ are convex and 1-Lipschitz. In particular
+$0\le x_L\le2$ if $B_1<B_2$.
+
+\linehead{Two limits in order}
+Set $B_1=B-u,\ B_2=B+u$, $u>0$. Subtract the bounds from \eqref{support}
+at the two endpoints evaluated at $B$. Then
+\[
+ 0\le\frac{P_L(B+u)+P_L(B-u)-2P_L(B)}u\le x_L .
+\]
+By \eqref{box}, sending $L$ to infinity at fixed $u,R$ gives
+\[
+ A_R\left(\frac{P(B+u)+P(B-u)-2P(B)}u\right)^2
+ \le 8K+4W(0)+8Ru .
+\]
+Let $u\downarrow0$ and then $R\to\infty$. Since $A_R\uparrow\infty$,
+the two one-sided derivatives coincide. The derivative of a differentiable
+convex function on the line is continuous. Every $m_L(B)$ now converges
+to $P'(B)$, by squeezing \eqref{support} between secant slopes. Passing to
+the limit in \eqref{box} proves Theorem~\ref{main}.
+
+\linehead{Size of the response}
+For $\alpha<1$, take $R=t^{-2/(1+\alpha)}$ in \eqref{master} and
+\eqref{growth}. Dividing by $A_R$ gives
+$x^2\le C(y^2+yx)$ with $y=t^{(1-\alpha)/(1+\alpha)}$, hence $x\le C'y$.
+For $\alpha=1$, take $R=1/t$ and use $x\le2$. This proves
+Corollary~\ref{power}.
+
+\papersection{6}{Consequences and scope}
+\linehead{Arbitrary classical boundary conditions}
+Let $\overline X_L=N^{-1}\sum_i X_i$ in the classical system. Any outside
+configuration changes the finite-box energy by $o(N)$ uniformly in the
+interior configuration. To see this, first truncate the interactions, then
+use the area bound at fixed range and the summable tail. Consequently,
+for an arbitrary boundary condition $\eta$, $T>0$ and fixed $u>0$,
+\[
+ \Pr^\eta_{B,L}\{\overline X_L\ge m(B)+v\}
+ \le\exp\left\{\frac{N}{T}
+ [P(B+u)-P(B)-u(m(B)+v)+o(1)]\right\}.
+\]
+For each $v>0$, differentiability permits a fixed small $u$ that makes
+the bracket strictly negative. The opposite deviation is handled with
+$-u$. Conditioning on the exterior gives the same estimates for any
+infinite-volume Gibbs measure. The box average therefore tends almost surely
+to the same $m(B)$ by summability of the error probabilities. At zero
+temperature the same conclusion holds for every configuration stable under
+finite changes. Its box energy for the open interaction is within $o(N)$
+of the minimum, so the secant bounds apply with an $o(1)$ error at fixed $u$.
+
+\linehead{A finite-volume correlation bound}
+Take the same state in both copies at the same field. The cross terms then
+factor, so $\langle D_iD_j\rangle=2\Cov(X_i,X_j)$. In the fixed finite
+box, let $R\to\infty$ in \eqref{finite}. This gives
+\begin{equation}
+ 0\le\frac1N\sum_{i,j}W(i-j)\Cov(X_i,X_j)\le 4K+2W(0).
+ \label{infra}
+\end{equation}
+This is an equal-time bound even in the quantum case. Passing first to
+$R=\infty$ works in this centered statement. In the proof of differentiability
+one must keep the boundary term under control.
+
+\linehead{Relation to earlier work}
+Spivak and Kivelson \cite{SK} analyzed the gain from interfaces in a
+two-dimensional electron system. Biskup, Chayes and Kivelson
+\cite[Theorem 2.1 and Section 5]{BCK} proved the zero-field result and
+posed the nonzero-field question for the competing Ising model. The
+two-copy comparison addresses that question directly. It leaves open
+transitions between states with equal magnetization, changes in stripe
+order and singularities of higher derivatives. For $s>d+1$ the mass
+in \eqref{mass} can be finite. In $d\ge2$ a jump at zero field is then
+possible for large ferromagnetic exchange at low temperature
+\cite[Theorem 2.3]{BCK}.
+
+The argument assumes summable interactions and unconstrained copies. It
+does not address a fixed-density neutralizing background, continuum
+electron gases or the existence of any specific intermediate phase.
+
+\papersection{7}{A second proof for rough or anisotropic tails}
+The positivity assumption on $W$ can be replaced by slow variation under
+fixed translations if only differentiability is wanted. Consider
+an even nonnegative summable pair strength $J(z)$ with $J(0)=0$.
+Define
+\[
+ V_R(z)=\frac{|z|J(z)}{1+|z|/R},\qquad
+ M_R=\sum_z V_R(z),\qquad p_R(z)=V_R(z)/M_R .
+\]
+Assume $M_R\to\infty$ and, for every fixed $y\in\ZZ^d$,
+\begin{equation}
+ \sum_z|p_R(z-y)-p_R(z)|\ \longrightarrow\ 0 .\label{fol}
+\end{equation}
+These conditions allow changes of sign in the Fourier transform of $V_R$.
+
+\begin{theorem}\label{rough}
+With $J(j-i)$ in place of $W(j-i)/|i-j|$ and \eqref{loc} unchanged,
+the conclusion $P\in C^1(\RR)$ still holds.
+\end{theorem}
+\begin{proof}
+Use the same exchange with the actual tail. For $z\in\Lambda_L$ put
+$v_z=N^{-1/2}D_z\rho^{1/2}$ and $e_z=N^{-1/2}\rho^{1/2}$. Set both to zero
+outside. Use the sum of Hilbert--Schmidt inner products, taking the real part.
+Then $\|v\|\le2$, $\|e\|=1$, $\langle e,v\rangle=x_L$. Let
+$T_R v=p_R*v$. The calculation of Section 3 gives
+\[
+ \langle v,T_R v\rangle\le (8K+4Rt)/M_R .
+\]
+There is no diagonal cost here. Each $T_R$ is a self-adjoint contraction.
+For fixed $S$, \eqref{fol} and summability of $p_S$ give
+$\|T_ST_R-T_R\|\le\|p_S*p_R-p_R\|_1\to0$ by dominated convergence.
+For fixed $R$, $\|T_R e-e\|\to0$ as $L\to\infty$ by the vanishing relative
+boundary of a translated box. This holds uniformly in the state, since
+$\|\rho^{1/2}\|_{\rm HS}=1$.
+
+Given $n$, choose $R_1<\cdots<R_n$ successively with
+$8K/M_{R_j}\le1/n$ and
+$\|T_{R_i}T_{R_j}-T_{R_j}\|\le1/n$ whenever $i<j$.
+Write $\bar v=n^{-1}\sum_jT_{R_j}v$. Then
+\[
+ \|\bar v\|^2\le 4/n+5/n+4t\max_j R_j/M_{R_j},\qquad
+ \langle e,\bar v\rangle=x_L+o_L(1).
+\]
+Indeed each off-diagonal inner product costs at most $4/n$ above
+$\langle v,T_{R_j}v\rangle$. Use Cauchy--Schwarz and the centered secant
+inequality of Section 5. Let $L\to\infty$, then $t=2u\downarrow0$,
+then $n\to\infty$. The derivative gap vanishes.
+\end{proof}
+
+\papersection{8}{Checking the hypotheses}
+\linehead{Example without rotational symmetry}
+If $J(z)=|z|^{-s}a(z/|z|)$ for $z\ne0$, $d<s\le d+1$,
+and $a$ is even, nonnegative, Lipschitz and positive somewhere on the
+unit sphere, the mass $M_R$ diverges. Indeed a cone inside which $a$ is
+bounded below contains at least $c n^d$ lattice sites in every sufficiently
+large dyadic annulus of radii $n,2n$. For fixed $y$ and $|z|>2|y|$,
+\[
+ |V_R(z-y)-V_R(z)|\le C |y|\,|z|^{-s}
+\]
+uniformly in $R$. This follows by bounding the angular change by
+$C|y|/|z|$ and the derivative of $r^{1-s}/(1+r/R)$ by $s r^{-s}$.
+The numerator of \eqref{fol} before normalization is thus uniformly bounded.
+The same argument works if $J$ differs from this example by $o(|z|^{-s})$
+uniformly in direction. The resulting change of $V_R$ in $\ell^1$ is
+$o(M_R)$ by first omitting a fixed ball and using the lower cone bound.
+
+In particular Theorem~\ref{rough} gives the qualitative answer to
+\cite[Problem 1]{BCK} without using the positive comparison of Section 2.
+It suffices there to realize the separation probability \eqref{prob}, for
+which the number of independent cuts has an ordinary geometric law.
+
+\linehead{Finite checks}
+The companion program \texttt{check\_swaps.py} enumerates every swap
+mask on a four-site planar set, both for diagonal Hamiltonians and for
+ones with transverse couplings. It constructs the mask probabilities by
+integrating projected spacings over direction and averaging the intensity
+of a Poisson line process with an exponential law. This gives sign
+correlation $1/(1+r/R)$. Direct evaluation on the joint density matrix
+checks \eqref{passive} and the separate field and pair changes. A second
+test checks the power split and the matrices of Section 4 on finite sets.
+Neither test enters either proof.
+
+\papersection{9}{What the formal proof checks}
+\linehead{From the Hamiltonian to the derivative}
+The accompanying Lean proof treats the classical Ising model on the
+first page, with $g=1$, any integer $d\ge1$, real $J$, and real
+$d<s\le d+1$. A general $g>0$ amounts to dividing $H_B,T$ by $g$,
+so that $J,B$ become $J/g,B/g$. Cubes of all side lengths are allowed.
+Taking side $2L+1$ and translating the exterior gives the centered cubes
+of \cite[(2.5)]{BCK}. Exterior bonds are counted once and exterior--exterior
+bonds are omitted. Internal bonds carry the factor $1/2$ in an ordered sum.
+
+\texttt{Thermal.Grid.problem\_one} proves the existence of a single $C^1$
+free energy $F=-P$ with this thermodynamic limit for every sequence of
+exterior spins, for all fields and $\beta>0$. The statements
+\texttt{no\_jump} and \texttt{ground\_no\_jump} include the response
+inequality with $A_R$ as in \eqref{master}, $W(z)=(1+|z|)^{1-s}$ and
+a convenient upper bound for the constant term,
+\[
+ 4\left[1+(s-1+|J|)\sum_{z\ne0}|z|^{-s}\right].
+\]
+The first unit pays for the diagonal. The last two terms cover the power
+replacement and the exchange, respectively. The theorems
+\texttt{spin\_limit} and \texttt{ground\_spin\_limit} identify the limiting
+mean and the density of each sequence of configurations of vanishing
+excess energy per site. Both allow varying boundary conditions.
+
+\linehead{A deterministic substitute for sampling}
+Call a matrix admissible if it satisfies every linear upper bound obeyed
+by sign products. On a finite set, write $r_{ij}=|i-j|$ and
+$F_{ij}=R/(R+r_{ij})$. Suppose $\sum c_{ij}s_i s_j\le b$ for all
+signs. Choose $s$ maximizing $\sum c_{ij}F_{ij}s_i s_j$. Comparing
+with the signs $s_i t_i$ gives, for every cut $t$,
+\[
+ \sum c_{ij}F_{ij}s_i s_j(1-t_it_j)\ge0.
+\]
+Integrate thresholds on each projected line and then average projections
+with radial weight $(2-|u|)_+$. This replaces $1-t_it_j$ by a positive
+constant times $r_{ij}$. Since $F_{ij}r_{ij}=R(1-F_{ij})$, we get
+\[
+ \sum c_{ij}F_{ij}\le\sum c_{ij}F_{ij}s_i s_j\le\sum c_{ij}s_i s_j\le b.
+\]
+Admissibility is closed under entrywise products and limits. Passing
+from $(1+tr/n)^{-n}$ to $e^{-tr}$ and integrating with the gamma density
+gives positivity for the comparison kernel of Section 4.
+
+The formal argument compares boxes of sides $m,n$ by tiling one of side
+$mn$ twice. A common ultrafilter selects limiting supporting slopes at all
+fields. The response inequality makes these slopes continuous, so secants
+identify them with the derivative. The explicit rates in Corollary~\ref{power},
+quantum extension and rough-tail argument are proved here on paper only.
+
+\section*{Research methodology}
+The authors used Generalised Superintelligence's Discovery Engine,
+a model-agnostic AI research system, to develop the mathematical
+arguments, conduct computational experiments, formalize proofs in Lean
+and prepare the manuscript. The research was conducted from
+14 to 18 December 2026. The authors take full responsibility for the
+results and all claims made in this paper.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{BCK} M. Biskup, L. Chayes and S. A. Kivelson,
+\href{https://arxiv.org/abs/math-ph/0608009}{On the absence of ferromagnetism in typical 2D ferromagnets},
+\emph{Commun. Math. Phys.} \textbf{274} (2007), 217--231.
+\bibitem{SK} B. Spivak and S. A. Kivelson,
+\href{https://doi.org/10.1103/PhysRevB.70.155114}{Phases intermediate between a two-dimensional electron liquid and Wigner crystal},
+\emph{Phys. Rev. B} \textbf{70} (2004), 155114.
+\end{thebibliography}
+\end{document}

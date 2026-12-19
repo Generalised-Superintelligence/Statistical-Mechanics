@@ -1,0 +1,84 @@
+\sectionpage{4. The boundary estimate}{4 \quad Following the tuned root}
+The implicit function theorem gives the same parameter regularity for $z_N$ as for the two pressures. At a shell endpoint the adjacent constructions agree by uniqueness and induction for $z_{N-1}$. As $V\to V_*$ along finite cutoffs the root converges to the root for $V_*$ by the uniform pressure continuity, continuity of $z_{N-1}$ and the strict interior margin in \eqref{increment}. The derivative bounds \eqref{derivatives} give
+\[
+ |\partial_u z_N|\le C\eta,\qquad
+ |\partial_t z_N|\le C\beta\eta\|W_R\|_1 .
+\]
+We compare the finite and bulk pressures along this tuned surface.
+
+\subh{Zero source and no active shells}
+At $h=0$, set
+\[
+ D_q(V,u)=\log Z_{q,N}(D,0)-|D|\PP_N,\qquad z=z_N(V,u,\beta).
+\]
+For any bounded one-center observable as in Section 3, the discrepancy between its summed finite expectations and the sum of its infinite expectations over $D$ is bounded by a constant times
+\[
+ \sum_{x\in D,y\notin D}\Psi(x-y)\le P(D)\,M_1(\Psi),
+\]
+since for displacement $r$ at most $|r|_1P(D)$ pairs cross the boundary. Replacing a periodic infinite profile by its period average in the sum costs at most $C P(D)$ times its oscillation. Indeed only incomplete period cells matter. For the bad indicator or $g_x$ the oscillation is $O(\eta)$.
+
+At $V=0$ differentiate $D_q(0,u)$ in $u$. The two observables are minus the bad indicator and $g_x$ times $\partial_u z_N$. By the preceding bounds with $V=0$,
+\[
+ |\partial_u D_q(0,u)|\le C e^{-a(\beta+u)} P(D).
+\]
+As $u\to\infty$ the finite sum goes to one by \eqref{increment}. The pressure also goes to zero. To see this directly for fixed $N$, each changed spin lies inside a hull of area at most $N$ with at least one bad center. The number of changed spins is at most $N|\calB|$. Since $E_0\ge0$,
+\[
+ e^{-G_0|z_N||D|}\le Z_{q,N}(D,0)
+ \le e^{G_0|z_N||D|}(1+e^{-u/N})^{|D|}.
+\]
+Integration from infinity now gives $|D_q(0,u)|\le C\eta P(D)$.
+
+\hd{Adding one distance range at a time}
+Along a shell interpolate $t$ and tune $z_N$ at the same time. The term from $g_x\partial_t z_N$ in $\partial_t D_q$ is bounded by $C\beta\eta \|W_R\|_1 d(R)P(D)$ by the preceding paragraph. For the pair part compare
+\[
+ \sum_{x,y\in D} W_R(x-y)\E_D(X_xX_y)
+\]
+to the infinite auxiliary expression. For the terms with both sites in $D$ use \eqref{pins} on the pair product. Summing first in one endpoint bounds the error by $C\eta\|W_R\|_1 d(R)P(D)$.
+
+\subh{Why the missing endpoints are harmless}
+At zero source the auxiliary infinite mean satisfies
+\begin{equation}
+ \E_\infty X_x=0\qquad\text{at every site}. \label{neutral}
+\end{equation}
+Indeed the infinite spin mean is periodic. A translation taking $q$ to $-q$ followed by reversal preserves the ensemble up to translating the box. The unique auxiliary limit has this symmetry and thus zero cell average. Applying $A_n$ to the periodic mean retains only its constant mode. This uses the antiperiodicity hypothesis in an essential way.
+
+Consequently the infinite pair expectation is a covariance, bounded by $C\Psi(x-y)$. The missing contribution with $x\in D,y\notin D$ is at most
+\[
+ C P(D)\sum_r |r|_1 |W_R(r)|\Psi(r)
+       \le C\eta P(D) R^{1-p}.
+\]
+Averaging the complete periodic expression over a cell costs another $C\eta\|W_R\|_1 P(D)$. Including the factor $\beta/2$, we obtain
+\[
+ |\partial_t D_q|\le C\beta\eta P(D)
+     \big[d(R)R^{2-p}+R^{1-p}\big].
+\]
+The dyadic sum converges, including for $5/2<p<3$, where the first exponent is $5-2p<0$. Integrating and adding all preceding shells proves $|D_q(V,u)|\le C\eta P(D)$ for every active kernel and at the full limit by continuity. This argument compares a single phase with its own bulk pressure while tuning the root. It does not require matching responses of the two widths to an applied field.
+
+\hd{The exterior field and the half moment}
+There remains one step before the induction closes. In a hole the same zero-source pressure must estimate the partition function even when other holes create a field. Comparing the absolute energy of all pairs across the boundary would require a first moment, which fails for $p=3$.
+
+\subh{A square-summable estimate}
+For a nonnegative kernel $K$ define $b_K(x)=\sum_{y\notin D}K(x-y)$ for $x\in D$. Minkowski's inequality and the crossing count give
+\begin{align*}
+ \|b_K\|_{\ell^2(D)}
+ &\le\sum_r K(r)\left(\#\{x\in D:x-r\notin D\}\right)^{1/2}\\
+ &\le M_{1/2}(K)\sqrt{P(D)} .
+\end{align*}
+The admissible source satisfies $|h_x|\le M b_{|V|}(x)$. For the zero-source expectation $m_x=\E_D X_x$ use \eqref{pins} and \eqref{neutral} to obtain $|m_x|\le C b_\Psi(x)$. By \eqref{moments}, uniformly through the full kernel,
+\[
+ \|h\|_2\le C\sqrt{P(D)},\qquad
+ \|m\|_2\le C\eta\sqrt{P(D)} .
+\]
+Here $p>5/2$ ensures $\sum_r |r|_1^{1/2}|V_*(r)|<\infty$.
+
+\subh{Taylor expansion at zero source}
+For $0\le\lambda\le1$ the source $\lambda h$ is admissible. The first derivative at zero of the log sum with this source is $-\beta h^{\mathsf T}m$. Its second derivative at $\lambda$ is $\beta^2 h^{\mathsf T}\cov_{\lambda h}(X)h$. The covariance matrix has absolute row and column sums at most $C\eta$ by the two-copy estimate and \eqref{moments}. Hence
+\[
+ |\log Z_{q,N}(D,h)-\log Z_{q,N}(D,0)|
+ \le \beta\|h\|_2\|m\|_2+C\beta^2\eta\|h\|_2^2
+ \le C e^{-a(\beta+u)}P(D).
+\]
+Together with the zero-source estimate, this proves \eqref{absolute} after choosing a sufficiently large $\beta$, uniformly in every parameter including $N$. It completes the induction.
+
+The stronger single-orbit result in \cite{Thermal} uses spatial symmetry to cancel a common response. Here the two widths can have different susceptibilities. We make no inference for $2<p\le5/2$ from failure of the half-moment estimate.
+\par

@@ -1,0 +1,82 @@
+\sectionpage{9. Relative pressure}{9 \quad Relative pressure and the field correction}
+\subh{Cancellation on period cells}
+At each fixed $\lambda$, the functions $S_q(\lambda,\cdot)$ have the same period average for all $q\in\calP$. This follows from covariance of the auxiliary limits and invariance of the shell under the point symmetries. The same holds for $b_q(\lambda,\cdot)$ at $V=0$.
+
+More generally let $A_q(\lambda,x)$ have this property with period $n$ and have both sup norm and Lipschitz constant in $\lambda$ at most $K_0$. Then
+\begin{equation}
+ \left|\sum_{x\in D}\left[A_q(f(x),x)-A_{q'}(f(x),x)\right]\right|
+ \le C K_0\big[P(D)+\TV_D(f)\big]. \label{cells}
+\end{equation}
+Partition the lattice into $n$ by $n$ cells. Each incomplete cell meeting $D$ contains a boundary edge and costs at most $2n^2K_0$. In a complete cell replace all fields by the value at one corner, at cost bounded by $2n^2K_0$ times the variation in that cell by internal paths. The remaining sum on the cell is zero.
+
+By \eqref{lip}, \eqref{toinf} and \eqref{cells}, for the same admissible field in both phases,
+\begin{equation}
+ \left|\sum_{x,y\in D}W_R(x-y)
+        [C_{D,q}(x,y)-C_{D,q'}(x,y)]\right|
+ \le C\eta(1+R)R^{-p}P(D). \label{trace}
+\end{equation}
+Here $C_{D,q}$ makes the label explicit. The decay on the right comes from the \emph{supremum} of the shell kernel. Summing the connected three-site estimate before applying this supremum is what makes the bound effective for every $p>2$.
+
+\subh{Starting with no active shells}
+Let $F(V,h)=\log Z_q(D)-\log Z_{q'}(D)$, suppressing $u$ and the common cutoff. For $V=0$ and any admissible $h=f$, its derivative in $u$ is the negative difference of total expected bad counts. By \eqref{badbulk} and \eqref{cells}, its magnitude is at most $C e^{-c(\beta+u)}P(D)$. As $u\to\infty$ both partition functions go to one in the fixed finite domain. Integrating gives
+\begin{equation}
+ |F(0,f)|\le C e^{-c(\beta+u)} P(D). \label{base}
+\end{equation}
+This argument uses A$_N$ at larger penalties, already available from Section 6. It requires no pressure estimate at the current cutoff.
+
+\hd{Removing one shell}
+Write $V_t=V_0+tW_R$ with $V_0$ the preceding shells. Here the subscript $0$ denotes the start of this step. On $D$ write $W$ for the matrix $W_R(x-y)$ and $m_1,m_2$ for the current means of $X$ in phases $q,q'$. Let $\bar m=(m_1+m_2)/2$ and $\Delta C=C_{D,q}-C_{D,q'}$.
+
+Holding the \emph{total} field $h$ fixed, direct differentiation of \eqref{Z} gives
+\begin{align*}
+ \partial_t F(V_t,h)&=-\tfrac{\beta}{2}
+     \left[\operatorname{tr}(W\Delta C)+
+         m_1^{\mathsf T}Wm_1-m_2^{\mathsf T}Wm_2\right],\\
+ \nabla_h F(V_t,h)&=-\beta(m_1-m_2).
+\end{align*}
+The difference of mean products equals $2(m_1-m_2)^{\mathsf T}W\bar m$. For a backward step $0<d\le t$, use the same compensated field for both phases,
+\begin{equation}
+ h_{\rm new}=h+d W\bar m,\qquad V_{\rm new}=V_{t-d}. \label{flow}
+\end{equation}
+The first-order mean terms cancel exactly, giving
+\begin{equation}
+ F(V_{t-d},h_{\rm new})-F(V_t,h)
+   =\tfrac{\beta d}{2}\operatorname{tr}(W\Delta C)+O_D(d^2).
+ \label{cancel}
+\end{equation}
+For this Taylor estimate all finite parameters are fixed. The free energies are logs of finite positive sums of exponentials of affine functions, with second derivatives bounded on bounded real field sets. Uniformity of the remainder in volume is unnecessary.
+
+\subh{Why every step is legal}
+Represent $h$ by \eqref{source}. Keep the exterior marks $b$ and let $g=\bar m$ in $D$ and $g=b$ outside. In terms of the free field the change is
+\[
+ f_{\rm new}= f+d(W_R*g)|_D .
+\]
+Indeed the exterior part of $V_t$ decreases by $dW_R$, which accounts for the extra convolution outside $D$. The new allowances $a_V,d_V$ increase by $d\|W_R\|_1$ and $d d_R$, respectively. Estimate \eqref{transport} proves both bounds of \eqref{budget} for the new field. Thus every finite step is admissible by induction from the starting one, with the same exterior marks for the two phases.
+
+\hd{Closing the induction}
+Divide the active fraction $t$ into $j$ equal backward steps. Recompute $\bar m$ at each step. Equations \eqref{trace} and \eqref{cancel} show that for some admissible terminal field $\widetilde h_j$ at $V_0$,
+\[
+ |F(V_t,h)-F(V_0,\widetilde h_j)|\le
+       C\eta t(1+R)R^{-p} P(D)+O_D(1/j).
+\]
+The bound for the remainder can depend on the shell and the fixed volume, and is uniform over these steps. Taking the supremum over all admissible fields at the preceding stage on the right and then letting $j\to\infty$ proves
+\begin{equation}
+ \sup_{h\ {\rm adm.}} |F(V_t,h)|
+   \le\sup_{\widetilde h\ {\rm adm.}} |F(V_0,\widetilde h)|
+            + C\eta t(1+R)R^{-p}P(D). \label{reverse}
+\end{equation}
+There is no need to construct a limiting path of fields.
+
+\subh{All ranges and the full tail}
+Iterate \eqref{reverse} over any finite list of preceding shells and finish with \eqref{base}. Since the radii are dyadic,
+\[
+ |F(V,h)|\le C e^{-c(\beta+u)}
+   \left[1+\sum_{j\ge0}(1+2^j R_0)(2^j R_0)^{-p}\right]P(D).
+\]
+At $V=V_*$ the free field must be zero. Keep any allowed exterior marks fixed and approximate their field by the active kernels, always with free field zero. The convergence in $\ell^1$ of the kernels implies convergence of the finite sums defining both partition functions, proving the same bound at full range.
+
+Choose $\beta$ large enough for the last display to be at most $\epsilon P(D)$ uniformly for $u\ge0$, and for the earlier counting and variation estimates. All constants were determined by the model, the reference family, the window bound and fixed geometric choices. None depends on the hull cutoff. This proves B$_N$ and completes the induction.
+
+\subh{Where the power restriction enters}
+The argument uses $\sum d_R<\infty$ and absolute summability to take the full limit. It never requires a first spatial moment of $V_*$. The divergent part of the long-range pressure comparison would have come from products of one-point functions. The field change \eqref{flow} removes them as a difference of two quadratic forms before any absolute estimate. A common nonzero thermal mean is allowed.
+\par

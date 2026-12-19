@@ -1,0 +1,54 @@
+\sectionpage{14. Coefficients and alias errors}{14 \quad Coefficients and alias errors}
+The first part of $\mu_+$, namely $2t\,\dd t$, gives the principal kernel $2/n^2$. Mark quantities computed from just this part by a superscript $\circ$. Call the other Poisson modes aliases. By \eqref{mu} their contribution $\delta_n$ is at most
+\[
+ 4\sum_{j\ge1}e^{-2\pi jn}(2\pi j/n+1/n^2)<40 e^{-2\pi n}<40/400^n .
+\]
+Set $T=40(400/399)400^{-(h+1)}$. For $n>h$, $0\le H_n-H_n^\circ\le\delta_n$ by \eqref{Hcoef}. Consequently $m\sum_{n>h}H_n$ changes by at most $mT$ and $v_j\ge v_j^\circ-2T$. From $H(0)=Q(0,0)=4\sum_{n>h}H_n$ and $f(0,0)=2(D_{h+1}^+-D_h^+)$,
+\begin{align*}
+ d^\circ(0)&=m\left[2(D^\circ_{h+1}-D^\circ_h)-4\sum_{n=h+1}^{2h}H_n^\circ\right],\\
+ D^\circ_h&=\frac{2}{(2h)^2}\sum_{j=1}^{2h-1}d_h(j)\zeta(2,j/(2h)).
+\end{align*}
+Here $\zeta(s,a)$ is the Hurwitz zeta function. The error in $d(0)$ is at most $m(2h+6)T<0.00002$, since $d_{h+1}(n)=d_h(n)$ up to $h$. The error in $P_m$ is bounded by $6mT<0.00001$ using $G_v\le v^2/2$ and the three scaled lengths bounded by $1,1,2$. This also holds with the $x$ factors replaced by two.
+
+\subh{Cancellation in the axis error}
+For a geometric kernel $q^n$, $q=e^{-t}$, let $H_n(q)$ be its projected coefficient. The error $q^n-H_n(q)$ for $1\le n<p_0$ is the cosine coefficient in the geometric remainder. Write $\W(\cos k)=\sum_j w_j e^{ijk}$ with $w_j\ge0$, $\sum w_j=4$. By \eqref{R} and the Poisson kernel,
+\[
+ 0\le q^n-H_n(q)=\frac{\sum_j w_j q^{|n-j|}}{\W(\cosh t)}
+ \le16q^{p_0}.
+\]
+This estimates the small difference between the projected alias and the \emph{full} alias at each frequency. For $n\ge p_0$ the projection vanishes. Using $mG_{n/m}\le n^2/p_0$ and summing the geometric tail gives
+\[
+ |A_m-A_m^\circ|\le 30p_0^2\delta_{p_0}<10^{-6},\qquad
+ A_m^\circ(x)=\frac1{2m}+m\sum_{n=1}^{2h}H_n^\circ G_{n/m}(x).
+\]
+Indeed for $q\le1/400$ the tail $\sum_{n\ge p_0} n^2 q^n\le2p_0^2 q^{p_0}$. The four numerical allowances above hold from $h=2$ onward by monotone geometric bounds.
+
+\hd{Computing the finite coefficients}
+Let $\tau=1/(2m)$, $D_\tau(v)=\cosh v+\cosh(\tau v)$, and define
+\[
+ b_\tau(u)=\int_0^\infty\frac{v\sinh(uv)}{D_\tau(v)^2}\,\dd v,\qquad b=b_0,\qquad 0\le u<2.
+\]
+This $b$ is local to the coefficient calculations. Changing variables $v=mt$ in Section 6 gives $B_\ell^\circ=m^{-2}b_\tau(\ell/m)$. Define
+\[
+ I_j(u)=\int_0^\infty\frac{\cosh(uv)}{(1+\cosh v)^j}\dd v
+ =\frac{2^{j-1}\Gamma(j+u)\Gamma(j-u)}{\Gamma(2j)},\qquad |u|<j.
+\]
+For the equality extend the integrand evenly and set $r=e^v$ in the resulting beta integral. In particular $b(u)=I'_2(u)$, $I_2(u)=(1-u^2)\pi u/(3\sin\pi u)$ with removable values at $0,1$.
+
+\subh{An alternating finite formula}
+For $\rho=(\cosh(\tau v)-1)/(1+\cosh v)$ the power series of $\cosh$ gives $0\le\rho\le\tau^2$. Expand $(1+\rho)^{-2}$ to $N$ terms. The terms decrease in magnitude since $2\tau^2<1$. The exact interval used for $b_\tau(u)$ has centre
+\[
+ \sum_{r=0}^{N-1}\frac{r+1}{2^r}
+ \sum_{k=-r}^r (-1)^k\binom{2r}{r+k}I'_{2+r}(u+k\tau)
+\]
+and analytic radius $(N+1)\tau^{2N}b(u)$. To obtain it use
+$(\cosh w-1)^r=2^{-r}\sum_{k=-r}^r(-1)^{r+k}\binom{2r}{r+k} e^{kw}$, pairing terms at opposite $k$ inside the integral. All arguments have $|u+k\tau|<2+r$. We choose the least $N\ge1$ with $(N+1)\tau^{2N}\le10^{-12}$. The checker also encloses rounding in the gamma and digamma evaluations.
+
+\subh{Finite tests}
+For every $h=2,\ldots,256$, \code{check\_dipolar.py} computes these intervals with Arb. It checks $v_j^\circ>2T$ for every required $j$, the bounds in \eqref{basic} on $d(0)$ and the mass, and
+\begin{equation}
+ \frac1m+\sum_{n=1}^{2h}U_n<2.5,\qquad
+ U_n=mH_n^\circ(n/m)^2. \label{U}
+\end{equation}
+For $h=256$ the principal axis coefficients also provide a reference for every larger width. The estimates in the next three sections make this replacement rigorous. Positivity of $A_m^\circ$ and the alias bound already give the last part of \eqref{basic}.
+\par

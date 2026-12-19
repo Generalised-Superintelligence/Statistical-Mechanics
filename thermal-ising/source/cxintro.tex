@@ -1,0 +1,115 @@
+\maketitle
+\begin{abstract}
+For the zero-field square-lattice Ising model with ferromagnetic
+exchange and an antiferromagnetic inverse-power interaction, we
+construct a low-temperature coexistence curve through a fixed
+crossing of two periodic ground-state families that satisfy a
+local energy bound. The pressure has an exchange-derivative jump
+on the curve. For the inverse-cube interaction we compute the
+leading displacement and the energy difference at each fixed
+crossing of consecutive widths in the checkerboard and ordinary
+stripe sequences. At the zero-temperature value of the exchange,
+heating selects the narrower pattern at the first crossing in each
+sequence and the wider pattern at later crossings. The sign is
+determined by the first unequal density of finite excitations.
+\end{abstract}
+
+\pdfbookmark[1]{Introduction}{overview}
+\section*{Introduction}
+Competing short-range ferromagnetic and long-range antiferromagnetic
+interactions on the square lattice produce periodic ground states
+\cite{GLL,D,S}. The existence of striped Gibbs states at positive
+temperature is part of Problem 3 of \cite{BCK}. The contour
+construction in \cite{Thermal} gives a
+low-temperature criterion for such states. Here we study a crossing
+between two periodic families whose energies are equal at zero
+temperature. We determine the leading change in the exchange needed
+to keep them in coexistence as the temperature increases.
+
+The construction uses a finite-range filter that vanishes on both
+perfect patterns. The remaining long-range interaction then couples
+only defects. Sections 2--5 tune the restricted pressures to equality
+at each contour cutoff and take the Gibbs-state limit. Section 6
+expresses the shift and the phase energy difference through the
+density, per site, of finite spin flips. Sections 7--13 determine
+which excitations contribute. At the first checkerboard crossing,
+for example, the same alternating square costs the same energy
+in the two patterns, but it can be placed twice as often in the
+N\'eel pattern. At later crossings the excitation energy itself
+distinguishes the families.
+
+The temperature interval can shrink with the width. In particular,
+the theorem does not assert infinitely many transitions at any fixed
+positive temperature. The discontinuity concerns the derivative with
+respect to exchange. Two coexisting phases may have the same uniform
+magnetization.
+
+\sectionpage{1. Model and results}{1 \quad Model and results}
+Let $s_x=\pm1$ on $\Z^2$, $\beta=1/T$ and
+\[
+ H_J(s)=\tfrac12\sum_{x\in\Z^2}\sum_{r\ne0}
+       (|r|^{-p}-J\one_{|r|=1})s_xs_{x+r},\qquad
+ \Pi(\beta,J)=\lim_{\Lambda\uparrow\Z^2}
+ \frac1{|\Lambda|}\log\sum_{s_\Lambda}e^{-\beta H_J^{\Lambda}(s_\Lambda)} .
+\]
+Here $|r|$ is Euclidean length, and $H_J$ denotes the interaction
+used in finite energy differences. In the dimensionless pressure
+$\Pi$, $H_J^\Lambda$ includes unordered internal pairs in square
+boxes. The inverse-power coefficient and Boltzmann constant are
+one. For a periodic configuration $q$ let $b(q)$ be the period
+average of $B_x(q)=q_x(q_{x+e_1}+q_{x+e_2})$.
+
+\tagline{Theorem 1 \quad Two orbits.}
+Let $p>5/2$ and $J_0$ be fixed. Suppose two finite orbits $\calP_0,\calP_1$ of periodic patterns under the square symmetries and translations satisfy the following conditions.
+\begin{itemize}
+ \item Each pattern has a translation taking it to its negative. The exchange signals are $b_0<b_1$ on the two orbits. Write $\dv=b_1-b_0$.
+ \item For some $\kappa>0$ every finite alteration of a pattern $q$ in the union satisfies
+ \begin{equation}
+ H_{J_0}(s)-H_{J_0}(q)\ \ge\ \kappa|\calB(s)|. \label{input}
+ \end{equation}
+ Here $\calB$ counts centers whose fixed square window matches no pattern in the union. Neighboring good windows must distinguish the patterns on their overlaps.
+\end{itemize}
+There exist $T_0,c,C>0$ and a continuously differentiable curve $J_{\rm coex}(T)$ for $0\le T<T_0$, with $J_{\rm coex}(0)=J_0$, such that for $0<T<T_0$,
+\begin{align}
+ |J_{\rm coex}(T)-J_0|&\le C T e^{-c/T},\label{location}\\
+ \partial_J^+\Pi(\beta,J_{\rm coex})-\partial_J^-\Pi(\beta,J_{\rm coex})
+     &\ge\beta(\dv-Ce^{-c/T}). \label{kink}
+\end{align}
+At this common exchange every pattern gives an extremal infinite-volume Gibbs state $\mu_q$ with $\sup_x\mu_q(s_x\ne q_x)\le Ce^{-c/T}$ and summable connected spin correlations. Their means have the spatial symmetries of the corresponding pattern. The right and left pressure derivatives refer to changes in $J$ at fixed temperature.
+
+The theorem gives a local construction of periodic extremal
+states on a first-order coexistence curve. Its temperature bound
+depends on the two orbits and their finite-change estimate.
+
+\hd{Applications to the square lattice}
+Write $u_h(j)=(-1)^{\lfloor j/h\rfloor}$ and
+\[
+ K_n^\pm=\sum_{y\in\Z}(\pm1)^y(n^2+y^2)^{-p/2},\quad
+ D_h^\pm=\sum_{n\ge1}K_n^\pm\dist(n,2h\Z).
+\]
+For each row of the table take the corresponding pair of patterns at widths $h,h+1$, including all translates and orientations.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Pattern of width $h$ & Zero-temperature tie $J_0$ & $b(q_h)$\\
+\midrule
+$u_h(x_1)(-1)^{x_2}$ & $c_h=(h+1)D_h^--hD_{h+1}^-$ & $-2/h$\\
+$u_h(x_1)$            & $s_h=(h+1)D_h^+-hD_{h+1}^+$ & $2-2/h$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both rows $\dv=2/[h(h+1)]$. Antiperiodicity is immediate. For $p>5/2$, \cite[Sec.~12]{Thermal} deduces \eqref{input} from the two ground-state papers \cite{D,S}. Thus Theorem 1 applies separately to each fixed $h$. The temperature bound can shrink with $h$.
+
+\subh{Two short routes for $p=3$}
+The independent energy calculation of \cite[Sec.~11]{Thermal} supplies \eqref{input} at $s_1=1.258538518\ldots$. In particular we get at least twelve distinct pure stripe states there after tuning $J$ with $T$, four near width one and eight near width two. Section 7 below proves \eqref{input} directly at $c_1$ and identifies a thermal selection effect.
+
+\tagline{Theorem 2 \quad The first checkerboard transition.}
+For $p=3$ and $J_0=c_1=0.41520305587\ldots$, write $\lambda$ for the common ground-state energy per spin and put $A=-16\lambda-16(1-c_1)+2\sqrt2$. At the curve of Theorem 1,
+\begin{equation}
+ J_{\rm coex}(T)=c_1+\tfrac12 T e^{-A/T}\big(1+O(e^{-a/T})\big),
+ \qquad a>0. \label{asymptotic}
+\end{equation}
+At $J=c_1$ every translation-invariant Gibbs measure has probability at most $C e^{-c/T}$ of equal endpoints on any given nearest-neighbor bond. Such measures converge to the equal mixture of the two N\'eel translates as $T\downarrow0$.
+
+Section 9 treats the first ordinary crossing. Sections 10--12 prove the reversal in both sequences. Section 13 completes the classification of the cheapest finite changes. The pressure and latent heat formulas are in Section 6.
+\par

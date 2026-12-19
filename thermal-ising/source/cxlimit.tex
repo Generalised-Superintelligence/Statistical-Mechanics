@@ -1,0 +1,64 @@
+\sectionpage{5. The physical transition}{5 \quad Removing the cutoff}
+From now on let $V=V_*$, $u=0$, $h=0$, and use the tuned values $z_N=z_N(V_*,0,\beta)$. By \eqref{increment} the limit $z_\infty$ exists, with
+\[
+ |z_\infty|\le C e^{-a\beta},\qquad
+ J_{\rm coex}(T)=J_0+\frac{T}{\dv}z_\infty(1/T).
+\]
+
+\subh{Comparing two consecutive cutoffs}
+We give the extra comparison needed for regularity. In one finite domain take two independent samples with the same exterior pattern, at $(N,z_N)$ and $(N-1,z_{N-1})$. As in \cite[Sec.~7]{Thermal}, form vertices by merging touching or overlapping outermost filled hulls from the two samples. Exchange their full contents. A vertex containing a hull of area $N$ is pinned because the second cutoff forbids it. No other geometric pin is needed.
+
+The log weight on the exchange orbit has the usual pair factors and also a one-vertex factor from $z_N-z_{N-1}$. Indeed the common part of the $g$ sum cancels. On a vertex $U$ the oscillation of this extra log factor is at most $2G_0 |z_N-z_{N-1}||U|$. Decompose its exponential into its minimum and the nonnegative remainder, as in the two-copy proof. This produces a pin with a uniformly chosen witness in $U$, at probability at most $2G_0|z_N-z_{N-1}|$ for each specified witness. Exchanging unpinned bond components gives the usual cancellation for the difference of local means.
+
+A path to a source witness is bounded after summation by $C\|\Psi\|_1 |z_N-z_{N-1}|$ per starting site. For a geometric pin the last hull on the path must have volume $N$. In the last $H$ factor of the path series in Section 3 retain only those hulls. Its mass is bounded by $C e^{-a\beta\sqrt N}$ by counting and \eqref{supp}, including the possible endpoints in that hull. All earlier factors still sum as a geometric series. Consequently for any spin cylinder function $Y$ on a set $I$,
+\begin{equation}
+ |\E_{N,z_N}Y-\E_{N-1,z_{N-1}}Y|
+   \le C\|Y\|_\infty |I| e^{-a\beta\sqrt N}. \label{cutcomp}
+\end{equation}
+This holds uniformly in the finite domain and in the auxiliary infinite-volume limit. It also holds for a product on two fixed stencils independently of their separation. For $N=1$ the second sample is simply the reference.
+
+\hd{Gibbs states and the pressure jump}
+The infinite auxiliary limits at successive tuned cutoffs converge on cylinders by \eqref{cutcomp}. The result $\mu_q$ has the symmetries fixing $q$. Equivalently take squares $D$ and $N=|D|$. The difference from the corresponding infinite auxiliary expectation tends to zero by \eqref{pins} and its common summable kernel. This last sequence has no effective volume cutoff and requires only that thickened bad centers stay in the square.
+
+Deep inside the square every microscopic spin reassignment on a fixed finite set is permitted. By the energy and exchange identities of Section 2 the conditional laws there are exactly physical at $J_0+z_N/(\beta\dv)$. Summability and convergence of the exchange pass these laws to the limit, so $\mu_q$ is Gibbs at $J_{\rm coex}$. The probability of differing from $q$ at any one site is $O(e^{-a\beta})$ by \eqref{supp}. The covariance bound passes to the limit. For a fixed cylinder against any bounded cylinder outside a growing box, it is bounded by a fixed multiple of the tail of the common summable kernel times the two norms. As in \cite[Sec.~10]{Thermal}, this proves tail triviality and extremality.
+
+\subh{A supporting line for the unrestricted pressure}
+The physical pressure exists by the ordinary tiling argument. Cutting the edges between side-$l$ tiles costs at most a constant times $\sum_r |W_J(r)|\min(1,|r|_1/l)$ per site, tending to zero, with $W_J$ the pair coefficient. Both upper and lower comparisons follow by summing over all tile configurations. Including interactions with an arbitrary fixed exterior changes the normalized log sum by $o(1)$ uniformly, by the same estimate.
+
+For a Gibbs state $\mu$ at $J$ whose expected exchange signal has a spatial average $\bar b_\mu$, compare the two conditional box partition functions at $J'$ and $J$ for the same exterior. Jensen's inequality for the exponential of the change gives a lower bound on the log difference by $\beta(J'-J)$ times the conditional expected sum of internal and crossing nearest-neighbor products at $J$. Integrate over the exterior of $\mu$ and pass to the limit. The crossing nearest-neighbor count is $O(|\partial\Lambda|)$, so
+\begin{equation}
+ \Pi(\beta,J')-\Pi(\beta,J)\ge\beta(J'-J)\bar b_\mu. \label{support}
+\end{equation}
+At the tuned exchange, the two families have $\bar b_{\mu_q}=b_i+O(e^{-a\beta})$. Apply \eqref{support} to the lower signal on the left and the higher signal on the right. The pressure is convex, proving \eqref{kink} for the physical system, with no identification of the auxiliary pressure required.
+
+\hd{Smoothness to first order}
+Let $\Delta\PP_N=\PP_{N,1}-\PP_{N,0}$, with $z$ still free in a neighborhood of $z_N$. For fixed $N$, the implicit differentiation justified in Section 3 gives
+\[
+ z_N'(\beta)=-\frac{\partial_\beta\Delta\PP_N(z_N,\beta)}
+                       {\partial_z\Delta\PP_N(z_N,\beta)} .
+\]
+The denominator is bounded below by $1/2$. The numerator uses the energy at $J_0$, because $z$ is held fixed under the partial derivative.
+
+\subh{Uniform derivative control}
+Write the finite core as a sum of translates of a bounded local function $\phi_x(s)$. Its relative energy is the sum of $\phi_x(s)-\phi_x(q)$, and outside the allowed hulls these differences vanish by the pure collars. The negative derivative of the bulk log sum in $\beta$ is the period average of the expectation of
+\[
+ \phi_x(s)-\phi_x(q)+\tfrac12\sum_r V_*(r)X_x X_{x+r}.
+\]
+The first term has a fixed stencil. The other terms have two fixed stencils and coefficients of finite absolute sum. The expectation is $O(e^{-a\beta})$ by contour suppression. By \eqref{cutcomp} its change between consecutive tuned cutoffs is $O(e^{-a\beta\sqrt N})$, uniformly in the period cell. The same comparison applies to $g_x$ in the denominator. Thus
+\[
+ |z_N'|\le Ce^{-a\beta},\qquad
+ |z_N'-z_{N-1}'|\le Ce^{-a\beta\sqrt N}.
+\]
+At cutoff zero both energy corrections and the root derivative vanish.
+
+The derivatives converge uniformly on the large-$\beta$ half-line. The limit $z_\infty$ is continuously differentiable and $|z_\infty'(\beta)|\le Ce^{-a\beta}$. It follows that
+\[
+ \frac{\dd}{\dd T}J_{\rm coex}(T)
+       =\frac{z_\infty(\beta)-\beta z_\infty'(\beta)}{\dv}
+       \ \longrightarrow\ 0\qquad(T\downarrow0).
+\]
+Together with \eqref{location} this gives the claimed continuously differentiable extension to zero. This proves Theorem 1. \hfill$\square$
+
+\subh{What has been located}
+The finite-volume sums are smooth. The singularity in \eqref{kink} is a statement about the infinite-volume pressure. Its lower bound comes from distinct equilibrium states with distinct nearest-neighbor correlations. The curve is independent of the auxiliary cutoffs for large $\beta$. Two distinct tuned exchanges would contradict convexity by comparing the higher-signal state at the smaller exchange with the lower-signal state at the larger one.
+\par

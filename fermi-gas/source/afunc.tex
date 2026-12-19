@@ -1,0 +1,126 @@
+\section{From resolvent estimates to R\'enyi entropy}
+\label{sec:area-functional-reduction}
+
+\subsection{A quantitative reduction lemma}
+\label{lem:area-functional-reduction}
+For \(r\ge 2\), let \(\mathcal L_r\) be a linear functional of the form
+\begin{equation}
+ \mathcal L_r(g)=\int_{0}^{1}g'(t)\,d\mu_r(t),\qquad
+ |\mu_r|(I)\le C_q |I|^{1-q}
+ \quad (0<q<1)
+ \label{eq:area-functional-shift}
+\end{equation}
+for intervals \(I\subset[0,1]\), with constants independent of \(r\). This includes normalized trace differences with a signed spectral-shift density. It also includes differences of such functionals and bounded multiples of the continuum coefficient described below. The representation defines \(\mathcal L_r(g)\) for all absolutely continuous tests whose derivative is integrable against \(|\mu_r|\).
+
+For \(z>-1\) set \(f_z(t)=t/(1+zt)\). Suppose there are \(\kappa>0\), \(M\ge 0\) and \(D\ge 1\) such that
+\begin{equation}
+ \begin{split}
+ |\mathcal L_r(f_z)|&\le C r^{-\kappa}
+    \bigl(1+|z|+(1+z)^{-1}\bigr)^M,\\
+ |\mathcal L_r(t^j)|&\le C D^j r^{-\kappa}\qquad (j\ge 1).
+ \end{split}
+ \label{eq:area-functional-tests}
+\end{equation}
+Then for each fixed \(\alpha>0\) there exist \(C^\star_\alpha>0\) and \(\delta_\alpha>0\) such that
+\begin{equation}
+ |\mathcal L_r(h_\alpha)|\le C^\star_\alpha r^{-\delta_\alpha}.
+ \label{eq:area-functional-rate}
+\end{equation}
+The constants may also depend on the bounds in
+\eqref{eq:area-functional-shift}--\eqref{eq:area-functional-tests}.
+Here \(h_\alpha(t)=(1-\alpha)^{-1}\log(t^\alpha+(1-t)^\alpha)\) when \(\alpha\ne 1\), and \(h_1(t)=-t\log t-(1-t)\log(1-t)\), with zero values at the endpoints. In the proof we may take \(\delta_\alpha\) to be the smaller of the exponents in \eqref{eq:area-cut-rate} and \eqref{eq:area-analytic-rate}.
+
+\subsection{Resolvent representation of the two endpoint cuts}
+Fix \(\alpha\) and put \(\beta=\min(1,\alpha)\).
+There exist \(a,b>0\) with \(a<1/2\) such that \(h_\alpha\) is holomorphic on the rectangle
+\[
+ -a<\operatorname{Re} w<1+a,\qquad |\operatorname{Im} w|<b
+\]
+slit along \([-a,0]\) and \([1,1+a]\). For \(\alpha\ne 1\) take principal powers of \(w\) and \(1-w\). Their sum has positive real part in a thin enough slit rectangle. Near either endpoint the sum tends uniformly to one. On the rest of the interval the sum is positive and stays away from zero in a complex neighborhood by compactness. The principal logarithm of the sum therefore supplies the stated branch. For \(\alpha=1\) use the two principal logarithms directly.
+
+Let \(\rho_-(s)\) and \(\rho_+(s)\) be the upper boundary value minus the lower one, divided by \(2\pi i\), at \(w=-s\) and \(w=1+s\), respectively, for \(0<s<a\). Both satisfy
+\begin{equation}
+ |\rho_-(s)|+|\rho_+(s)|\le C_\alpha s^\beta.
+ \label{eq:area-functional-jumps}
+\end{equation}
+For \(\alpha\ne1\) only the power with negative real argument jumps. Its change is \(O(s^\alpha)\), and the logarithm is Lipschitz near one. For \(\alpha=1\) the jump of the corresponding logarithm is \(2\pi i\) up to sign, with prefactor of magnitude \(s\).
+
+Cauchy's formula on the slit rectangle gives, for \(0<t<1\),
+\begin{equation}
+ h_\alpha(t)=g(t)-\int_0^a\frac{\rho_-(s)}{s+t}\,ds
+                   +\int_0^a\frac{\rho_+(s)}{1+s-t}\,ds ,
+ \label{eq:area-functional-cutrepr}
+\end{equation}
+where \(g\) is holomorphic on an open neighborhood of \([0,1]\). In this formula \(g\) is the outer boundary integral. To see the signs, the upper side of each real slit is traversed from left to right, so the inner contribution at a cut point \(x\) is its jump divided by \(2\pi i(x-t)\). Use small detours around \(0,1\) and the two outer endpoints of the slits. The branch is bounded on those detours, so their integrals vanish for fixed \(t\). This also gives the representation when one or both jumps vanish identically.
+
+For \(s>0\) the two kernels in \eqref{eq:area-functional-cutrepr}, after omitting their constants, are
+\[
+ -\frac{1}{s+t}+\frac{1}{s}=\frac{f_{1/s}(t)}{s^2},
+ \qquad
+ \frac{1}{1+s-t}-\frac{1}{1+s}
+     =\frac{f_{-1/(1+s)}(t)}{(1+s)^2}.
+\]
+Both resolvent parameters lie in the specified real range. If \(0<q<\beta\), the interval bound in \eqref{eq:area-functional-shift} gives
+\begin{equation}
+ \int_0^1\frac{d|\mu_r|(t)}{(s+t)^2}
+ +\int_0^1\frac{d|\mu_r|(t)}{(1+s-t)^2}
+ \le C_q s^{-1-q},\qquad 0<s<a.
+ \label{eq:area-functional-kernelshift}
+\end{equation}
+For the first integral use \(0\le t\le s\) and
+\(2^j s<t\le 2^{j+1}s\) for \(j\ge0\). The latter contributes at most
+\(C_q(2^j s)^{-1-q}\) by \eqref{eq:area-functional-shift}. The other endpoint is identical by reflection. The same estimates with Lebesgue measure show that the cut representations are absolutely continuous as functions of \(t\). Equations \eqref{eq:area-functional-jumps} and \eqref{eq:area-functional-kernelshift} allow differentiation and Fubini against \(\mu_r\).
+
+Truncate each resolvent integral to \(s\ge\epsilon\), for \(0<\epsilon<a\). The part with \(s<\epsilon\) has \(\mathcal L_r\) bounded in magnitude by \(C_\alpha\epsilon^{\beta-q}\), using the derivatives of the kernels. On \(s\ge\epsilon\), for each of the two parameters \(z\) one has \(1+|z|+(1+z)^{-1}\le C/s\). Thus \eqref{eq:area-functional-tests} bounds the truncated integrals by \(C_\alpha r^{-\kappa}\epsilon^{-M-1}\). Here the worst weight is \(s^{\beta-2-M}\), bounded by \(s^{-2-M}\) for \(s\le a<1\). In total the cut contribution satisfies
+\begin{equation}
+ C_\alpha\bigl(\epsilon^{\beta-q}+r^{-\kappa}\epsilon^{-M-1}\bigr)
+ \le C'_\alpha r^{-\delta_{\rm cut}},\qquad
+ \delta_{\rm cut}=\frac{\kappa(\beta-q)}{M+1+\beta-q},
+ \label{eq:area-cut-rate}
+\end{equation}
+with \(\epsilon=(a/2)r^{-\kappa/(M+1+\beta-q)}\).
+
+\subsection{Analytic remainder}
+Choose a Bernstein ellipse of parameter \(\rho>1\) for the coordinate \(x=2t-1\) on which \(g'((x+1)/2)\) is holomorphic, including a neighborhood of the closed ellipse. The degree-\(n\) Chebyshev sum for \(g'\) on \([0,1]\) has error at most \(C_\alpha\rho^{-n}\) in the uniform norm. Its coefficients satisfy \(|a_j|\le C_\alpha \rho^{-j}\). These bounds follow from the Laurent expansion at \(x=(w+w^{-1})/2\) and Cauchy's estimate on \(|w|=\rho\).
+
+Let \(p_n(t)\) be the integral from \(0\) to \(t\) of that Chebyshev sum. For a polynomial \(p(t)=\sum_j p_j t^j\) use the coefficient bound \(\sum_j |p_j|D^j\). The Chebyshev recurrence for \(T_j(2t-1)\) shows that this bound on \(T_j(2t-1)\) is at most \(B^j\), with \(B=4D+3\). Indeed the two terms of the recurrence have bounds \((4D+2)B^j\) and \(B^{j-1}\), respectively. Integrating a polynomial from zero multiplies its coefficient bound by at most \(D\). Consequently \(p_n\) has coefficient bound at most \(C_\alpha B^n\). The second part of \eqref{eq:area-functional-tests} applies to it, while \eqref{eq:area-functional-shift} on the full interval controls \(g-p_n\). Taking \(n=\lfloor \kappa\log r/(\log B+\log\rho)\rfloor\) gives
+\begin{equation}
+ |\mathcal L_r(g)|\le C_\alpha\bigl(\rho^{-n}+r^{-\kappa}B^n\bigr)
+ \le C'_\alpha r^{-\delta_{\rm an}},\qquad
+ \delta_{\rm an}=\frac{\kappa\log\rho}{\log B+\log\rho}.
+ \label{eq:area-analytic-rate}
+\end{equation}
+This and \eqref{eq:area-cut-rate} prove the lemma. The distinction between approximation in \(g'\) and approximation in \(g\) keeps the error uniform in the number of eigenvalues.
+
+\paragraph{Recovering the monomial estimate from resolvents.}
+If only the resolvent estimate in \eqref{eq:area-functional-tests} is available, it implies the monomial estimate with \(\kappa\) replaced by \(\kappa/2\) and \(D=8\), up to a constant. To see this, write
+\[
+ F_r(z)=\int_0^1(1+zt)^{-2}\,d\mu_r(t).
+\]
+This is holomorphic for \(|z|<1\) and bounded uniformly in \(r\) for \(|z|\le 3/4\). On the real interval \([-1/4,1/4]\) it equals \(\mathcal L_r(f_z)\), so is \(O(r^{-\kappa})\). The Chebyshev coefficients of \(F_r(x/4)\) are therefore bounded by \(C\min(r^{-\kappa},4^{-j})\), using the real interval estimate and then the ellipse of parameter four. On the ellipse of parameter two, sum this bound times \(2^j\), splitting at \(\lfloor\kappa\log r/\log 4\rfloor\), to obtain \(O(r^{-\kappa/2})\). The disk \(|z|\le 1/8\) lies inside this rescaled ellipse. Cauchy's estimate at that radius and
+\[
+ F_r(z)=\sum_{j\ge0}(-z)^j\mathcal L_r(t^{j+1})
+\]
+give the asserted estimate. Hence the real-resolvent bound and the interval estimate alone also yield a power rate.
+
+\subsection{Continuity of the continuum coefficient}
+For test functions with the above endpoint behavior, define
+\begin{equation}
+ \mathcal U(g)=\int_0^1
+  \frac{g(t)-(1-t)g(0)-t g(1)}{t(1-t)}\,dt
+   =\int_0^1 g'(t)\log\frac{1-t}{t}\,dt.
+ \label{eq:area-u-shift}
+\end{equation}
+The second equality is integration by parts after subtracting the affine interpolant. The boundary terms vanish, and the derivative of the interpolant integrates to zero against the logarithm. The absolute mass of the logarithmic density on an interval of length \(h\le1\) is at most \(C h\log(e/h)\), by bounding the integrals of \(-\log t\) and \(-\log(1-t)\) separately. It thus satisfies \eqref{eq:area-functional-shift} for every \(q>0\). In particular all cutoff errors in \eqref{eq:area-functional-cutrepr} and uniform derivative approximations also converge for \(\mathcal U\). A subtraction of \(c_r\mathcal U\) with bounded \(c_r\) preserves the spectral-shift hypothesis. Direct integration gives
+\[
+ \mathcal U(f_z)=\frac{\log(1+z)}{1+z}.
+\]
+For the entropy use \(t=(1+e^{-x})^{-1}\) in the first integral of \eqref{eq:area-u-shift}, so \(dt/[t(1-t)]=dx\). For \(\alpha\ne1\) the symmetric integrand on \(x>0\) is
+\(\bigl[\log(1+e^{-\alpha x})-\alpha\log(1+e^{-x})\bigr]/(1-\alpha)\).
+The exponential series gives
+\(\int_0^\infty\log(1+e^{-x})\,dx=\pi^2/12\).
+At \(\alpha=1\) the integrand is
+\(\log(1+e^{-x})+x/(1+e^x)\), with the same integral for each summand. Hence
+\[
+ \mathcal U(h_\alpha)=\frac{\pi^2}{6}(1+\alpha^{-1}),\qquad \alpha>0 .
+\]

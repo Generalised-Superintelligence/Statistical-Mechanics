@@ -1,0 +1,67 @@
+\sectionpage{14. Comparison with earlier results}{14 \quad Comparison with earlier results}
+Gleiser, Tamarit and Cannas \cite{GTC} found a nearly vertical transition between widths one and two by Monte Carlo. Pighin and Cannas \cite[Fig.~8 and conclusions]{PC} compared several pairs of free energies and reported vertical transition lines within their numerical resolution up to $J=4$. An exponentially small displacement is consistent with these observations. We give no numerical lower bound on the temperatures at which the leading terms are accurate.
+
+\subh{Analytic and computational inputs}
+Restricted pressures and contour-size induction have precedents in Pirogov--Sinai theory \cite{BK}. The main issues for the signed dipolar tail are the effect of the boundary on the log sums and the interactions across holes that remain after a contour is removed. The comparison of whole configurations here uses the replica argument in \cite{Thermal}, related to disagreement methods \cite{BM}.
+
+Theorems 2 and 4 use the same contour lemmas and obtain their
+energy inputs in Sections 7--8 and 10. Theorem 3 uses the
+window argument in \cite[Sec.~11]{Thermal}. Theorems 5 and 6
+also use the mixed-kernel comparison in \cite{D}. The
+computational checks cover scalar bounds, finite enumerations
+and interval inequalities. Section 12 separates the
+discrete two-column inequality from the spectral estimates needed
+to apply it. The finite enumerations bound the exceptional shapes.
+The contour induction and the infinite-volume limit are given in
+Sections 2--5.
+
+The role of concentration can be isolated from the contour argument.
+Suppose that for every finite set of sites one can choose a larger
+volume with exterior pattern $q$ in which the one-site error
+probabilities on that set are all at most $\epsilon$. Compactness
+then yields a Gibbs law with the same bounds at every site. Indeed,
+the one-site balance equations are closed under weak limits by
+absolute summability of the interaction. Inside any finite block,
+removing the Boltzmann factor makes the reweighted law invariant
+under every interior spin flip, which gives the block conditional law.
+For two different patterns, bounds whose sum is less than one
+separate the laws at any site of disagreement. The uniform estimates
+and the identification of the coexistence curve require the preceding
+contour analysis.
+
+\subh{Remaining questions}
+The proof applies to each fixed width separately. How rapidly does its temperature range shrink? Section 12 gives increasingly close energy levels. Their collective effect when width and inverse temperature grow together requires a uniform pressure expansion. At $J_*$ a positive finite-flip cost coexists with a vanishing cost per unit length for widely separated walls. The ordering transition to disorder and the structure of nonperiodic interface states remain separate problems.
+
+\input{cxenergy}
+\input{cxgas}
+\input{cxstrip}
+\input{cxgeometry}
+\input{cxphysical}
+\input{cxmixing}
+\input{cxtangent}
+
+\section*{Research methodology}
+The authors used Generalised Superintelligence's Discovery Engine,
+a model-agnostic AI research system, to develop the mathematical
+arguments, conduct computational experiments, formalize proofs in Lean
+and prepare the manuscript. The research was conducted from
+14 to 18 December 2026. The authors take full responsibility for the
+results and all claims made in this paper.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}
+\bibitem{GLL} A. Giuliani, J. L. Lebowitz and E. H. Lieb. \href{https://arxiv.org/abs/cond-mat/0604668}{Ising models with long-range antiferromagnetic and short-range ferromagnetic interactions}. Phys. Rev. B \textbf{74}, 064420 (2006).
+\bibitem{BCK} M. Biskup, L. Chayes and S. A. Kivelson. \href{https://doi.org/10.1007/s00220-007-0260-0}{On the absence of ferromagnetism in typical 2D ferromagnets}. Commun. Math. Phys. \textbf{274}, 217--231 (2007), Section 5.
+\bibitem{GTC} P. M. Gleiser, F. A. Tamarit and S. A. Cannas. \href{https://arxiv.org/abs/cond-mat/0110182}{Metastable states in ultrathin magnetic films}. Physica D \textbf{168--169}, 73--79 (2002).
+\bibitem{PC} S. A. Pigh\'in and S. A. Cannas. \href{https://arxiv.org/abs/cond-mat/0611260}{Phase diagram of an Ising model for ultrathin magnetic films}. Phys. Rev. B \textbf{75}, 224433 (2007).
+\bibitem{BK} M. Biskup, C. Borgs, J. T. Chayes and R. Koteck\'y. \href{https://arxiv.org/abs/math-ph/0312041}{Partition function zeros at first-order phase transitions. Pirogov--Sinai theory}. See Sec.~4.
+\bibitem{BM} J. van den Berg and C. Maes. \href{https://doi.org/10.1214/aop/1176988728}{Disagreement percolation in the study of Markov fields}. Ann. Probab. (1994).
+\bibitem{Thermal} K.~Kumar and Y.~Shukla. \emph{Stripe order at positive temperature in the square-lattice dipolar Ising model}, Sections 2--4, 7 and 10--12.
+\bibitem{D} K.~Kumar and Y.~Shukla. \emph{Ground states of the square-lattice dipolar Ising model at every exchange strength}, Sections 6--12 and Appendices B and G.
+\bibitem{S} K.~Kumar and Y.~Shukla. \emph{Ground states of the square-lattice Ising model with competing interactions for every summable inverse power}, Sections 3--10 and 18E.
+\bibitem{MT} M. Madiman and P. Tetali. \href{https://doi.org/10.1109/TIT.2010.2046253}{Information inequalities for joint distributions, with interpretations and applications}. IEEE Trans. Inf. Theory \textbf{56}, 2699--2713 (2010).
+\bibitem{Timar} \'A. Tim\'ar. \href{https://doi.org/10.1090/S0002-9939-2012-11333-4}{Boundary-connectivity via graph theory}. Proc. Amer. Math. Soc. \textbf{141}, 475--480 (2013).
+\end{thebibliography}
+\endgroup

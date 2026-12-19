@@ -1,0 +1,68 @@
+\sectionpage{2. Spectral and line energies}{2 \quad Stationarity and line energies}
+A stationary law has correlations $\E s_0s_z=\int\exp(i k\cdot z)\,\dd\sigma(k)$ for a probability measure on $[-\pi,\pi]^2$ with sides identified. One construction takes weak limits of the normalized expected squared Fourier sums on increasing squares. The mass is one, and each fixed Fourier coefficient converges by stationarity. At zero field the energy per site is $\int f_J\,\dd\sigma$, where
+\begin{equation}
+ f_J(\theta,\phi)=\frac12\sum_{r\ne0}|r|^{-3}\cos(r_1\theta+r_2\phi)
+          -J(\cos\theta+\cos\phi). \label{fourier}
+\end{equation}
+At nonzero field subtract $B\E s_0$. Throughout, all interactions are absolutely summable.
+
+\subh{Why this tests every configuration}
+For any configuration, average its translates over squares realizing the lower energy limit and pass to a weakly convergent subsequence of these probability laws. The limit is stationary by the negligible relative boundary. For a fixed range, its energy per site is the corresponding limit of the open-square energies by the same boundary estimate. The discarded tail is uniformly bounded by half the sum of the absolute pair coefficients outside that range. This proves the lower bound for arbitrary configurations. A periodic pattern attains its orbit energy by direct averaging. The same truncation shows that copying a large square of an optimal pattern periodically gives energies converging to the minimum as the square grows, even with incompatible side lengths.
+
+\subh{The two effective interactions}
+Fix a coordinate. Along its Fourier axis the nonconstant cosine coefficients of the dipolar part of \eqref{fourier} are $K_n^+$. Along the line where the other Fourier coordinate is $\pi$ they are $K_n^-$. Poisson summation transverse to the line gives, with $a_+=2\pi$, $a_-=\pi$,
+\begin{align}
+ K_n^\pm&=\int_0^\infty e^{-nt}\,\dd\mu_\pm(t),\nonumber\\
+ \dd\mu_\pm(t)&=\left[2t\,\one_{\{\pm=+\}}+
+ 4\sum_{j\ge0}\sqrt{\big(t^2-(a_\pm+2\pi j)^2\big)_+}\right]\dd t. \label{mu}
+\end{align}
+Indeed the Fourier transform of $(n^2+y^2)^{-3/2}$ at angular frequency $w>0$ equals $2w\,{\rm K}_1(nw)/n=2\int_w^\infty e^{-nt}\sqrt{t^2-w^2}\,\dd t$. This follows from the Gaussian representation and the modified Bessel integral \cite{DLMF}. The zero mode contributes $2/n^2$, and the shift by $\pi$ removes it in $K^-$. All Poisson modes here are positive.
+
+For either kernel denote by $\mathcal F$ the line energy $\sum_{n\ge1}(K_n-J\one_{n=1})\E s_0s_n$, and by $F_h$ its value on the uniform phase of $u_h$, including $F_\infty$ for a constant. In the next section the sign on the kernel and $D_h$ is suppressed.
+
+\sectionpage{3. Order and rigidity of runs}{3 \quad Order and rigidity of runs}
+\tagline{Line lemma.} For any stationary sign sequence let $H$ be the length of the run containing the origin. Then $\mathcal F\ge\E F_H$. Equality holds precisely for mixtures of constant lines and uniform translates of equal alternating runs. We prove the equality-sensitive version of the one-dimensional block comparison \cite{GLL,Corners}.
+
+Condition on a wall (a bond across which the spin changes) at bond zero. Write $\rho$ for its probability, $\E_w$ for this conditional expectation and $h_i$ for successive run lengths, starting to its right. The case $\rho=0$ is immediate. By stationarity first and last walls have probability zero. Moving to the next wall preserves the conditional law, as is seen by splitting according to its distance and translating back to the previous wall. Counting sites by their preceding wall similarly gives
+$\E[g(H)\one_{H<\infty}]=\rho\E_w[h_0g(h_0)]$.
+
+For the kernel $\xi^n$, $\xi=e^{-t}\in(0,1)$, set $a_i=\xi^{h_i}$ and $z_i=1-a_i+a_i a_{i+1}-\cdots=1-a_i z_{i+1}$. Then
+\[
+ \sum_{n\ge1}\xi^n(\E s_0s_n-1)=-2\rho\frac{\xi}{(1-\xi)^2}\E_w(2z_0-1).
+\]
+To see this directly, let $T$ be the one-site shift, $W=\{s_0\ne s_1\}$ and
+$A=(1-\xi)\sum_{n\ge0}\xi^n\one_{\{s_0=s_n\}}$. Conditioning on the first bond gives
+\[
+ A-1=\xi\big[A\circ T-1-\one_W(2A\circ T-1)\big].
+\]
+On $W$, iterating through the first run gives $A\circ T=1-a_0 A\circ T^{h_0+1}$.
+Since $a_i\le\xi<1$, this identifies $A\circ T$ with $z_0$.
+Taking expectations and using stationarity gives the claimed identity, since
+$s_0s_n-1=2(\one_{\{s_0=s_n\}}-1)$.
+
+For $\psi(z)=z-z^2/2$, substitution gives
+\[
+ \frac1{1+a_0}-z_0=
+ \frac{1-a_0}{2(1+a_0)}(z_1-z_0)^2+\psi(z_1)-\psi(z_0).
+\]
+The last difference averages to zero. Replacing $z_0$ by $1/(1+a_0)$ lowers the energy to the site-weighted equal-run average. Integrate against $\mu_\pm$, justified by $2\sum_nK_n<\infty$, and add the exact exchange difference $2J\rho$. Equality at almost every $t$ forces $z_i=z_{i+1}$ for every $i$ almost surely at one such $t$. Since $z_i\ge1-\xi$, all lengths agree.
+
+\subh{Crossings}
+The correlation is $1-2d_h(n)/h$, hence $F_h-F_\infty=2(J-D_h)/h$. Summing the geometric series for $d_h$ gives
+\[
+ D_h=\int\frac{\xi}{(1-\xi)^2}\frac{1-\xi^h}{1+\xi^h}\,\dd\mu_\pm(t).
+\]
+The last ratio is a strictly increasing, strictly concave function of
+$h\ge0$. Thus the crossings $b_h=(h+1)D_h-hD_{h+1}$ increase strictly
+from $b_0=0$, and successive comparisons determine the minimizing width.
+
+In fact $b_h$ and $D_h$ have the same limit, possibly infinite. Write
+$w=\xi/(1-\xi)^2$. Since the ratio is at most $h(1-\xi)$ and
+$\int w(1-\xi)\,\dd\mu_\pm=\sum_{n\ge1}K_n^\pm<\infty$,
+dominated convergence gives $D_h/h\to0$. If $\sup_h b_h<J<\sup_h D_h$,
+then $(J-D_h)/h$ would decrease from an eventually negative value
+while tending to zero. This is impossible, and $b_h<D_h$ for $h>0$.
+Monotone convergence gives the common limit
+$\int w\,\dd\mu_\pm=\sum_{n\ge1}nK_n^\pm$. It equals $\Jst$ for
+$K^-$ and diverges for $K^+$ by the zero mode. Section 5 checks $s_1>\Jst$.
+\par

@@ -1,0 +1,29 @@
+\sectionpage{14. Omitted tails and frequencies}{14 \quad The omitted terms}
+Everything discarded from the principal part lies at $z\ge5\pi>15$. Here $w_p(z)\le z^5/8$, $\rho(z)\le1+z/(\pi m)\le z/5$, $V(z)\ge e^{2z}/4$. From the first formula in \eqref{C},
+\[
+ 0\le C_z(0)-C_z(y)\le C_z(0)y^2/z^2,\qquad C_z(0)\le1/z^2+\tau^2/3 .
+\]
+Use $1-\cos v\le v^2/2$ and $\cosh v-1\ge v^2/2$. In both $d(0)$ and $[d(0)-d(y)]/y^2$, the integrand before the weight $w_p\rho$ is at most
+\[
+ \frac{\max(4,A+4/z^2)(1/z^2+\tau^2/3)}{V(z)}\le .3e^{-2z} .
+\]
+Each omitted integral is therefore below $\int_{15}^\infty z^6 e^{-2z}\dd z/80<10^{-8}$.
+
+\subh{Total omitted triangle weight}
+Write $K=\sum_{n>h}N_pH_n$ with indices only through $2h$, and $K_0$ for its principal restriction to $[0,20]$. Since $u_j\le1-\tau$ and $h/m<1$, \eqref{wtri} gives, with $B_k(b,c)=\int_b^\infty z^k e^{-cz}\dd z$,
+\[
+ K-K_0\le\frac{B_4(20,1)}8+\frac14\sum_{\ell\ge1} B_4(2\pi m\ell,1+\tau)
+ \ \le\ \frac{B_4(20,1)}8+\frac{B_4(5\pi,1.2)}{4(1-16e^{-6\pi})}<.00016 .
+\]
+For the second inequality rescale $z=mv$. The factor $m^5e^{-(m+1/2)v}$ decreases with $m\ge5/2$ at $v\ge2\pi$. At $m=5/2$ the exponential ratio is $e^{-6\pi}$ times at most $2^4$ from the degree-four polynomial given by integration by parts.
+
+Each list of three pairs has lengths bounded by $1,1,2$ after scaling. With $0\le G_b\le b^2/2$ and $\Delta_a\le2$, the loss in $T$ is at most $6(.00016)$. Including the axis loss costs less than $.001$.
+
+\subh{The comparison ready for testing}
+Combining Sections 11--14, for $x>0$ and $0\le y\le\min(x,7/2)$,
+\begin{align}
+ N_p Z&\ge d(x)+y^2\bb(x,y),\label{comparison}\\
+ \bb(x,y)&=\circA(y)-\Dp(x,y)-T_0(x,y)-m^{p-6}E(p)x^2-.001 .\nonumber
+\end{align}
+The expression at $y=0$ uses the exact axis identity. All comparisons below refer to \eqref{comparison} unless otherwise specified.
+\par

@@ -1,0 +1,134 @@
+\section{Introduction and main results}\label{a:intro}
+
+For a scalar Fourier projection onto a bounded Fermi sea \(\Gamma\), the
+entropy of a large region \(LA\) depends on two discontinuities. One is
+the spatial cut at \(\partial(LA)\). The other is the occupation jump at
+\(\partial\Gamma\). Drawing on Widom's conjecture for operators with
+discontinuous symbols \cite{Widom}, Gioev and Klich \cite{GK} predicted
+that the leading term of the von Neumann entropy is proportional to
+\(L^{d-1}\log L\), with a coefficient determined by pairs of boundary
+normals. Leschke, Sobolev, and Spitzer \cite{LSS} proved this formula
+and its extension to all positive R\'enyi orders. Their remainder
+leaves the term of order \(L^{d-1}\) undetermined. Bollmann
+\cite{Bollmann} discusses related remainder estimates for discontinuous
+symbols. Here we consider scalar translation-invariant projections.
+
+At area order there is a contribution from each set's directional
+translation deficit. It distinguishes shapes with the same projected
+boundary measure, including configurations with several intervals on a
+line. A second contribution depends on the angle between the two normals.
+The formula is symmetric under exchange of \(A\) and \(\Gamma\). For
+convex sets it uses two chord lengths and an obliquity factor inside
+the logarithm. For general smooth sets it uses the whole overlap
+\(|D\cap(D-tu)|\) at each translation distance \(t\).
+
+One-dimensional sections were proposed for entanglement by Swingle
+\cite{Swingle}. Slab asymptotics and coefficients for radial examples
+appear in \cite{NV,SLMS}. We use a uniform estimate for an entropy
+difference on two separated sets in the presence of a third set. This
+permits subtraction of the directional interaction before localizing by
+translated boxes. The localized remainder is calibrated on a slab using
+the sine-kernel determinant \cite{Charlier}. Fourier duality then
+identifies the coefficient for a nonconvex or disconnected momentum set.
+
+\subsection{Definitions and statement}
+
+Let \(d\ge2\). A one-sided \(C^2\) boundary is locally a \(C^2\) graph
+with the open set on one side. We assume the boundaries are compact.
+Write \(n_x\) and \(\nu_p\) for the outward unit normals to the spatial
+and momentum boundaries, respectively. Use
+\(\widehat u(k)=\int e^{-ik\cdot x}u(x)\,\dd x\) with inverse
+measure \((2\pi)^{-d}\dd k\). Let \(P_\Gamma=\1_\Gamma(-i\nabla)\)
+be the Fourier projection and \(M_D=\1_D\) denote spatial
+multiplication. For \(C_D=M_D P_\Gamma M_D\), set
+\[
+ S_\alpha(D)=\TC h_\alpha(C_D),\qquad
+ h_\alpha(t)=
+ \begin{cases}
+ \dfrac{\log(t^\alpha+(1-t)^\alpha)}{1-\alpha}, & \alpha\ne1,\\[5pt]
+ -t\log t-(1-t)\log(1-t), & \alpha=1 .
+ \end{cases}
+\]
+Here \(0<\alpha<\infty\) is fixed and the endpoint values are zero.
+The trace is finite on bounded sets. The restricted Fourier transform
+between \(D\) and \(\Gamma\) has finite-rank Taylor approximations
+with factorial accuracy on fixed bounding boxes, and
+\(h_\alpha(t)=O(t^\epsilon)\) at zero for some \(\epsilon>0\).
+
+Write \(K_d=(2\pi)^{1-d}\), \(a=|n_x\cdot\nu_p|\), and
+\(b_\alpha=(1+\alpha^{-1})/6\). Set \(0\log0=0\). The
+interval constant, with the bandwidth in angular frequency, is
+\begin{equation}\label{a:constant}
+ c_\alpha=\frac{1}{1-\alpha}\int_0^\infty
+ \left[\frac{\alpha}{\sinh^2 u}-\frac1{\sinh u\,\sinh(u/\alpha)}
+       -\frac{1-\alpha^2}{6\alpha}e^{-2u}\right]\frac{\dd u}{u},
+\end{equation}
+with the continuous limit at one. Thus a spatial interval of length
+\(W\) with one filled band of width \(m\) has entropy
+\(b_\alpha\log(Wm)+c_\alpha+o(1)\), as shown in
+Appendix~\ref{a:one}. For a unit vector \(u\), set
+\[
+ \begin{split}
+ D_D(t,u)&=|D|-|D\cap(D-tu)|,\qquad
+ V_D(u)=\tfrac12\int_{\partial D}|u\cdot n|\,\ds,\\
+ T_D(u)&=\int_0^\infty
+ \frac{D_D(t,u)-t\1_{\{t<1\}}V_D(u)}{t^2}\,\dd t.
+ \end{split}
+\]
+The estimate \(D_D(t,u)=tV_D(u)+O_D(t^2)\) for \(C^2\) sets,
+proved in Section~\ref{sec:area-boxes}, gives convergence
+uniformly in \(u\) near zero. The contribution from \(t\ge1\) is
+absolutely integrable because \(D_D(t,u)\le |D|\).
+
+\begin{theorem}\label{a:both}
+Let $A,\Gamma$ be any two bounded open sets with compact one-sided $C^2$ boundaries in $\RR^d$, $d\ge2$. Both may be nonconvex or disconnected. For every fixed $\alpha>0$ there is $\epsilon>0$ such that
+\begin{align}
+ \frac{S_\alpha(LA)}{L^{d-1}}
+ &=\frac{K_d b_\alpha}{2}
+ \left(\int_{\partial\Gamma} T_A(\nu_p)\,\ds_p+
+             \int_{\partial A} T_\Gamma(n_x)\,\ds_x\right)\notag\\
+ &\quad+\frac{K_d}{4}\int_{\partial A}\!\int_{\partial\Gamma}
+ a\,[b_\alpha\log L+c_\alpha-2b_\alpha+b_\alpha\log a]\,\ds_p\,\ds_x
+ +O(L^{-\epsilon}).
+ \label{a:general}
+\end{align}
+\end{theorem}
+
+The proof of Theorem~\ref{a:both} is given in
+Section~\ref{a:dual}. Theorem~\ref{a:rough} gives a finiteness
+criterion for Lipschitz cuts when the momentum boundary has an
+averaged regularity estimate. It includes all convex bodies and
+explains the divergence that can occur even for a continuously
+differentiable spatial boundary. The counting-statistics consequence
+in Corollary~\ref{a:count} gives an area-order relation between the
+entropy and number variance.
+
+\subsection{The mixed estimate and the local coefficient}
+
+For the intermediate result, take \(A\) as above and take \(\Gamma\)
+to be a convex body with a compact \(C^2\) boundary of strictly positive
+curvature. Write \(S=S_\alpha\). For a unit vector \(n\), let
+\(\pi_n\) project onto \(n^\perp\) and let
+\(m_n(\eta)=|\{s:\eta+sn\in\Gamma\}|\).
+Define the section $D_{\nu,y}=\{s:y+s\nu\in D\}$, $y\in\nu^\perp$. Use the cutoff functional
+\begin{equation}\label{a:R}
+ R(D)=\frac{K_d b_\alpha}{4}\int_{\partial\Gamma}\ds_p
+ \int_{\nu_p^\perp}\dd y\int_{D_{\nu_p,y}}\!\dd s
+ \int_{\RR\setminus D_{\nu_p,y}}
+ \frac{\1_{\{|s-t|\ge1\}}}{|s-t|^2}\,\dd t .
+\end{equation}
+The unit cutoff is arbitrary, but is fixed throughout, including in calibrating the local constant.
+
+\begin{theorem}\label{a:area}
+For the sets above, at every fixed $0<\alpha<\infty$,
+\begin{equation}\label{a:main}
+ S_\alpha(LA)= R(LA)+L^{d-1}\int_{\partial A}c_\Gamma(n_x)\,\ds_x+o(L^{d-1}),
+\end{equation}
+where, with $a=|n\cdot\nu_p|$ and $0\log0=0$,
+\begin{equation}\label{a:local}
+ c_\Gamma(n)=\frac{K_d}2\left[
+ \int_{\pi_n\Gamma}(b_\alpha\log m_n(\eta)+c_\alpha)\,\dd\eta
+ -\frac{b_\alpha}2\int_{\partial\Gamma}a(1-\log a)\,\ds_p\right].
+\end{equation}
+The expansion of $R$ below gives both coefficients explicitly. When $A$ is convex, the formula reduces to \eqref{a:convex}, with $\ell_A=|A_{\nu_p,\pi_{\nu_p}x}|$ and $m_\Gamma=m_{n_x}(\pi_{n_x}p)$.
+\end{theorem}

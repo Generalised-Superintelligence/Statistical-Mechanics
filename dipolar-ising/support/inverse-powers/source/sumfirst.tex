@@ -1,0 +1,119 @@
+\hd{A uniform margin on the checkerboard branch}
+Set $L_0=\int_1^\infty e^{-2t}\dd\omega(t)$. For $t\ge1$ the series for $b'$ gives
+\[
+ b'(t)\ge2e^{-t}\left(1-\sum_{n\ge2,\ n\ {\rm even}}n^2e^{-(n^2-1)t}\right)
+ \ge1.6e^{-t},
+\]
+using $4e^{-3}+16e^{-15}/(1-4e^{-20})<0.2$. Thus $\gamma\ge0.32L_0$. Since $K_2^-=\int_0^\infty e^{-4t}b(t)\dd\omega(t)$, the part above one is at most $e^{-2}L_0$. Below one replace $t^{a-1}$ by $1/t$. Poisson summation gives
+\[
+ \int_0^\infty e^{-4t}b(t)\frac{\dd t}{t}
+ =4\sum_{j\ge0}\frac{e^{-2(2j+1)\pi}}{2j+1}=4\arctanh(e^{-2\pi}),
+\]
+by the integral of $\sqrt\pi\,t^{-3/2}e^{-4t-v^2/(4t)}$, equal to $2\pi e^{-2v}/v$ for $v>0$. Now $\Gamma(a)L_0\ge e^{-2}/2$, so $K_2^-/L_0\le e^{-2}+8e^2\arctanh(e^{-2\pi})<0.247$. By \eqref{mu}, with $r=e^{-\pi}<0.044$,
+\[
+ \eps=4\sum_{n\ge2}\lfloor n/2\rfloor K_n^-
+ \le 4K_2^-\frac{1+r}{(1-r^2)^2}<1.05L_0<4\gamma .
+\]
+
+\sectionpage{5. The first ordinary crossing}{5 \quad The first ordinary crossing}
+Write $f=f_0$ of \eqref{fourier} in the variables $X=(1+\cos\theta)/2$, $Y=(1+\cos\phi)/2$. Let
+\[
+ q=X+Y-1,\quad u=(1-X)(1-Y),\quad L(q)=f(0,1+q),\quad R(q)=f(1,q),
+\]
+where $-1\le q\le0$ on the left and $0\le q\le1$ on the right. Put
+\[
+ F=L(0)=R(0),\quad m=2[R(1/2)-F]=2s_1,\quad c=2[R'(1/2)-m],
+ \qquad A=f_{XY}(0,0)-f_{XX}(0,0).
+\]
+Indeed stripe one has energy $F$ and stripe two has $R(1/2)-J$. The exchange term is $-2Jq$. At fixed heat parameter the product of the two theta functions is
+\[
+ b(t)^2\prod_{j\ge1}\left[1+d_j(X+Y)+d_j^2XY\right],\qquad
+ d_j=\frac{4e^{-(2j-1)t}}{(1-e^{-(2j-1)t})^2}.
+\]
+The derivative with respect to $XY$ at fixed $X+Y$ is minimized at the origin. After integration its value there is $A>0$ by collecting terms of degree two. The least $XY$ at fixed $q$ equals zero on the left and $q$ on the right. Thus
+\[
+ f\ge L(q)+A\,XY\quad(q\le0),\qquad f\ge R(q)+A\,u\quad(q\ge0).
+\]
+
+\hd{Positivity from discrete spin values}
+Let $D(q)$ denote the derivative with respect to $XY$ at fixed $X+Y=1+q$, evaluated at $(X,Y)=(1,q)$ for $0\le q<1$. The positive product coefficients make $D(q)$ nondecreasing, at least $A$. Thus $f\ge R(q)+uD(q)$ for $q\ge0$, with the endpoint understood by continuity. The expansion gives convex $L$, $c>0$ and $R'''(0)>0$. All nonconstant Taylor coefficients of $R$ at zero are positive by monotone convergence.
+
+We will supply $\alpha\ge0$ such that, with $D_*=L'(0)-4m+3R'(1/2)$,
+\begin{align}
+ &c>\alpha/2,\quad D_*<3\alpha/4,\quad m-c/2-L'(0)>\alpha/4,\quad A>\alpha/4, \nonumber\\
+ &\inf_{0\le q<1}[D(q)-\alpha(q+1/4)]>0 .\label{three}
+\end{align}
+Then for some $\eta>0$,
+\begin{equation}
+ f\ge F+m q+c q(q-1/2)+\alpha u(q+1/4)+\eta[u+q^2(q-1/2)^2]. \label{first}
+\end{equation}
+On the right the quadratic Hermite polynomial through $R(0),R(1/2),R'(1/2)$ leaves a remainder at least $R'''(0)q(q-1/2)^2/6$. On the left use $L(q)\ge F+L'(0)q$ and $u=XY-q$. Subtracting through the $\alpha$ term of \eqref{first} leaves at least
+\[
+ (-q)\,[m-c/2-L'(0)-\alpha/4+(c-\alpha)q]+[A-\alpha(q+1/4)]XY .
+\]
+Both endpoints of the first bracket are positive by \eqref{three}, and the second bracket is uniformly positive. Use $q^2(q-1/2)^2\le(9/4)(-q)$ to finish.
+
+\subh{An exact triangle on the first two widths}
+Put $C_{a,b}=\cos(a\theta)\cos(b\phi)$. The following identity explains the factor $1/2$ in the condition on $c$.
+\[
+ (1+C_{1,2}+C_{1,1}+C_{2,1})/8=q(q-1/2)+2u(q+1/4).
+\]
+The left side has nonnegative spin expectation by $1+ab+bc+ca\ge0$ for three signs at $(0,0),(1,2),(2,1)$, averaged over reflection in one axis. If $Q$ averages the four nearest neighbours then $n=s_0(Qs)_0$ is a multiple of $1/2$. Hence $\int q(q-1/2)\dd\sigma=\E n(n-1/2)\ge0$. Both correction terms together have nonnegative expectation.
+
+For unit shifts $T_i$ put $D=(1-T_1)(1-T_2)$, so $|D(\bk)|^2=16u$. At $J=s_1$ the linear term cancels. Equality requires $Ds=0$ on all translates by \eqref{first}. The additive argument and Section 3 select exactly widths one and two.
+
+\hd{Reproducible input for the first crossing}
+Write $\Theta_t(\cos k)=\theta_t(k)$ and $U=\Theta_t(1)$, $H=\Theta_t(0)$, $V=\Theta_t(-1)$, $U_1=\Theta_t'(1)$, $H_1=\Theta_t'(0)$. The prime here is in the cosine argument. Differentiation and the product in Section 5 give
+\begin{align*}
+ D_*&=\int\{V U_1+U[3H_1-4(H-V)]\}\dd\omega,\\
+ c&=2\int U[H_1-(H-V)]\dd\omega,\qquad
+ A=8\int V^2\sum_{j\ge1}\frac{e^{-2(2j-1)t}}{(1-e^{-(2j-1)t})^4}\dd\omega .
+\end{align*}
+At small $t$ Poisson summation gives exponential decay wherever needed. For $p\ge3$ the following enclosures come from \code{check\_stripe\_exponents.py}. The last column is the choice in \eqref{three}.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Power & Upper $D_*$ & Lower $c$ & Lower $A$ & $\alpha$\\
+\midrule
+$3$ to $3.8$ & $.434$ & $.885$ & $.846$ & $.64$\\
+$3.8$ to $5$ & $-.083$ & $0$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the lower bound on $A$ retain only $j=1$. On $1/50\le t\le18$ use interval Riemann sums over $a$-cells of width $1/400$, with $t$-step $1/2000$ through 4 and $1/400$ thereafter. The convergence estimates are in the appendix. The strict positivity of $c,A$ holds analytically.
+
+\subh{A signed radial comparison for $p\ge5$}
+Absolute convergence of the second derivatives for $p>4$ gives
+\[
+ D_*=\sum_{(n,y)\ne(0,0)}(n^2+y^2)^{-p/2}
+ [n^2(-1)^y-4(\cos(\pi n/2)-(-1)^n)+3n\sin(\pi n/2)].
+\]
+The first shell vanishes. At $p=5$ the checker proves every radial prefix through radius 64 starting at the second shell is below $-0.1128$. The last prefix is below $-0.4608$. Outside radius 64 the maximum norm $k$ is at least 46. The bracket costs at most $|r|^2+3|r|+8$, so any partial tail costs at most
+\[
+ 8(1+3/46+8/46^2)\sum_{k\ge46}k^{-2}
+ \le 8(1+3/46+8/46^2)/45 < 0.1901 .
+\]
+Thus every nontrivial radial prefix is strictly negative. Summation by parts against $|r|^{-(p-5)}$ gives $D_*<0$ for all $p\ge5$. For $p>5$ the first strictly negative prefix with strictly decreasing weight preserves strictness in the limit. Take $\alpha=0$.
+
+\hd{The first crossing for the longest tails}
+For $p\ge3$, the preceding bounds give $c>\alpha$ and $A>5\alpha/4$. Then $D(q)\ge A$ suffices on the right, and the bracket on the left is smallest at $-1$. This proves \eqref{three} in that range.
+
+\subh{The improvement below three}
+For $2<p<3$ take $\alpha=19/10$. The file \code{check\_first\_subdipolar.py} verifies, uniformly for $1\le a\le3/2$,
+\[
+ D_*<1.319,\qquad c>1.334,\qquad m-c/2-L'(0)>.629,\qquad A>.678 .
+\]
+The first three integrals use the same theta values as above. The third has integrand $2U(H-V)-U H_1-VU_1$. The same bound for $A$ suffices. Take cells of width $1/120$ in $a$, keeping the time mesh given above. For the tails of the signed combinations use Appendix A with the $a\ge1$ small-time estimate.
+
+At fixed heat parameter use $\Phi_t(X)=\Theta_t(2X-1)$. The chain rule in the sum and product variables gives $f_Y-f_X=(X-Y)\partial_P f$ with $P=XY$ at fixed sum. In particular
+\[
+ D(q)=\frac12\int
+ \frac{\Phi_t(1)\Phi'_t(q)-\Phi'_t(1)\Phi_t(q)}{1-q}\dd\omega(t).
+\]
+Positivity of the product coefficients gives nonnegativity before integrating. At each fixed $q<1$, the small-time Gaussian decay at the nonzero angle and the large-time series justify the derivatives.
+
+\subh{Twenty-five derivative comparisons}
+For $0\le j\le23$ consider $[j/32,(j+1)/32]$ and add $[3/4,1]$. On each interval $[l,r]$ lower bound $D(l)$ by restricting $1/50\le t\le10$ and replacing $t^{a-1}/\Gamma(a)$ by $\min(1,\sqrt t)$. Indeed $\Gamma(a)\le1$ by log convexity between 1 and 2. Integrate on the stated time mesh by lower interval endpoints, clipping each derivative integrand at zero from below.
+
+The minimum lower bound on $D(l)-\alpha(r+1/4)$ exceeds $.0527$. Monotonicity fills each interval. This proves \eqref{three} and completes the first crossing. The calculation at $a=1$ only bounds regular quantities. The spin theorem assumes $p>2$ throughout.
+\par

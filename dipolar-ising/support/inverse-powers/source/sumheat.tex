@@ -1,0 +1,67 @@
+\sectionpage{12. Truncated radial comparison}{12 \quad Comparing the lattice with a radial integral}
+Let $2<p\le6$. Use $D=20$ for $3\le p\le6$, and $D=27/2$ for $2<p<3$. Define
+\begin{align}
+ I(x,y)&=y^2\int_0^Dw_p(z)\left[
+ \frac1{z^2(z^2+y^2)}-\frac1{(z^2+x^2)(z^2+x^2+y^2)}
+ \right]\dd z .\label{Ir}
+\end{align}
+At zero angle use the continuous value of the full expression. The comparison is
+\begin{equation}
+ M(x,y)\ge I(x,y)-m^{p-6}E(p)x^2y^2,\label{heatloss}
+\end{equation}
+where $\log E$ is linear on each unit interval with
+\[
+ E(2)=.0081,\quad E(3)=.012,\qquad E(4)=.028,\qquad E(5)=.054,\qquad E(6)=.185 .
+\]
+Truncation is useful even for the endpoint $p=6$ where the untruncated integral would diverge.
+
+\subh{A common variable for the two expressions}
+Set $\theta=x/m$, $\phi=y/m$ and
+\[
+ c_t(v)=\sqrt{\pi/t}\,\frac{1-e^{-v^2/(4t)}}{v^2},\qquad
+ b_t(v)=\frac{\theta_t(0)-\theta_t(v)}{v^2},
+\]
+extended at $v=0$. Both are nonnegative. Write $P(a,u)=\Gamma(a)^{-1}\int_0^u r^{a-1}e^{-r}\dd r$. For $xy>0$ the heat expression of Section 9 yields
+\[
+ \frac{M(x,y)}{x^2y^2}=\frac{m^{p-6}\Gamma(a)}{\pi}
+ \int_0^\infty t^{a-1} b_t(\theta)b_t(\phi)\dd t .
+\]
+The same formula gives $I/(x^2y^2)$ upon replacing $b_t(\theta)b_t(\phi)$ by
+$P(a,D^2/(4m^2t))c_t(\theta)c_t(\phi)$. Indeed write the full rational factor including $y^2$ in \eqref{Ir} as
+\[
+ \int_0^\infty e^{-s z^2}(1-e^{-s x^2})(1-e^{-s y^2})\dd s .
+\]
+Integrating first in $z$ produces $2^{2-p}\Gamma(a)s^{-a}P(a,D^2s)$. Now use $s=1/(4m^2 t)$. All these integrals have nonnegative integrands.
+
+The loss in the comparison is therefore at most $m^{p-6}$ times
+\[
+ \frac{\Gamma(a)}{\pi}\int_0^\infty t^{a-1}P(a,D^2/(4m^2 t))
+ \,[c_t(\theta)c_t(\phi)-b_t(\theta)b_t(\phi)]_+\dd t
+\]
+after division by $x^2y^2$. Here we used $P\le1$ also on the lattice product.
+
+\hd{Enclosing the heat loss}
+For $2\le p\le4$ bound $P$ by one. For $4\le p\le6$ use $m\ge5/2$ and
+\[
+ P(a,D^2/(4m^2t))\le P(2,16/t)=1-(1+16/t)e^{-16/t}.
+\]
+Indeed tilting the gamma density by an increasing power moves mass away from zero. With either fixed majorant the integral times $\Gamma(a)$ is log-convex in $p$ by H\"older's inequality. Thus the five endpoint tests suffice, using the larger bound at $p=4$.
+
+\subh{The elementary tables in \code{check\_heat\_all.py}}
+Partition $[0,\pi]$ into 40 equal cells and $[1/32,32]$ at step $1/128$. On $t\in[A,B]$, $v\in[l,r]$, use $c_t(v)\le c_A(l)$ by monotonicity. For $A\ge7/4$ keep the first ordinary mode in $b_t$, giving
+\[
+ b_t(v)\ge2e^{-B}(1-\cos r)/r^2 .
+\]
+For $B\le7/4$ bound $d_t=c_t-b_t$ instead. By Poisson summation $d_t(v)$ is the sum of the second differences of $e^{-s^2/(4t)}$ at $s=2\pi j$, $j\ge1$, with step $v$, multiplied by $\sqrt{\pi/t}/v^2$. These are nonnegative by convexity for $s\ge\pi$. Each term before the square-root factor is at most the smaller of
+\[
+ \left(\frac{2\pi j+r}{2A}\right)^2 e^{-(2\pi j-r)^2/(4B)},\qquad
+ \frac{e^{-(2\pi j-r)^2/(4B)}+e^{-(2\pi j+l)^2/(4B)}-2e^{-(2\pi j)^2/(4A)}}{l^2}.
+\]
+Omit the second at $l=0$. The first bounds the maximum second derivative. Keep $j\le4$ and add $10^{-38}$ after multiplication. The $j=5$ derivative bound with $A=1/32,B=7/4,r=\pi$ and a factor two pays for this tail by successive ratios below $1/2$. Use $c_1d_2+c_2d_1$ for the product loss.
+
+Multiply by the weight at each cell's upper $t$ endpoint and the majorant for $P$ at its lower endpoint. For $t<1/32$ the same derivative bound summed from $j=1$ gives an integrand at most $1000t^{-4}e^{-\pi^2/(4t)}$, costing below $10^{-23}$. For $t>32$ use $c_t\le\sqrt\pi/(4t^{3/2})$ and $P(2,16/t)\le128/t^2$ where applicable. The resulting upper bounds, rounded up, are
+\[
+ .008017,\quad .011626,\quad .027723,\quad .053671,\quad .184263 ,
+\]
+respectively. This proves \eqref{heatloss}.
+\par

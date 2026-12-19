@@ -1,0 +1,42 @@
+\sectionpage{18B. A coupling for every exponent}{18B \quad How to pair the two axes}
+Set $j=2m-n$, so $1\le j\le h$ and $u_j=j/m$. Retain the upper and lower values $t_1,t_0$ of $\tau$ in a width group. Use the pairs of endpoints of successive $1/20$-intervals in $p$. Write $S=10^8$. The true principal scaled mass at $j$ is
+\[
+ k_j=K_p(u_j;\tau)/m,\qquad
+ K_p(u;t)=\int_0^D \frac{w_p(z)\sinh(uz)}{2z(\cosh z+\cosh(tz))^2}\dd z .
+\]
+At each power endpoint use an upper density with $t=t_0$ and a lower one with $t=t_1$. The lower integral includes the attenuation of Section 18D. The segment between endpoint upper densities dominates the true intermediate density, and the segment between the lower ones lies below it.
+
+\subh{A common upper distribution}
+For each upper density use an enclosing piecewise-linear function $K^+$ on a mesh of $U_0=1024$ cells in $u\in[0,1]$. Round each upper nodal value up at scale $S$, using the exact zero at zero. Replace successive slopes by their running maximum, so the chords give an increasing convex upper bound by convexity of $K_p$. For $h<256$ take masses $v_j=K^+(u_j)/m$, rounded up at scale $S$. For $h\ge256$ use the density $K^+(u)$ itself, assigning each $u$ to $j=\max(1,\lfloor mu+1/2\rfloor)$, capping at $h$ at the right endpoint. The assigned masses $v_j$ dominate the required upper ones by convexity on each centered interval, as in Section 17.
+
+\subh{Reverse the order on one axis}
+At a given endpoint couple this upper distribution with itself as follows. For total mass $v$, use ordinary Lebesgue mass on $[0,v]$. Map position $r$ to its quantile in the distribution, and $v-r$ to its partner. In the continuous case assign the resulting pair to their two integer indices only after this step. The matrix is symmetric with row sums $v_j$. In particular the conditional second index is nonincreasing in the first in stochastic order.
+
+For two consecutive power endpoints interpolate their entire matrices linearly, calling the result $B$ and its row sums $v_j$ again. Now $v_j\ge k_j$ for the true power. Put $r_j=k_j/v_j$ with zero for an empty bin. Keep $r_i B_{ij}r_j$ and restore each missing marginal on the diagonal. This gives exactly the required symmetric coupling.
+
+The mass removed is at most $2\sum(v_j-k_j)$ by $1-r_ir_j\le(1-r_i)+(1-r_j)$. Thus the restored mass is at most $\sum(v_j-k_j)$. Its cost in $T_0$ is at most six per unit. This construction is independent of both angles. All cost bounds may now be checked on the two upper plans and the linearly interpolated fee.
+
+\hd{Uniform control of the coupling}
+\subh{Paying for the missing mass}
+For the endpoint lower density, still written $K_p$, we have
+\[
+ K_p'(1)\le\int_0^\infty w_p(z)e^{-z}\dd z\le2,\qquad
+ K_p''(1)\le\int_0^\infty zw_p(z)e^{-z}\dd z\le6 .
+\]
+Both derivatives are increasing. Use $\cosh z/[2(1+\cosh z)^2]\le e^{-z}$, likewise for $\sinh z$, and convexity in $p$ between the endpoint weights $2z$ and $z^2$. The bounds also cover the attenuated density.
+
+For $h<256$ take the chords of the lower nodal bounds at the actual $u_j$ and sum with weights $1/m$. Subtract $6/(8U_0^2)$ for chord error. For $h\ge256$ take the trapezoidal sum of the lower nodal bounds, subtracting
+\[
+ \frac1{4U_0^2}+\frac1{2m^2} .
+\]
+Indeed the integral of each chord above a convex function costs at most the cell's squared length times the increase of its derivative divided by eight, by integrating the linear interpolation kernel. Summing uses $K_p'(1)-K_p'(0)\le2$. The missed interval $[0,1/(2m)]$ costs at most $1/(4m^2)$ by $K_p(u)\le2u$. The composite midpoint error on the remaining intervals is at most $6/(24m^2)$. Use $m=256.5$ in this deduction. Subtracting these lower mass bounds from the upper totals gives a valid fee at each endpoint.
+
+\subh{Bounding the larger widths}
+With the exact upper chords on $[0,1]$, the masses of the $1024$ panels are their exact trapezoids. Reverse the quantiles using these panel masses. The mass of a paired set of panels is the overlap length of two cumulative intervals, one reversed. Within that pair the actual scaled lengths lie within radii
+\[
+ (17/20,13/20,1)/256.5 + (7/10,3/10,1)/(2U_0)
+\]
+of $(1-7u/10,1-3u/10,2-u)$ evaluated at the respective panel midpoints. The last radius includes the extension of the first bin to zero. There $n/m=2-1/m$ and $a_n/m=b_n/m=1-1/(2m)$. Elsewhere Section 17 applies unchanged. Use its Taylor bounds for both sides of each pair. This bounds the cost of the actual continuous coupling.
+
+Each upper total is below $.194$. The largest excess in the twelve groups is below $.000121$. The sixfold fee is included before comparing angles. For width groups below the continuum threshold take a maximum over the respective widths at each node. In the last group include both widths $32$ through $255$ and the single integral bound.
+\par

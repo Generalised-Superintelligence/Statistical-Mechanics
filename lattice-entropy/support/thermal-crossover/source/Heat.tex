@@ -1,0 +1,778 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,graphicx,xcolor,tikz}
+\usepackage[left=25mm,right=25mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{164F68}
+\definecolor{clay}{HTML}{9B451A}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={The area term across the thermal crossover of a free Fermi gas},pdfauthor={Kishan Kumar and Yashraj Shukla}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TC}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ds}{\mathrm dS}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Kdim}{(2\pi)^{1-d}}
+\newcommand{\Ufun}{\mathcal U}
+\newcommand{\MR}{\mathcal M}
+\newcommand{\MA}{\mathcal A}
+\newcommand{\Trm}{\operatorname{tr}}
+\pagestyle{plain}
+\hypersetup{hidelinks}
+\raggedbottom
+\linespread{1.035}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt plus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\footskip}{12mm}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+\allowdisplaybreaks[2]
+\title{The area term across the thermal crossover\\of a free Fermi gas}
+\author{Kishan Kumar and Yashraj Shukla}
+\date{}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\fontsize{17}{21}\selectfont\bfseries\@title\par}
+    \vskip 1em
+    {\fontsize{13}{16}\selectfont\bfseries Generalised Superintelligence\par}
+    \vskip .35em
+    {\large\@author\par}
+  \end{center}
+  \vskip .4em}
+\makeatother
+\begin{document}
+
+\newcommand{\K}{K_d}
+\newcommand{\U}{\mathcal U}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\C}{\mathcal C}
+\newcommand{\De}{\mathcal D}
+\newcommand{\kth}{\mathsf k}
+\newcommand{\te}{\theta}
+\newcommand{\nor}{\nu_p}
+\newcommand{\sgrad}{\nabla}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\maketitle
+\begin{abstract}
+For a translation-invariant free Fermi gas we compute the change in
+the entropy of a region of size $L$ as the temperature $T$ tends to
+zero. The formula holds for every fixed positive R\'enyi order and
+across the regimes $LT\to0$, $LT$ of order one, and $LT\to\infty$.
+It includes interactions between disjoint intervals in a line section
+of the region. At bounded $LT$ we derive the change in entropy
+directly by comparing two Fourier multipliers.
+\end{abstract}
+
+\section*{Introduction}
+When $LT$ remains bounded, heating changes the entropy at area order
+while leaving the leading logarithmic term unchanged. The geometry of
+a line section determines how the change depends on temperature.
+
+\begin{center}
+\begin{tikzpicture}[scale=.92,>=stealth]
+\begin{scope}[xshift=-3.5cm]
+\fill[sea!11] (0,0) ellipse (2.35 and 1.22);
+\draw[thick,sea] (0,0) ellipse (2.35 and 1.22);
+\draw[->,ink] (-2.78,0)--(2.78,0);
+\draw[line width=1.9pt,clay] (-2.35,0)--(2.35,0);
+\node[above,ink] at (0,0){$\ell$};
+\node[below,ink] at (0,-1.35){\small One interval};
+\end{scope}
+\begin{scope}[xshift=3.5cm]
+\fill[even odd rule,sea!11] (0,0) ellipse (2.35 and 1.22) (0,0) ellipse (.78 and .64);
+\draw[thick,sea] (0,0) ellipse (2.35 and 1.22) (0,0) ellipse (.78 and .64);
+\draw[->,ink] (-2.78,0)--(2.78,0);
+\draw[line width=1.9pt,clay] (-2.35,0)--(-.78,0) (.78,0)--(2.35,0);
+\node[above,ink] at (-1.57,0){$I_1$};
+\node[above,ink] at (1.57,0){$I_2$};
+\draw[<->,ink] (-.75,-.13)--(.75,-.13);
+\node[below,ink] at (0,-1.35){\small Two intervals with a gap};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\noindent For a single interval the proposed response involves
+\[
+       \log\frac{\sinh(\pi LT\ell/v)}{\pi LT\ell/v}.
+\]
+Here $v$ is the local Fermi speed, $T$ the temperature, and $L\ell$ the physical chord length. Separated intervals also interact. For a planar annulus in Section~\ref{test} that interaction accounts for about $15\%$ of the predicted response at $LT=0.36$.
+
+\paragraph{Method.} An exponential change of variable solves the tangent thermal problem on each line. A block determinant identity keeps the exterior calculation on a bounded region. We use a warmer reference state to remove the unknown zero-temperature interaction, then use fixed-temperature Szeg\H{o} asymptotics to determine the absolute constant.
+
+\section{Model and results}
+
+Let $d\ge1$. Let $e:\RR^d\to\RR$ be real and $C^\infty$, with polynomially bounded derivatives of each order and $e(k)\ge c|k|^m$ off a ball for some $c,m>0$. Fix $\mu$ with nonempty regular Fermi surface $\Sigma=\{e=\mu\}$. Put
+\[
+ \Gamma=\{e<\mu\},\quad v_p=|\nabla e(p)|,\quad \nu_p=\nabla e(p)/v_p,\quad
+ F(x)=(1+\exp x)^{-1}.
+\]
+Use angular frequencies with inverse measure $(2\pi)^{-d}\dd k$. Write
+\[
+ a_T(k)=F((e(k)-\mu)/T),\qquad a_0=\1_\Gamma,\qquad P_T=a_T(-i\nabla).
+\]
+For a bounded measurable region $E$, let $M_E=\1_E$, $C_E=M_E P_T M_E$, and $P_T^{[E]}=C_E+C_{E^c}$. Unless specified, $f$ denotes one fixed entropy test
+\[
+ h_\alpha(t)=\frac{\log(t^\alpha+(1-t)^\alpha)}{1-\alpha},\qquad 0<\alpha<\infty,
+\]
+with $h_1(t)=-t\log t-(1-t)\log(1-t)$ and continuous endpoint values. We also allow $f(t)=t(1-t)$, denoted by $f_{\rm v}$. Set
+\begin{align}
+ S_f(E,T)&=\TC f(C_E),\qquad m_f(T)=(2\pi)^{-d}\int f(a_T(k))\,\dd k,\notag\\
+ \A_f(E,T)&=S_f(E,T)-|E|m_f(T),\label{defs}\\
+ \HH_f(E,T)&=\tfrac12\TC\big[f(P_T^{[E]})-f(P_T)\big].\notag
+\end{align}
+Thus $2\HH_{h_1}$ is the mutual information across the cut. For other orders we use the analogous trace combination, with no general positivity claim. At zero temperature $\A_f=\HH_f=S_f$ by purity and symmetry of the tests. Indeed the compressions to $E$ and $E^c$ have the same nonzero spectra as those of two complementary operators on the range of $P_0$. Section~\ref{bounds} justifies the traces even at the infinite exterior.
+
+Put $\K=(2\pi)^{1-d}$ and define
+\begin{align}
+ U_f(a,b)&=\int_0^1\frac{f((1-t)a+tb)-(1-t)f(a)-tf(b)}{t(1-t)}\,\dd t,\notag\\
+ b_f&=\pi^{-2}U_f(0,1),\qquad
+ b_{h_\alpha}=(1+\alpha^{-1})/6,\qquad b_{f_{\rm v}}=\pi^{-2}. \label{bu}
+\end{align}
+To evaluate $b_{h_\alpha}$ substitute $t=F(x)$ and integrate the exponential series for $\log(1+e^{-x})$ on $x>0$, whose integral is $\pi^2/12$. For a bounded open set $D$ with compact one-sided $C^2$ boundary use outward normal $n_x$ and write
+\[
+ D_D(t,u)=|D|-|D\cap(D-tu)|,\qquad
+ V_D(u)=\tfrac12\int_{\partial D}|u\cdot n_x|\,\ds_x.
+\]
+The deficit is at most $\min(|D|,tV_D)$ for $t\ge0$, by slicing into intervals. Expansion along normal fibers gives $D_D(t,u)=tV_D(u)+O_D(t^2)$ uniformly. The thickness lost at $x$ is $t(u\cdot n_x)_++O_D(t^2)$ and the signed flux is zero.
+
+\subsection{A uniform formula at positive temperature}
+Let $\kth_\lambda(t)=\lambda^2/\sinh^2(\lambda t)$ for $\lambda>0$ and $\kth_0(t)=t^{-2}$. The fixed-temperature surface coefficient in the Szeg\H{o} formula is
+\begin{equation}\label{fixed}
+ B_f(T,n)=\frac{\K}{8\pi^2}\int_{\RR^d}\!\dd k\int_\RR
+          \frac{U_f(a_T(k),a_T(k+t n))}{t^2}\,\dd t .
+\end{equation}
+Use $Q_f$ for either $\A_f$ or $\HH_f$. All errors below can depend on the fixed data. Write $\lambda_p=\pi LT/v_p$.
+
+\begin{theorem}\label{main}
+For every $T_0<\infty$ there is $\epsilon>0$ such that, uniformly for $0<T\le T_0$ and $L\ge2$,
+\begin{align}
+ L^{1-d} Q_f(LD,T)
+ &=\int_{\partial D}B_f(T,n_x)\,\ds_x \notag\\
+ &+\frac{\K b_f}2\int_\Sigma\!\ds_p\int_0^\infty
+ \big[D_D(t,\nu_p)-tV_D(\nu_p)\big]\kth_{\lambda_p}(t)\,\dd t
+ +O(L^{-\epsilon}).\label{mt}
+\end{align}
+In particular the difference of the two quantities in \eqref{defs}, $\A_f-\HH_f$, is $O(L^{d-1-\epsilon})$ uniformly.
+\end{theorem}
+
+The second term is nonpositive. It is $O(1/(LT))$ when $LT$ grows, by the quadratic small-displacement bound. At $LT\ll1$ the logarithm in this term cancels the singularity of $B_f(T,n)$ at $T=0$.
+
+\subsection{Removing the temperature singularity}
+Define finite parts and the thermal loss by
+\begin{align}
+ T_D(u)&=\int_0^\infty
+  [D_D(t,u)-tV_D(u)\1_{\{t<1\}}]\,\frac{\dd t}{t^2},\notag\\
+ \Psi_D(u,\lambda)&=\int_0^\infty D_D(t,u)
+                    [t^{-2}-\kth_\lambda(t)]\,\dd t .\label{psidef}
+\end{align}
+Use $T_\Gamma$ with the same convention. Write $a=|n_x\cdot\nu_p|$ and set
+\begin{align}
+ \Phi_f(x)&=\int_\RR U_f(F(s),F(s+x))\,\dd s,\notag\\
+ c_f&=b_f(1+\log(2\pi))+
+       \frac1{\pi^2}\int_0^\infty
+       [\Phi_f(x)-\pi^2 b_f x\1_{\{x>1\}}]\,\frac{\dd x}{x^2}.
+       \label{cdef}
+\end{align}
+Thus the remaining numerical constant is specified by convergent scalar integrals. For example
+\[
+ c_{h_1}=\tfrac13\big[\log(2\pi)-\psi(3)-\zeta'(2)/\zeta(2)\big]
+        =0.495017908135\ldots,
+\]
+where $\psi$ denotes the digamma function. Section~\ref{cal} derives this value.
+\begin{theorem}\label{low}
+For some $\epsilon>0$ and uniformly down to $T=0$,
+\begin{align}
+ L^{1-d} Q_f(LD,T)
+ &=\frac{\K b_f}2\bigg\{\int_{\partial D}T_\Gamma(n_x)\,\ds_x+
+    \int_\Sigma [T_D(\nu_p)-\Psi_D(\nu_p,\lambda_p)]\,\ds_p\bigg\}\notag\\
+ &\quad+\frac{\K}4\int_{\partial D}\int_\Sigma
+       a[b_f\log L+c_f-2b_f+b_f\log a]\,\ds_p\,\ds_x\notag\\
+ &\quad+O(L^{-\epsilon}+T^\epsilon). \label{lt}
+\end{align}
+Use $0\log 0=0$. There is no relation required between the two parameters. In one dimension for two single intervals of lengths $1$ and $m$ in position and momentum respectively, this gives $S_f((0,L),0)=b_f\log(Lm)+c_f+O(L^{-\epsilon})$.
+\end{theorem}
+
+\subsection{The change at bounded \texorpdfstring{$LT$}{LT}}
+For $u$ a unit vector write $D_{u,y}=\{s:y+s u\in D\}$ with $y\in u^\perp$. In dimension one the transverse integral is a single term. Set
+\[
+ \mathcal I_\lambda(E)=\tfrac12\int_{E\times E}
+       [(s-t)^{-2}-\kth_\lambda(s-t)]\,\dd s\,\dd t .
+\]
+The integrand extends continuously at $s=t$ with value $\lambda^2/3$.
+\begin{corollary}\label{change}
+For $LT$ bounded,
+\begin{align}
+ L^{1-d}[S_f(LD,T)-S_f(LD,0)] =
+ \frac{\K b_f}2\int_\Sigma \!\ds_p\int_{\nu_p^\perp}
+     \mathcal I_{\lambda_p}(D_{\nu_p,y})\,\dd y+O(L^{-\epsilon}).\label{changeeq}
+\end{align}
+This conclusion for local entropy holds even for any fixed bounded set of finite perimeter, independently of Theorems~\ref{main} and \ref{low}.
+\end{corollary}
+For smooth $D$ this follows from \eqref{lt} because
+\[
+ m_f(T)=\frac{\pi^2 b_f T}{(2\pi)^d}\int_\Sigma\frac{\ds_p}{v_p}+O(T^2),
+ \qquad \int_0^\infty(t^{-2}-\kth_\lambda(t))\dd t=\lambda.
+\]
+The first identity uses the coarea formula on a regular level tube, smooth dependence of its density on energy and exponential decay off it. The second integrates the derivative of $\lambda\coth(\lambda t)-1/t$. Section~\ref{single} proves the direct version.
+
+In particular put $g_\lambda(s)=\log(\sinh(\lambda s)/(\lambda s))$, continued evenly at zero and by zero for $\lambda=0$. Since $g_\lambda''(s)=s^{-2}-\kth_\lambda(s)$, the interval value of $\mathcal I_\lambda$ is $g_\lambda(\ell)$ for length $\ell$. Two intervals $(a,b),(c,d)$ with $b<c$ also give a pair contribution
+\[
+ g_\lambda(d-a)+g_\lambda(c-b)-g_\lambda(c-a)-g_\lambda(d-b).
+\]
+It is strictly positive for $\lambda>0$ and nonzero interval lengths. For a convex body the projected-area formula turns \eqref{changeeq} into the difference of the usual chord formulas, with weight $\K b_f |n_x\cdot\nu_p|/4$. For a union of intervals all distinct pairs contribute.
+
+\subsection{Relation to existing work}
+Swingle \cite[Eqs.~(2) and (10)]{Swingle} described the crossover in terms
+of chords and considered regions with several components. Miao and
+Barthel \cite[Eq.~(10)]{MB} formulated the higher-dimensional crossover
+as a conjecture. We study the temperature-dependent change for a continuum
+free gas. Equation~\eqref{lt} gives the additive area term at zero
+temperature separately.
+
+Leschke, Sobolev and Spitzer \cite[discussion after Eq.~(35)]{LSS}
+asked for a microscopic derivation of such a crossover. A single length
+need not suffice when chord lengths vary. Sobolev \cite[Theorem~3.3]{QC}
+obtained the leading logarithms on both sides of $LT\asymp1$ for
+$d\ge2$. We calculate the lower-order term that distinguishes different
+fixed values of $LT$.
+
+We use the fixed-$T$ trace theorem of Sobolev \cite[Theorem~2.3]{Trace}
+and its one-dimensional counterpart \cite[Theorem~4.7]{WH}.
+The multi-interval Cauchy inverse is related to the chiral-fermion
+calculation of Casini and Huerta \cite{CH}. We prove the translated-window
+and endpoint estimates below.
+\paragraph{Proof plan.} We compare a mildly smoothed multiplier to a sharp one on a single bounded set. On separated sets we can then subtract that comparison at a higher temperature where the interaction is negligible. The exterior determinant identity makes the calculation apply to both quantities in \eqref{defs}. After removal of the resulting interaction, width differences of cropped windows give a local boundary term with a power error. For each fixed $T$ we can identify its integral by \eqref{fixed}, without estimating a temperature-dependent remainder in the fixed-$T$ literature.
+
+\section{Uniform control at the spectral endpoints}\label{bounds}
+We use three elementary estimates to handle the large number of eigenvalues near zero and one. In this section $0\le T\le T_0$. All symbols satisfy $0\le a_T\le1$ and decrease faster than any power at infinity, uniformly. Derivatives of order $l\ge1$ satisfy, off $\Sigma$,
+\begin{equation}\label{der}
+ |\partial^l a_T(k)|\le C_l\,{\rm dist}(k,\Sigma)^{-l}.
+\end{equation}
+Indeed on the regular level tube they are bounded by $C_l T^{-l}e^{-c\,{\rm dist}(k,\Sigma)/T}$ for $T>0$, with constants adjusted for $T_0$. Elsewhere use compactness away from the level or the assumed growth at infinity. For $T=0$ the derivatives vanish within each component.
+
+\subsection{Schatten estimates on and away from a cube}
+Write $\|A\|_q^q=\sum s_j(A)^q$ for $0<q\le1$, using subadditivity of the $q$-th power sum. On a unit spatial cube $Q$, $\|M_Q P_T^a\|_q^q\le C_{q,a}$ for every fixed $a>0$. Pass to frequency space on the right and partition it into unit cubes. On a cube centered at $u$, remove the modulation $e^{ix\cdot u}$ and expand the remaining exponential on the two unit cubes. Each Taylor coefficient gives a rank-one term, with summable $q$-powers by factorial decay, multiplied by the supremum of $a_T^a$ on the frequency cube. Sum in $u$. In particular $\TC C_E^q\le C_q r^d$ when $E$ lies in a box of diameter $O(r)$, $r\ge1$.
+
+For $Q$ of side $s\ge1$ we need
+\begin{equation}\label{off}
+        \|M_Q P_T(1-M_{3Q})\|_q^q\le C_q s^{d-1}.
+\end{equation}
+Center and scale to a unit cube. Choose a smooth compactly supported $\chi=1$ there and zero outside its triple. Between these masks the operator equals the $m$-fold commutator of multiplication by $\chi$ with $a_T(-i\nabla/s)$, since the kernel acquires $(\chi(x)-\chi(y))^m$. Choose $mq>d$.
+
+Here are details of the uniform bound for this commutator. In frequency coordinates its kernel is the sum of
+\begin{align*}
+ &\widehat{\chi^m}(\xi-\eta)\,[a_T(\eta/s)+(-1)^m a_T(\xi/s)],\\
+ &(-1)^l\binom ml(2\pi)^{-d}\int\widehat{\chi^{m-l}}(\xi-\zeta)
+       a_T(\zeta/s)\widehat{\chi^l}(\zeta-\eta)\,\dd\zeta,\qquad 1\le l<m .
+\end{align*}
+Use unit cube pairs with centers $u,w$, $h=1+|u-w|$, $D={\rm dist}(u,s\Sigma)$. The number of $u$ with $D\le R$ is at most $C s^{d-1}(1+R)^d$ by a tubular estimate for $R\le c s$ and a ball estimate otherwise. At $D\le C_d h$ the middle terms and the smooth factors of the end terms have derivatives of each fixed order bounded by $C_N h^{-N}$ for arbitrary $N$ on slightly enlarged cube pairs. Keep each unsmoothed factor on just one side.
+
+At $D>C_d h$ subtract from $a_T(\cdot/s)$ its Taylor polynomial of degree $m-1$ at $u$ throughout. Its contribution vanishes since commuting a differential operator with multiplication lowers the order. By \eqref{der} the scaled symbol has derivatives of order $j$ bounded by $C_j D^{-j}$ in the ball of radius $D/2$. On both enlarged cubes the remainder and its derivatives are bounded by $C_m D^{-m}(1+|\xi-u|+|\eta-u|)^m$ with constants also depending on derivative order. Inside the ball use the same Taylor bound for the value at $\zeta$. Outside, use boundedness of the symbol, polynomial growth of the subtracted polynomial and both Schwartz factors, since $h\ll D$. Together these give $C_{N,m} h^{-N}D^{-m}$ for the kernel with any fixed number of exterior derivatives.
+
+On each cube pair multiply the smooth factors by cutoffs and expand them in a double Fourier series. Integration by parts gives arbitrarily rapid decay in both frequency indices with the bounds just obtained. The separated factors have bounded $L^2$ norms, also after applying each unsmoothed multiplier on one side. Sum the $q$-powers of the rank-one terms, then sum over $u$ by dyadic distance using $mq>d$, and finally over the offsets by taking $N$ sufficiently large. This proves \eqref{off}.
+
+Call a family of sets $E$ of scale $r$ regular here if each lies in a ball of radius $C r$ and its boundary has a neighborhood of thickness $s$ of volume at most $C r^{d-1}s$ for $1\le s\le C' r$, with constants adjusted for fixed $C'$. Our boxes, relevant crops of $LD$ and half-space cuts of boxes have this property. We get
+\begin{equation}\label{shiftcost}
+        \|M_E P_T(1-M_E)\|_q^q\le C_q r^{d-1}\log(2+r).
+\end{equation}
+Use maximal dyadic cubes of side $s\ge1$ with triple in $E$, and fill the remainder by portions of unit cubes. Failure of the parent condition puts each cube within $O(s)$ of the boundary, giving $O((r/s)^{d-1})$ cubes at size $s$. Apply \eqref{off}, the unit-cube estimate and subadditivity. Even for arbitrary bounded $E$ in the same ball, the unit-cube bound alone gives $O_q(r^d)$.
+
+\subsection{A derivative bound for differences of traces}
+For contractions $0\le A,B\le1$, suppose $K=A-B$ has finite $\|K\|_q^q$ for every $0<q\le1$. On polynomials $g$ the functional $\TC[g(A)-g(B)]$ equals $\int_0^1 g'(t)\dd\omega(t)$, with
+\begin{equation}\label{interval}
+        |\omega|(I)\le C_q\|K\|_q^q |I|^{1-q},\qquad 0<q<1,
+\end{equation}
+for each interval $I\subset[0,1]$. In finite dimension take the difference of eigenvalue counts above $t$ as density. Split $K$ at singular value $|I|$. The large part changes the count by at most its rank. The small part costs at most its trace norm after integration by splitting positive and negative parts. For general operators compress both to increasing finite-dimensional subspaces with dense union. The perturbations converge in trace norm and all fixed powers converge strongly when extended by zero. Telescoping gives trace convergence for the polynomial differences. Take a weak limit of the measures on $[0,1]$, using the variation bound on open intervals then enlarging to closed intervals. Polynomials determine the limit. This also proves the identity for analytic tests by a resolvent expansion and analytic continuation, or by the Cauchy formula.
+
+For $h_\alpha$, put $\beta=\min(1,\alpha)$. On a sufficiently thin complex rectangle about $[0,1]$ slit along $[-a,0]$ and $[1,1+a]$, use principal powers and logarithms. For $\alpha\ne1$ the sum inside the logarithm has positive real part by compactness and its limit one at the endpoints. The Cauchy formula expresses the test as an analytic function plus the integrals of $-(t+s)^{-1}$ and $(1+s-t)^{-1}$ for $0<s<a$ with densities bounded by $C s^\beta$. Indeed the jumps are of this order on the two slits, also for the explicit logarithms at $\alpha=1$. Small endpoint circles give vanishing contributions.
+
+For either resolvent kernel, the difference at $A,B$ has norm $\le2/s$ and $j$th singular value at most $s^{-2}s_j(K)$ by the resolvent identity. Interpolation and summation bound its trace norm by $C_q s^{-1-q}\|K\|_q^q$. The integral of the absolute kernel derivative against $|\omega|$ has the same bound by dyadic intervals starting at distance $s$ from the endpoint. Thus $q<\beta$ gives trace-norm convergence and equality to the derivative functional. This proves the assertions of finiteness in \eqref{defs}. In particular $|\A_f|,|\HH_f|\le C_f r^{d-1}\log(2+r)$ on regular sets. For $\A_f$, compress the trace-class difference back to $E$ and use the diagonal of $f(P_T)$. We will use the derivative bound for $S_f$ through cancellations and for $\HH_f$ directly.
+
+\subsection{A quantitative passage from real logarithms}
+Let $\mathcal L_r$ be a derivative functional with \eqref{interval} bounded by $C_q\log(2+r)|I|^{1-q}$ for each $0<q<1$. Suppose for $z>-1$ that
+\begin{equation}\label{logest}
+ |\mathcal L_r(\ell_z)|\le C r^{-\kappa} D_z^M,\qquad
+ \ell_z(t)=\log(1+zt),\quad D_z=1+|z|+(1+z)^{-1}
+\end{equation}
+for fixed $\kappa>0$, $M<\infty$. Then for each of our tests $|\mathcal L_r(f)|\le C r^{-\delta}$ for some $\delta>0$.
+
+To see this, divide by $\log(2+r)$ throughout and restore it at the end, decreasing the exponent. The same bound as \eqref{logest} with changed powers holds for $f_z(t)=t/(1+zt)$ by forward differences in $z$ of step $r^{-\kappa/2}$, since the second parameter derivative of $\ell_z$ has $t$ derivative bounded by $2D_z^3$ along that step. If the bound for $f_z$ is given directly we start there. Write its exponent as $\kappa'>0$. The function $z\mapsto\mathcal L_r(f_z)$ is bounded holomorphically on $|z|\le3/4$ by the variation bound. On $[-1/4,1/4]$ its Chebyshev coefficients are $O(\min(r^{-\kappa'},4^{-j}))$ from the real estimate and the ellipse of parameter four. On the ellipse of parameter two, summing after multiplication by $2^j$ gives $O(r^{-\kappa'/2})$. Its interior contains $|z|\le1/8$, so Cauchy's estimate gives bounds $C8^j r^{-\kappa'/2}$ on monomials of degree $j\ge1$.
+
+For an analytic test approximate its derivative by a Chebyshev sum of degree $c\log r$ with $c>0$ small. The uniform error is exponentially small in the degree and the monomial coefficients of the primitive grow at most exponentially by the three-term recurrence. This gives a power gain. In each endpoint integral above, the part $s<\eta$ costs $C\eta^{\beta-q}$ for $q<\beta$. On $s\ge\eta$ the kernels modulo constants are $s^{-2}f_{1/s}$ and $(1+s)^{-2}f_{-1/(1+s)}$. Their contribution costs at most $C r^{-\kappa'}\eta^{-M'}$ for some finite $M'$. Choose $\eta$ a sufficiently small inverse power of $r$. This proves the reduction. It also works with $r^{-1}$ replaced throughout by any parameter tending to zero when the measure bounds are uniform.
+
+Finally $U_g(0,1)=\int_0^1 g'(t)\log((1-t)/t)\dd t$ by integration by parts for these tests. Its derivative measure has mass at most $C h\log(e/h)$ in absolute value on an interval of length $h$. In particular it can be subtracted with bounded coefficients in this reduction. We use
+\begin{equation}\label{uz}
+ U_{f_z}(0,1)=\frac{\log(1+z)}{1+z},\qquad
+ U_{\ell_z}(0,1)=\tfrac12\log^2(1+z).
+\end{equation}
+The first follows by integration in \eqref{bu}, the second by integration in $z$.
+
+\section{Changing temperature on one bounded region}\label{single}
+
+For $T>0$ also allow a real shift $w$ and write
+\[
+ a_{T,w}=F((e-\mu)/T-w),\qquad a_{0,w}=a_0.
+\]
+Write $S_g(E,T,w)$ for the resulting trace. Work at scale $r\ge2$, put $\tau=rT$, $\lambda=\pi\tau/v_p$, $q_p=w\tau/v_p$, and abbreviate
+\[
+ \mathcal J_{\lambda,u}(E)=\int_{u^\perp}\dd y\int_{E_{u,y}\times E_{u,y}}
+           [(s-t)^{-2}-\kth_\lambda(s-t)]\,\dd s\,\dd t.
+\]
+
+\begin{proposition}\label{onediff}
+There exist $\eta,\kappa>0$ and a finite $M$ such that, uniformly for $\tau\le r^\eta$, $|w|\le\log r$ and $E$ lying in a fixed ball with bounded perimeter,
+\begin{align}
+ &r^{1-d}\big[S_{f_z}(rE,T,w)-S_{f_z}(rE,0)\big]\notag\\
+ &\quad=\K\int_\Sigma\left[
+       \frac{q_p|E|}{2\pi(1+z)}
+       +\frac{U_{f_z}(0,1)}{4\pi^2}\mathcal J_{\lambda,\nu_p}(E)
+                           \right]\ds_p+O(D_z^M r^{-\kappa}).\label{resp}
+\end{align}
+Here $z>-1$ and $f_z(t)=t/(1+zt)$. Integrating from $0$ to $z$ gives the same assertion for $\ell_z$ with $1/(1+z)$ replaced by $\log(1+z)$ and $U_{f_z}$ by $U_{\ell_z}$.
+\end{proposition}
+
+\noindent Perimeter means the total variation of the indicator. We use the elementary consequence $\|\1_E(\cdot+h)-\1_E\|_1\le C |h|$ and the fact that almost every parallel section is a finite union of bounded intervals up to null sets. For the latter, approximate by smooth convolutions, use Fubini on line variations and pass to a subsequence convergent in $L^1$ on almost all lines. Lower semicontinuity and Fatou bound the integral of the variations of the limit. A bounded indicator of finite variation on a line has only finitely many jumps.
+
+\subsection{The line inverse and its thermal change}
+Let $H_\pm$ project onto positive and negative real frequencies respectively. On a finite union $I$ of bounded intervals put
+\[
+ \phi_I(s)={\rm pv}\!\int_I\frac{\dd u}{s-u},\qquad l=\log(1+z).
+\]
+On $L^2(I)$, compressing an operator with the subscript $I$, we have
+\begin{equation}\label{hardy}
+ f_z(H_{-,I})=\frac1{1+z}
+       e^{i l\phi_I/(2\pi)}H_{-,I}e^{-i l\phi_I/(2\pi)}.
+\end{equation}
+For clarity, consider first $H_+$. For $\C g(\zeta)=(2\pi i)^{-1}\int_I g(u)/(u-\zeta)\,\dd u$ the upper and lower boundary values on $I$ are $H_{+,I}g$ and $H_{+,I}g-g$ by Fourier projection. Write $D=\exp(-l\C\1_I)$, so $D_-=e^l D_+$ and $D_+=e^{-l/2}\exp(-i l\phi_I/(2\pi))$. Both $D$ and its inverse are bounded by the Poisson bound for the real part. For $v$ smooth and supported in the interiors let $B=D\C(v/D_-)$. Its jump $g$ is supported on $I$, and $(1+z)B_+-B_-=v$. Shrinking contours around the intervals gives $B=\C g$ by boundedness near the endpoints and decay at infinity. Hence $g+zH_{+,I}g=v$ and $B_+=f_z(H_{+,I})v$. Substitution, density and complex conjugation give \eqref{hardy}.
+
+Let $P_{\lambda,q}$ have multiplier $F(\pi(\xi-q)/\lambda)$ for $\lambda>0$ and use $P_{0,0}=H_-$. Its kernel is
+\[
+ \tfrac12\delta(s-u)-\frac{i}{2\pi} e^{iq(s-u)}
+                {\rm pv}\frac{\lambda}{\sinh(\lambda(s-u))}.
+\]
+Indeed $P_{\lambda,0}$ is the average of modulated $H_-$ with threshold density $-(\pi/\lambda)F'(\pi\xi/\lambda)$. The characteristic function of this density is $\lambda x/\sinh(\lambda x)$ by the beta integral after the logistic substitution. Equivalently on a bounded interval union the change $s\mapsto e^{2\lambda s}$ with the unitary square-root Jacobian takes the compressed $H_-$ on the image to $P_{\lambda,0,I}$. The positive-axis restriction is implicit. Pulling back the principal value gives no extra term because the ratio of the two local cutoff distances tends to one. Under this map the phase in \eqref{hardy} becomes, up to a constant on the line,
+\[
+ \phi_{\lambda,I}(s)={\rm pv}\int_I\lambda\coth(\lambda(s-u))\,\dd u .
+\]
+The constant is $-\lambda|I|$ and drops out. Modulation by $e^{iqs}$ commutes with the phase, so \eqref{hardy} holds for $P_{\lambda,q,I}$ with this phase.
+
+The difference $P_{\lambda,q,I}-H_{-,I}$ is trace class since the multiplier difference is integrable, giving an integral of rank-one kernels on $I$. The resolvent identity gives the same for the difference of $f_z$. Its trace equals
+\begin{equation}\label{linechange}
+ \frac{q|I|}{2\pi(1+z)}
+ +\frac{l}{4\pi^2(1+z)}
+    \int_{I\times I}[(s-u)^{-2}-\kth_\lambda(s-u)]\,\dd s\,\dd u.
+\end{equation}
+To see this restrict to compact subintervals of the interiors. The identity terms in the two kernels cancel, the difference of the Cauchy singularities is removable, and the diagonal picks up $i q+i l(\phi_{\lambda,I}-\phi_I)'/(2\pi)$ times $-i/(2\pi(1+z))$. The derivative of the phase difference is the integral of the smooth kernel in \eqref{linechange}. The trace on each restricted square is the diagonal integral by smooth extension and Fourier series. Exhaust the intervals by trace-class continuity. There is no bound on the number of components in this argument.
+
+\subsection{Uniform regularity of the flat inverse}
+Consider in $\RR^d$ the multiplier $F((\xi\cdot\nu+t)v/\tau-w)$ dependent on frequency only through the indicated scalar coordinate, and the sharp multiplier $\1_{\{\xi\cdot\nu+t<0\}}$. Here $v$ stays in a fixed compact subset of $(0,\infty)$. After compression to $E$ these act along lines as the preceding operators with a common additional modulation $e^{-its}$. Their resolvents $R=(1+zC_E)^{-1}=1-zf_z(C_E)$ map $\1_E$ to vectors supported on $E$ satisfying, for fixed $0<\sigma<1/4$,
+\begin{equation}\label{reg}
+ \|R\1_E\|_2+\|R\1_E\|_4+\|R\1_E\|_{H^\sigma}
+         \le C D_z^M(1+\tau)^M ,
+\end{equation}
+independently of $t,w,\nu$.
+
+Here are details since exponentially distorted intervals would give poor estimates. The flat multipliers before compression are averages of modulated half-space projections. They are $L^4$ bounded uniformly by the Hilbert transform bound and Fubini, and preserve $L^2$ translation difference bounds. The sharp phase $\phi_I$ on each line is $\pi$ times a directional Hilbert transform of $\1_E$. Its $L^2$ translation difference is $O(|h|^{1/2})$. For the thermal phase add the convolution in that direction with $\lambda\coth(\lambda x)-1/x$ cut off beyond twice the support diameter. This changes no phase differences on a section of $E$, and the convolution kernel has $L^1$ norm $O(\lambda)$ by $|\coth u-1/u|\le1$ on $u>0$. Thus the phase difference bound pays at most $C(1+\tau)$. Exponentiating with $i l/(2\pi)$ preserves the bound up to $C D_z$. Interpolating with boundedness gives the exponential and the indicator $L^4$ translation differences $O(D_z(1+\tau)|h|^{1/4})$. The product rule and H\"older with $L^4,L^4$ preserve $L^2$ translation bounds of exponent $1/4$ through the inverse formula, with polynomial losses. Integrating squared differences against $|h|^{-d-2\sigma}$ yields \eqref{reg}. We use no $L^4$ bound for the curved Fermi projection.
+
+\subsection{Only the thin occupation layer enters the trace}
+Use the scaled coordinates on $E$, and let $R_{T,k}$ denote the resolvent $(1+zC)^{-1}$ of the compression of the multiplier $a_{T,w}(k+\xi/r)$. Use $R_{0,k}$ for the sharp counterpart. The left side of \eqref{resp} is exactly
+\begin{equation}\label{planes}
+ \frac r{(2\pi)^d}\int_{\RR^d}[a_{T,w}(k)-a_0(k)]
+              \langle R_{0,k}\1_E,R_{T,k}\1_E\rangle\,\dd k .
+\end{equation}
+Indeed $f_z(A)-f_z(B)=(1+zA)^{-1}(A-B)(1+zB)^{-1}$. Write the middle difference as a trace-norm integral of restricted plane waves against the multiplier difference and remove the common modulation. All resolvent norms are at most $D_z$.
+
+Fix $\theta=1/(2(d+1))$ and $\sigma=1/8$. Take a small $\rho\in(0,\theta)$, then take $\eta<\rho/3$. Only $k=p+t\nu_p/r$, $|t|\le r^\rho$, need be retained in \eqref{planes}, with error $O_N(D_z^2 r^{-N})$ for every $N$. This follows from the lower bound on the gradient on the level tube, $|w|\le\log r$, $\tau\le r^\eta$ and growth at infinity. The surface Jacobian is $r^{-1}(1+O(|t|/r))$. For $|\xi|\le r^\theta$,
+\[
+ r(e(k+\xi/r)-\mu)=v_p(t+\xi\cdot\nu_p)+O(r^{2\theta-1}).
+\]
+By monotonicity, replacing the curved thermal multiplier by the flat one changes it in absolute value by at most the difference of the flat function with argument translated in $\xi\cdot\nu_p$ by $\pm C r^{2\theta-1}$. Its integral along that coordinate is $O(r^{2\theta-1})$, uniformly even when $\tau\downarrow0$. This applies also to the sharp multiplier. At $\xi=0$ the corresponding integral bound in $t$ is $O(r^{2\rho-1})$. Thus the scalar factor in brackets in \eqref{planes} can be replaced by $F(v_p t/\tau-w)-\1_{\{t<0\}}$ at that cost times $C D_z^2$.
+
+For the resolvents use the inverse difference identity with the flat inverse on the input. Its vector in \eqref{reg} has bounded Fourier supremum by its support and $L^2$ norm. In the low-frequency ball the squared multiplier difference integrates to at most $C r^{(d+1)\theta-1}$ by the preceding estimate. Outside use \eqref{reg}. Each resolvent vector is therefore changed in $L^2$ by at most
+\[
+ C D_z^{M'}(1+\tau)^{M'}(r^{-1/4}+r^{-\sigma\theta})
+\]
+for a fixed $M'$ independent of $\rho,\eta$. Multiplying by the integration length $O(r^\rho)$ still gives a power gain on choosing $\rho<\sigma\theta/3$, then $\eta$ with $M'\eta<\sigma\theta/3$. The Jacobian error is $O(D_z^2 r^{2\rho-1})$. Extend the limiting $t$ integral to all of $\RR$ by exponential decay.
+
+On each line the remaining expression integrated in $t$ is precisely $2\pi$ times \eqref{linechange} with $q=q_p$. This follows by the same resolvent identity and rank-one frequency integral in one dimension. Demodulating the two compressed line resolvents at frequency $t$ gives the two flat resolvents used in the pairing. Fubini is justified by the integrable scalar multiplier difference times $D_z^2 |E|$. Combining $2\pi$ with $(2\pi)^{-d}$ gives \eqref{resp}. This proves Proposition~\ref{onediff}. \hfill$\square$
+
+\subsection{Direct proof of the local change for finite perimeter}
+Take $w=0$ and $\tau$ bounded. In the scaled coordinates, the compression of the multiplier difference has $q$-power sum $O_q(r^{d-1})$ for every $0<q<1$. To see this, partition frequencies into unit cubes. On a cube at distance $D$ from $r\Sigma$ the unshifted difference is bounded by $C_N(1+D)^{-N}$ for every $N$ by the temperature restriction and growth of $e$. This includes sublinear growth at infinity since $r(|\xi|/r)^m\ge |\xi|^m$ for $m\le1$, $r\ge1$. The Taylor argument for a restricted plane wave on a bounded set, now on each frequency cube, gives a $q$-power cost at most a constant times the $q$-th power of this bound. Sum by the layer count in Section~\ref{bounds}. Apply \eqref{interval} and the real-resolvent reduction to the normalized trace change less its proposed value. The term with $\mathcal J$ has bounded coefficient since $\tau$ is bounded. This proves \eqref{changeeq} for the stated finite-perimeter class. \hfill$\square$
+
+\section{Separated changes to the region}\label{mixed}
+For disjoint $X,Y,Z$ write concatenation for union, and for any set functional $G$ put
+\[
+ J(G)=G(rXZY)+G(rZ)-G(rXZ)-G(rZY).
+\]
+The notation $rXZY$ means $r(X\cup Z\cup Y)$. Assume $\operatorname{dist}(X,Y)\ge1$ and all sets lie in a fixed ball, with uniformly bounded perimeter. When using a two-sided entropy assume also the boundary-neighborhood estimates of Section~\ref{bounds} on the four scaled sets. In applications these are crops of boxes. Put
+\[
+ I_T(r)=\int_\Sigma\ds_p\int_{\nu_p^\perp}\!\dd y
+       \int_{X_{\nu_p,y}}\!\dd s\int_{Y_{\nu_p,y}}\!\dd u\,
+                   \kth_{\pi rT/v_p}(s-u).
+\]
+This is uniformly bounded by separation. The use of a nonempty $Z$ permits the two changes to be made in the presence of intervening matter.
+
+\begin{proposition}\label{mixres}
+Uniformly in $0\le T\le T_0$ and the sets as above,
+\begin{equation}\label{mix}
+       r^{1-d} J(Q_f)=-\frac{\K b_f}2 I_T(r)+O(r^{-\delta})
+\end{equation}
+for some $\delta>0$, with the temperature in $Q_f$ held fixed in $J$.
+\end{proposition}
+
+\subsection{Decoupling at the warmer end}
+For $|w|\le\log r$ and $\tau=rT\ge r^\eta$, with $\eta$ from Proposition~\ref{onediff}, we first show
+\begin{equation}\label{warm}
+ |J(S_{f_z}(\cdot,T,w))|\le C D_z^M r^{d-2}.
+\end{equation}
+An arbitrarily high inverse power can be obtained at the expense of $M$. Pairwise decay of the kernel between $X$ and $Y$ alone would not control propagation through $Z$.
+
+Work on the scaled space, let $P$ be the multiplier $a_{T,w}(\xi/r)$, $B=P^{1/2}$ and $K_U=B M_U B$. This last operator has the same nonzero spectrum as $M_U P M_U$ and is additive on disjoint sets. Use $R_U=(1+zK_U)^{-1}$. We have $\|B M_U\|_2^2\le C r^d e^{|w|}\le C r^{d+1}$ in Hilbert--Schmidt norm, since $a_{T,w}\le e^{|w|}a_T$.
+
+Choose a smooth compact cutoff $b$ equal to $1$ on $X$ and $0$ on $Y$ with uniform derivative bounds, by smoothing a fixed-radius neighborhood of $X$. Write $\partial A=[b,A]$. For each $j\ge1$,
+\[
+ \|\partial^j B\|\le C_j (\log(2+r))^{M_j}\tau^{-j}.
+\]
+Indeed for the symbol of $B$, derivatives in $\xi$ of order $j$ obey this supremum bound. Each derivative of $\sqrt F$ of positive order decays exponentially in the absolute argument. Where $e(k)$ exceeds a large multiple of $1+T_0\log r$ this absorbs polynomial growth of all derivatives of $e$. Elsewhere $k$ grows at most as a power of $\log(2+r)$. The factors $r^{-j}T^{-l}$ with $l\le j$ are bounded by $C\tau^{-j}$. For the commutator, Fourier expansion of each $b$ gives a $j$th finite difference of the symbol, bounded by the derivative supremum times the product of the step lengths. The corresponding moments of $|\widehat b|$ are finite uniformly.
+
+Since masks commute with $b$, the product rule and $\partial R_U=-zR_U(\partial K_U)R_U$ give
+\begin{equation}\label{mid}
+ \|M_X B R_U B M_Y\|
+ \le\|\partial^j(B R_U B)\|
+ \le C_j D_z^{M'_j}(\log(2+r))^{M'_j}\tau^{-j}.
+\end{equation}
+In the first inequality each commutator multiplies the block by $1$. In the mixed difference of $f_z$, first vary $X$ and write the result as the trace of
+\[
+       R_{XZY} K_X R_{ZY}-R_{XZ}K_X R_Z .
+\]
+Subtract the first and then the last resolvent. The two terms contain $-z K_Y R_{XZ}K_X$ or $-z K_X R_{ZY}K_Y$ between bounded resolvents. Factor out the two exterior Hilbert--Schmidt factors and apply \eqref{mid} to the middle. Hence the normalized trace is bounded by $C_j r^2 D_z^{M''_j}(\log(2+r))^{M''_j}r^{-\eta j}$. Taking fixed $j$ with $\eta j>4$ proves \eqref{warm}. Integration gives the corresponding estimate for $\ell_z$.
+
+\subsection{Using the warmer state as the reference}
+For $\tau\le r^\eta$, apply \eqref{resp} at all four sets, in its logarithmic version. The shift term cancels by additivity of volume. In $\mathcal J$ only pairs from $X$ and $Y$ remain, with both orders included. Thus
+\begin{align*}
+ r^{1-d}J\big(S_{\ell_z}(\cdot,T,w)-S_{\ell_z}(\cdot,0)\big)
+ =\frac{\K}{2\pi^2}U_{\ell_z}(0,1)
+       [I_0(r)-I_T(r)]+O(D_z^M r^{-\kappa}).
+\end{align*}
+At the reference temperature $T_*=r^{-1+\eta}$ both this formula and \eqref{warm} apply, and $I_{T_*}$ is exponentially small in $r^\eta$. Subtraction, followed by \eqref{warm} for larger $T$, gives
+\begin{equation}\label{logmix}
+ r^{1-d}J(S_{\ell_z}(\cdot,T,w))
+   =-\frac{\K}{2\pi^2} U_{\ell_z}(0,1) I_T(r)+O(D_z^M r^{-\kappa'})
+\end{equation}
+with $\kappa'>0$. One can enlarge $T_0$ to include the reference temperature. This proves the logarithmic comparison at all temperatures, including zero, without assuming a zero-temperature law.
+
+\subsection{The unbounded exterior as a determinant on the inside}
+There is an exact identity for any bounded measurable $E$ and $z>-1$. With $l=\log(1+z)$ and $z'=-z/(1+z)$ it reads
+\begin{equation}\label{det}
+        2\HH_{\ell_z}(E,T)=S_{\ell_z}(E,T)+S_{\ell_{z'}}(E,T,l).
+\end{equation}
+For the proof decompose $A=1+zP_T$ into the two blocks for $E,E^c$ and let $A_{\rm b}=1+zP_T^{[E]}$ be its block diagonal. The off-diagonal entries are trace class by the unit-cube argument. Interpolating from $A$ to $A_{\rm b}$ along the positive line segment gives
+\[
+ \TC[\log A_{\rm b}-\log A]=\log\det(A_{\rm b}A^{-1}).
+\]
+Indeed the trace derivative on the left is the trace of the inverse times the trace-class increment, by the integral for the logarithm and cyclicity. This is the derivative of the Fredholm log determinant on the right. Use the real branch along the path.
+
+Block elimination yields
+\[
+ \det(A_{\rm b}A^{-1})=\det(A_{11})\,\det((A^{-1})_{11}).
+\]
+To verify, factor $A$ as a unit upper triangular matrix, the diagonal of the Schur complement $A_{11}-A_{12}A_{22}^{-1}A_{21}$ and $A_{22}$, and a unit lower triangular matrix. The triangular factors and their conjugates by the bounded invertible block diagonal have determinant one since their perturbations are trace-class nilpotents. The inverse Schur complement is $(A^{-1})_{11}$, and both displayed determinants are ordinary Fredholm determinants on $E$. In Fourier space
+\[
+          (1+z a_T)^{-1}=1+z'a_{T,l},
+\]
+also at $T=0$. This proves \eqref{det}. No separate determinant over an infinite thermal sea was assigned a value.
+
+Since $\log(1+z')=-l$, \eqref{uz} gives the same $U$ for the two terms. For $|l|\le\log r$, \eqref{logmix} therefore holds for $\HH_{\ell_z}$ as well, with polynomial losses since $D_{z'}\le C D_z$. For $|l|>\log r$ the bound with increased $M$ follows directly from the unshifted trace difference and \eqref{interval}, since $D_z\ge r$ and $|\ell_z'|\le D_z^2$.
+
+\subsection{Passing to entropy}
+For the two-sided quantity the needed measure bound follows from \eqref{interval} and \eqref{shiftcost} on the four sets. For the one-sided mixed trace, choose a union of finitely many cubes of fixed mesh smaller than $1/(4\sqrt d)$ covering $X$ and missing $Y$. Split each compression into diagonal blocks on this union and its complement. The traces of the resulting blocks cancel since each block misses one of the changes. The perturbation is the off-diagonal part across the scaled grid cut, compressed to the set in question. Its $q$-power cost is at most $C_q r^{d-1}\log(2+r)$ by \eqref{shiftcost} on the grid union. Thus \eqref{interval} holds with the required logarithmic cost after normalization. The volume term vanishes identically in $J$. Applying Section~\ref{bounds} to \eqref{logmix} and its two-sided version proves \eqref{mix}. \hfill$\square$
+
+\section{From separated changes to a boundary integral}\label{local}
+
+For either $Q_f$ in \eqref{defs}, remove the specific overlap functional
+\begin{equation}\label{ray}
+ R_T(E)=\frac{\K b_f}2\int_\Sigma\ds_p\int_1^\infty
+        D_E(t,\nu_p)\kth_{\pi T/v_p}(t)\,\dd t,\qquad G_T(E)=Q_f(E,T)-R_T(E).
+\end{equation}
+In the mixed difference the two cross-overlaps in $D_E$ between $rX$ and $rY$ have distances $\ge r$. Integration over positive $t$ counts each ordered choice of a point in $X$ and a point in $Y$ once using the two orders of the overlap. Thus by scaling and \eqref{mix},
+\[
+              |J(G_T)|\le C r^{d-1-\delta}
+\]
+on the families used below. On boxes with widths comparable to $r$ the loss is at most $C\min(r^d,tr^{d-1})$, so $G_T$ there is $O(r^{d-1}\log(2+r))$ by Section~\ref{bounds}.
+
+\subsection{Uniform continuity in the spatial mask}
+For $E,E'$ in a box of diameter $O(r)$ and some $\gamma>0$,
+\begin{equation}\label{mask}
+ |G_T(E)-G_T(E')|\le C r^d (|E\triangle E'|/r^d)^\gamma
+\end{equation}
+uniformly in $T$. The bulk and $R_T$ are Lipschitz in the symmetric difference in measure. For the local traces use $P_T^{1/2}M_E P_T^{1/2}$. The trace norm of the difference on changing $E$ is at most $(2\pi)^{-d}\int a_T$ times $|E\triangle E'|$, by splitting the increment into positive and negative pieces. This bounds the logarithmic trace change times $D_z^2$ by integrating the trace derivative along the segment of operators. By \eqref{det} the same estimate up to a polynomial in $D_z$ holds for $\HH_{\ell_z}$ since $a_{T,l}\le e^{|l|} a_T$. All the trace differences divided by $r^d$ satisfy the uniform derivative bound of Section~\ref{bounds}. For $\HH$ use the unit-cube estimate on both sets. For $S$ use the $q$-power sum of each compression compared to zero. Apply the reduction with $r^{-\kappa}$ in \eqref{logest} replaced by $|E\triangle E'|/r^d$, using the trivial bound when this exceeds one. This proves \eqref{mask}.
+
+\subsection{Centered windows}
+For widths $\ell=(\ell_1,\ldots,\ell_d)$ write $B_\ell$ for the centered coordinate box. Let $\Delta_i(r)$ take the difference of evaluation at $\ell_i=2r$ and $\ell_i=r$ divided by $r$. Use
+\begin{align*}
+ H(E;r)&=\Big(\prod_i\Delta_i(r)\Big)\int_{\RR^d}
+     [G_T(E\cap (z+B_\ell))-\1_E(z)G_T(B_\ell)]\,\dd z,\\
+ c_r(n)&=\Big(\prod_i\Delta_i(r)\Big)\int_\RR
+     [G_T(B_\ell\cap\{x:x\cdot n+t<0\})-\1_{\{t<0\}}G_T(B_\ell)]\,\dd t.
+\end{align*}
+Dependence on $T,Q_f$ is suppressed. The second integrand vanishes outside $|t|\le C_d r$. We claim for dyadic $r\ge1$ that
+\begin{align}
+ |G_T(LD)-H(LD;r)|&\le C L^{d-1}r^{-\delta},\notag\\
+ \sup_{|n|=1}|c_r(n)-c_\infty(n)|&\le C r^{-\delta}.\label{window}
+\end{align}
+In particular the limit in the second line exists and is continuous, since \eqref{mask} implies continuity at each finite $r$.
+
+Telescope the differences of the products at scales $2r$ and $r$ one coordinate at a time. For the changed coordinate the difference on a function $W$ of its width is
+\[
+ (\Delta_i(2r)-\Delta_i(r))W
+ =\frac{W(4r)-2W(3r)+W(2r)}{2r}
+   +\frac{W(3r)-2W(2r)+W(r)}r.
+\]
+Each numerator comes from a longest box with end strips of width $r$ marked as the two changes, leaving a middle of width at least $r$. Crop them all by the set. The two intermediate boxes have centers shifted by opposite vectors. In the translation integral these shifts disappear by translation invariance. In the half-space formula recentering changes $t$ by $\pm h$, $h=rn_i/2$. The integrated changes of the subtraction indicators cancel because
+$\int_\RR(\1_{\{t+h<0\}}-\1_{\{t<0\}})\dd t=-h$.
+Thus in both formulas the second difference is the integral of a cropped mixed difference minus the full-box mixed difference times the center indicator.
+
+The support has length $O(r)$ for $c_r$. For $H(LD;r)$, $1\le r\le C_D L$, centers lie within $O(r)$ of the boundary, of volume $O_D(L^{d-1}r)$. All cropped sets in a ball of radius $O(r)$ have perimeter $O_D(r^{d-1})$ and boundary neighborhoods of thickness $s\le C' r$ have volume $O_D(s r^{d-1})$. These bounds follow from the finite Lipschitz charts for $\partial D$ after scaling and the flat box faces. Applying the bound on $J(G_T)$ and the total width factor $O(r^{-d})$ proves increment bounds $C r^{-\delta}$ and $C_D L^{d-1}r^{-\delta}$ respectively. For $1\le r<2$ the same bounds follow directly with adjusted constants.
+
+For $r$ beyond the largest coordinate span of $LD$, the width differences applied to the first translation integral in $H$ give $G_T(LD)$ exactly. In each coordinate full coverage of the projection has a translation range equal to the width minus the span. The partial crops on the two sides integrate independently of width. Applying the difference removes that coordinate restriction. The remaining subtraction equals $-|LD|g(r)$ with $g(r)=(\prod_i\Delta_i(r))G_T(B_\ell)$. Full-box mixed differences give $|g(2r)-g(r)|\le C r^{-1-\delta}$, and $g(r)\to0$ by the box bound. This proves the required large-scale increment bound and limit. Sum dyadically to obtain \eqref{window}.
+
+\subsection{Matching the fixed-temperature theorem}
+Take $r=o(L)$ and parameterize the active centers by $z=Lx+t n_x$ on $\partial D$, $|t|\le C r$. The Jacobian divided by $L^{d-1}$ is $1+O_D(r/L)$. Replacing the mask by its tangent half-space changes the volume inside the box by at most $C r^{d+1}/L$ since the height error is $O(r^2/L)$. From \eqref{mask} and the bound $|G_T|\le C r^d$ we get
+\[
+ \left| L^{1-d}H(LD;r)-\int_{\partial D} c_r(n_x)\,\ds_x\right|
+ \le C_D r(r/L)^\gamma
+\]
+after reducing $\gamma$ to at most one. Choose a dyadic $r$ comparable to $L^{\gamma/(1+\gamma+\delta)}$. By \eqref{window},
+\begin{equation}\label{localG}
+ L^{1-d}G_T(LD)=\int_{\partial D} c_\infty(n_x)\,\ds_x+O_D(L^{-\epsilon})
+\end{equation}
+with a positive power and constants uniform in $T$.
+
+For each fixed $T>0$, the Szeg\H{o} trace theorem gives the limit of $L^{1-d}Q_f(LD,T)$ as the integral of $B_f(T,n_x)$. For $d\ge2$ apply Sobolev's theorem \cite[Theorem~2.3]{Trace} to $D$ and to its exterior. The symbol and every fixed derivative decay faster than any polynomial for this fixed temperature. Extend $h_\alpha$ by zero off the interval, with the order-$j$ derivative bounds $C\,{\rm dist}(t,\{0,1\})^{\gamma-j}$ near the endpoints for $j\le2$ and $0<\gamma<\min(1,\alpha)$. The polynomial variance test can be smoothly extended. The traces on the diagonal blocks of the full trace difference give the two relative entropies and $B_f$ is even in $n$. For $d=1$ use the result of Leschke, Sobolev and Spitzer \cite[Theorem~4.7]{WH}, partitioning the test near its two singularities and on the smooth remainder. At fixed temperature take a constant frequency scale and a polynomially decreasing amplitude of sufficiently high order in that theorem. All its weighted integrals are finite, and (4.18) there follows from the inverse scaling power. The number of endpoints gives precisely the surface sum.
+
+For fixed $T$ the limit of $L^{1-d}R_T(LD)$ is
+\[
+ \frac{\K b_f}{2}\int_\Sigma V_D(\nu_p)
+       \int_1^\infty t\kth_{\pi T/v_p}(t)\,\dd t\,\ds_p
+\]
+by dominated convergence. Thus the integral of $c_\infty$ in \eqref{localG} is identified \emph{for every} $T>0$ by subtracting these two limits. Substitute this exact identification back into the uniform estimate. Scaling the remaining ray integral gives \eqref{mt} with lower limit $1/L$ in place of zero. The quadratic deficit error and $\kth_\lambda(t)\le t^{-2}$ allow extension to zero with cost $O(1/L)$ independently of $T$. This proves Theorem~\ref{main}. \hfill$\square$
+
+\section{A direct low-temperature calibration}\label{cal}
+
+To pass from \eqref{mt} to \eqref{lt} we require the finite part of \eqref{fixed}, including directions nearly tangent to the Fermi surface. We give the details independently of the preceding comparison.
+
+\begin{lemma}\label{Bexp}
+Uniformly over unit $n$, with $a=|n\cdot\nu_p|$,
+\begin{equation}\label{Bform}
+ B_f(T,n)=\frac{\K b_f}2 T_\Gamma(n)
+  +\frac{\K}4\int_\Sigma a
+   [b_f\log(a v_p/T)+c_f-b_f(1+\log(2\pi))]\,\ds_p
+  +O(T^\epsilon)
+\end{equation}
+for some $\epsilon>0$ as $T\downarrow0$.
+\end{lemma}
+
+\subsection{Estimates for two occupations}
+Use $\gamma$ strictly between zero and $\min(1,\alpha)$, or any fixed $\gamma\in(0,1)$ for variance. Our $f$ is $\gamma$-H\"older, with $|f^{(j)}(a)|\le C_j[a(1-a)]^{\gamma-j}$ for $1\le j\le3$, $0<a<1$. This follows directly from the endpoint powers and logarithm. Thus $U_f$ is bounded and jointly H\"older of exponent $\beta=\gamma/2$ on $[0,1]^2$. Indeed its numerator in \eqref{bu} is bounded by $C\min(t,1-t)^\gamma$. When the occupations change by at most $h$, the change is also bounded by $C h^\gamma$. Interpolate the two estimates geometrically and integrate. In particular $U_f(a,a)=0$.
+
+Write $G(s,y)=U_f(F(s),F(s+y))$. For each fixed $C_0$ and $|y|\le C_0$ we have
+\begin{equation}\label{Gsmall}
+ |G|+|\partial_s G|\le C e^{-\gamma |s|}y^2,\qquad
+ |\partial_y G|\le C e^{-\gamma |s|}|y|.
+\end{equation}
+To see this use the interpolation error for a twice differentiable function on $[0,1]$. Its Green kernel after division by $t(1-t)$ is bounded by one, since $\min(t,u)(1-\max(t,u))\le t(1-t)$. Thus $U_f(a,b)$ equals $-(a-b)^2$ times an integral of $f''((1-u)a+ub)$ with a bounded weight. At bounded $y$, $a(1-a),b(1-b)$ and the corresponding quantity for all interpolates are comparable to $e^{-|s|}$. The difference $a-b$ and its $s$ derivative are bounded by $C |y| e^{-|s|}$ and $y$ differentiation drops at most the factor $|y|$. This proves \eqref{Gsmall}. For large arguments use instead
+\[
+ |G(s,y)|\le C e^{-\beta(|s|-|y|)}\quad\text{when }|s|>|y|,
+\]
+from the H\"older estimate at the common limiting occupation. These facts give $\Phi_f(x)=O(x^2)$ at zero. Also $\Phi_f$ is even and
+\begin{equation}\label{phibig}
+             \Phi_f(x)=\pi^2 b_f |x|+O(1)\qquad (|x|\ge1).
+\end{equation}
+Indeed replacing both occupations by their steps at zero has integrated error bounded by $C\int(e^{-\beta |s|}+e^{-\beta|s+x|})\dd s$. This proves convergence in \eqref{cdef}.
+
+\subsection{Separating short and long shifts}
+Set $R=T^{-\omega}$, $h=T R$, with fixed $0<\omega<\min(1/5,\beta/(2+4\beta))$. Use symmetry in \eqref{fixed} to integrate over $t>0$ with factor $\K/(4\pi^2)$. For $t\ge h$, replace the two occupations by sharp steps. The error in the inner momentum integral is $O(T)$ uniformly by the H\"older estimate, coarea on the level tube, and decay off it. The integral of the step expression in $k$ is $2\pi^2 b_f D_\Gamma(t,n)$. Hence the long contribution is
+\begin{equation}\label{long}
+      \frac{\K b_f}2 [T_\Gamma(n)+V_\Gamma(n)\log(1/h)]+O(R^{-1}+h).
+\end{equation}
+
+For $0<t<h$ use $t=T x$ and $k=p+T s\nu_p/v_p$, keeping $0<x<R$, $|s|\le A R$ with $A$ sufficiently large. The omitted part is smaller than every power of $T$. Within the tubular chart but outside this band, the two scaled energies have the same sign and magnitude at least $c|s|$, so for $x\ge1$ use exponential decay. For $x\le1$ the scaled energy increment is bounded by $C x$ and \eqref{Gsmall} supplies the necessary $x^2$. Off the tube the same reasoning gives exponential decay in $1/T$ on compact sets. At infinity, writing $s_0=(e(k)-\mu)/T$ and $y_0=(e(k+T x n)-e(k))/T$, use $|y_0|\le C x(1+|k|)^M$. For $|y_0|\le1$ apply \eqref{Gsmall}. Otherwise insert $1\le C x^2(1+|k|)^{2M}$ into the H\"older bound by the two occupations, both exponentially small in $|k|^m/T$. This also accounts for the change of variable factor $T^{-1}$ in $t^{-2}\dd t$.
+
+On the retained band the measure becomes $(1+O(TR))\ds_p\,\dd s\,\dd x/(v_p x^2)$. Put $a_0'=v_p\,\nu_p\cdot n$, allowing either sign. The scaled energy and its increment are
+\[
+     s+O(TR^2),\qquad a_0' x+O(TR x).
+\]
+For $x\le1$ the integrated error in replacing the integrand by $G(s,a_0'x)$ is $O(TR^3)$ by \eqref{Gsmall}. For $1\le x\le R$ use the H\"older estimate, giving $O(R(TR^2)^\beta)$. The Jacobian contributes $O(TR^2)$ by boundedness and the small-shift estimate. All are positive powers of $T$. Extending the $s$ integral of the flat expression to the entire line has exponentially small cost by the same estimates. The short contribution is therefore
+\[
+       \frac{\K}{4\pi^2}\int_\Sigma\frac{\ds_p}{v_p}
+              \int_0^R \Phi_f(a v_p x)\frac{\dd x}{x^2}+O(T^{\epsilon}).
+\]
+
+For $a v_p R\ge1$, \eqref{phibig} and \eqref{cdef} identify the inner integral divided by $v_p$ as
+\[
+    \pi^2 a [b_f\log(a v_p R)+c_f-b_f(1+\log(2\pi))]+O(1/R).
+\]
+For $a v_p R<1$ the integral and the main expression are each $O(1/R)$ since $u|\log u|$ is bounded on $[0,1]$. Adding \eqref{long} with $V_\Gamma(n)=\frac12\int_\Sigma a\,\ds_p$ proves Lemma~\ref{Bexp}. \hfill$\square$
+
+\subsection{Taking the two limits}
+The following identity is exact for $\lambda>0$,
+\[
+ \int_0^\infty [D_D(t,u)-tV_D(u)]\kth_\lambda(t)\,\dd t
+    =T_D(u)-\Psi_D(u,\lambda)-V_D(u)[1-\log(2\lambda)].
+\]
+Indeed subtract at a common lower cutoff $\delta$ and use
+$\int_\delta^\infty t\kth_\lambda(t)\dd t
+ =\lambda\delta\coth(\lambda\delta)-\log(2\sinh(\lambda\delta))$.
+Sending $\delta$ to zero proves the identity. It need not be uniform in $\lambda$ at the intermediate cutoff since the resulting equality is exact. Combining \eqref{mt} and \eqref{Bform} cancels $v_p$ and $\log T$ outside $\Psi_D$ and proves \eqref{lt} for $T>0$.
+
+For each fixed $L$, $C_{LD}(T)\to C_{LD}(0)$ in trace norm by the integral of the multiplier difference. Uniform small spectral powers, Section~\ref{bounds}, give convergence of the entropy trace by approximating $f$ by polynomials vanishing at zero with uniform error $\epsilon t^q$, $q<\gamma$, using cutoff at zero and approximation after division by $t$. Also $\Psi_D(u,\lambda)\le |D|\lambda$. Take $T\downarrow0$ in the bound for $\A_f$ at fixed $L$ and use purity. This proves Theorem~\ref{low}. \hfill$\square$
+
+\subsection{Evaluating the constant for von Neumann entropy}
+For $f=h_1$ differentiate under the interpolation integral,
+\[
+ \partial_a\partial_b U_f(a,b)=
+    \int_0^1 f''((1-t)a+tb)\,\dd t
+      =\frac{f'(a)-f'(b)}{a-b}.
+\]
+Set $V(s,t)=U_f(F(s),F(t))$. For fixed bounded $x$, differentiation of $\Phi_f(x)$ twice and integration by parts give
+$\Phi_f''(x)=-\int_\RR V_{12}(s,s+x)\dd s$.
+All these operations follow from the bounded-shift estimates, with the second derivatives estimated by the same Green kernel and $|f^{(4)}(a)|\le C[a(1-a)]^{\gamma-4}$. Now $f'(F(s))=s$ and
+\[
+ \frac{F'(s)F'(s+x)}{F(s)-F(s+x)}
+    =\frac{F(s)-F(s+x)}{4\sinh^2(x/2)},\qquad
+ \int_\RR [F(s)-F(s+x)]\,\dd s=x .
+\]
+It follows that $\Phi_{h_1}''(x)=x^2/(4\sinh^2(x/2))$. As $\Phi(0)=\Phi'(0)=0$, integrate the second derivative twice in \eqref{cdef} with a common upper cutoff. Using $\int_0^\infty\Phi''(x)\dd x=\pi^2/3$ and exponential decay gives
+\[
+ c_{h_1}=\frac{1}{\pi^2}\int_0^\infty
+       \log(2\pi/x)\frac{x^2}{4\sinh^2(x/2)}\,\dd x .
+\]
+The Mellin integral of $x^{2+s}/(4\sinh^2(x/2))$ on the positive axis is $\Gamma(3+s)\zeta(2+s)$ for $\Re s>-1$ by the exponential series. Its derivative gives the value stated after \eqref{cdef}.
+
+For other orders one can use a nonoscillatory form of the same calculation,
+\begin{align}
+ \Phi_f''(x)&=\int_0^1
+        \frac{f'(u)(1-2u)}{1+4u(1-u)\sinh^2(x/2)}\,\dd u,\notag\\
+ c_f&=\pi^{-2}\int_0^\infty\log(2\pi/x)\,\Phi_f''(x)\,\dd x .\label{constcheck}
+\end{align}
+Indeed shift the integration variable by $x$ in one of the terms containing $f'$ above. The factor multiplying $f'(F(s))$ becomes $[F(s-x)+F(s+x)-2F(s)]/(4\sinh^2(x/2))$. Substitute $u=F(s)$ and simplify. Differentiation for each bounded range of $x$ is justified as above, since $|f^{(4)}(u)|\le C [u(1-u)]^{\gamma-4}$. The first line decays exponentially as $x\to\infty$ by integration of $u^{\gamma-1}/(1+c u e^x)$ on $(0,1/2)$ and its reflection. Thus \eqref{phibig} gives $\int_0^\infty\Phi_f''=\pi^2 b_f$ and the same cutoff calculation gives the second line.
+
+\section{Numerical checks and limits of interpretation}\label{test}
+
+\subsection{A disk and an annulus in two dimensions}
+Set $e(k)=|k|^2/2$, $\mu=1/2$. The Fermi radius and speed are one. Compare a unit disk and the annulus of radii $0.49,1.08$. In dimension two $\K|\Sigma|=1$. For $T=\tau/L$ the local entropy signal in \eqref{changeeq} becomes
+\[
+ \frac{S_f(LD,T)-S_f(LD,0)}{L}
+   \longrightarrow b_f\int_0^{r_{\rm out}}\mathcal I_{\pi\tau}(D_{u,y})\,\dd y.
+\]
+The integral has no fitted parameters. The first and third numerical columns below are the direct normalized von Neumann changes. The other columns give the limiting predictions.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$LT$& Disk at $L=256$& Disk limit& Annulus at $L=256$& Annulus limit\\
+\midrule
+0.08&0.00929451&0.00929565&0.00725818&0.00725984\\
+0.36&0.16902555&0.16904774&0.12899562&0.12903136\\
+1.60&1.73255925&1.73283840&1.36621921&1.36673015\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the annulus at $\tau=0.36$, using each interval separately gives $0.10923619$. The gap term gives $0.01979518$. The spectral discrepancy from the full prediction falls from $0.001801$ at $L=16$ to $0.0000357$ at $L=256$.
+
+The program \texttt{crossover.py} diagonalizes the radial correlation operator separately at angular orders $j\ge0$ with multiplicities $1,2,2,\ldots$. In measure $\dd r$ its kernel is
+\[
+ \sqrt{rs}\int_0^\infty J_j(kr)J_j(ks)a_T(k)k\,\dd k .
+\]
+For the sharp disk in momentum use the exact Bessel integral. For $T>0$ use Gaussian quadrature in spatial radius and momentum radius, splitting at fixed offsets from the chemical potential in units of $T$. Check the particle count with the radial occupation integral. Refinement of both quadratures and cutoffs at $L=256$ changed the entries by less than $4\cdot10^{-11}$. For $h_2$ the program also uses
+$h_2(t)=-2\log|1+(-1+i)t|$.
+Block elimination as in \eqref{det} applies to the modulus of the two determinants, since $1+(-1+i)P_T$ and its compressions are invertible by rotation of their numerical range. Equivalently extend the log trace identity along $z=s(-1+i)$, $0\le s\le1$, and take real parts. The code compresses the inverse directly by its Fourier symbol, checking the determinant magnitude at selected angular orders by both LU and singular values. This last test shares the block identity with the proof.
+
+\subsection{Separate diagonalizations of a region and its exterior}
+For an independent test, in one dimension let $e(k)=\prod_{j=1}^4(k-p_j)/3$,
+\[
+ (p_1,p_2,p_3,p_4)=(-1.5,-0.64,0.15,1.15),\qquad \mu=0,
+\]
+and $D=(-0.93,-0.37)\cup(-0.23,0.12)\cup(0.61,1.13)$. The speeds are approximately $1.25345,0.40538,0.4345,1.58117$. Take $LT=0.7$. The local change predicted by \eqref{changeeq} is $1.43038331$ for $h_1$. Subtracting the leading thermal volume gives $-1.81843541$ for the change in $\HH_{h_1}$.
+
+In \texttt{exterior.py} the positive-temperature problem is put on a periodic line of length $RL$. Take $k_j=2\pi j/(RL)$, $A=\operatorname{diag} a_T(k_j)$ and integrate the Fourier Gram matrix $M$ of $LD$ analytically. Diagonalize $A^{1/2}M A^{1/2}$, $A^{1/2}(1-M) A^{1/2}$ and use $A$ itself. No determinant transformation enters these entropies. The comparison at zero temperature uses a separate continuum singular-value calculation on the two occupied momentum intervals. The table shows signed errors against the predicted limits using $R=26$.
+
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$L$ & Local change error & Half mutual information change error & $\HH_{h_1}-\A_{h_1}$\\
+\midrule
+32  &0.122301 & $-0.162042$ & $-0.022261$\\
+64  &0.045425 & $-0.038797$ & $-0.005458$\\
+128 &0.008973 & $-0.008292$ & $-0.000883$\\
+256 &0.002147 & $-0.001996$ & $-0.000202$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the last column the finite-ring entropy density supplies the bulk. Enlarging $R$ from $20$ to $26$ changed all computed entries, including orders $3/4$ and $2$ and the variance, by less than $6\cdot10^{-7}$. At $L=32$ the real determinant identity was separately checked at $\log(1+z)=-3,0.85,3.4$. Finally \texttt{calibration.py} evaluates \eqref{constcheck}. The constants for variance and entropy of orders $1,2,3/4$ were respectively $0.1598053580$, $0.4950179081$, $0.4040487200$, $0.5397639004$. The first three agree with separate sine-kernel constant integrals to within $5\cdot10^{-10}$.
+
+\subsection{A separate check on the absolute coefficient}
+The program \texttt{szego.py} evaluates the known integral \eqref{fixed} directly for the quartic example. Write $k=\tan\theta$ and $k+t=\tan\phi$, so $\dd k\,\dd t/t^2=\dd\theta\,\dd\phi/\sin^2(\theta-\phi)$. Split the angular interval near each Fermi point according to $T/v_p$, with further dyadic subdivisions toward the large intervals. For the von Neumann integrand, homogeneity of $U$ for $g(a)=-a\log a$ and differentiation in its first input give
+\[
+ U_g(a,b)=a\,{\rm Li}_2(1-b/a)+b\,{\rm Li}_2(1-a/b).
+\]
+Add the complementary term. For $\ell_z$ the integral is half the square of the difference of $\ell_z$ at the two occupations, by subtracting the first value and using \eqref{uz}. This gives the order-two integrand by complex continuation. The diagonal values use $-\frac12 f''(a)(a')^2$ in the angular coordinate. This computation uses no spatial spectra.
+
+\begin{center}\small
+\begin{tabular}{rrr}
+\toprule
+$T$ & Direct $B_{h_1}(T,1)$ & Difference from \eqref{Bform}\\
+\midrule
+$0.0200000$ & $0.990412445$ & $-0.02578815$\\
+$0.0050000$ & $1.476990218$ & $-0.00130850$\\
+$0.0012500$ & $1.940317061$ & $-0.00007978$\\
+$0.0003125$ & $2.402489979$ & $-0.00000498$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Without the dyadic subdivisions two quadrature orders differed by $2.37\cdot10^{-7}$ at $T=0.00125$, failing the $10^{-8}$ refinement threshold. With them the two orders differed by less than $5\cdot10^{-15}$ over the tested temperatures. The roughly quadratic final decay of the residual in this example is an observation. Lemma~\ref{Bexp} asserts only a positive power.
+
+\paragraph{Scope of these checks.} Grid and periodic-box refinements are sensitivity tests and give no certified spectral error enclosure. They do not establish a power rate or a uniform asymptotic. For scrutiny, the most consequential parts are the uniformity of \eqref{reg} for short and numerous intervals, the endpoint passage in Section~\ref{bounds}, the subtraction of a warmer reference across an intervening region in Section~\ref{mixed}, and the order of limits in Section~\ref{local}. The identification of the full area term uses a published fixed-temperature theorem. The shorter change formula in Section~\ref{single} can be assessed without it.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{CH} H.~Casini and M.~Huerta.
+\href{https://arxiv.org/abs/0903.5284}{Reduced density matrix and internal
+dynamics for multicomponent regions}. arXiv:0903.5284 (2009).
+\bibitem{LSS} H.~Leschke, A.~V.~Sobolev and W.~Spitzer.
+\href{https://arxiv.org/abs/1501.03412}{Large-scale behaviour of local and
+entanglement entropy of the free Fermi gas at any temperature}.
+arXiv:1501.03412 (2015).
+\bibitem{WH} H.~Leschke, A.~V.~Sobolev and W.~Spitzer.
+\href{https://arxiv.org/abs/1605.04429}{Trace formulas for Wiener--Hopf
+operators with applications to entropies of free fermionic equilibrium states}.
+arXiv:1605.04429 (2016).
+\bibitem{MB} Q.~Miao and T.~Barthel.
+\href{https://arxiv.org/abs/1905.07760}{Eigenstate entanglement: Crossover
+from the ground state to volume laws}. arXiv:1905.07760 (2019).
+\bibitem{QC} A.~V.~Sobolev.
+\href{https://arxiv.org/abs/1609.02068}{Quasi-classical asymptotics for
+functions of Wiener--Hopf operators: smooth vs non-smooth symbols}.
+arXiv:1609.02068 (2016).
+\bibitem{Trace} A.~V.~Sobolev.
+\href{https://arxiv.org/abs/1801.02520}{On the Szeg\H{o} formulas for
+truncated Wiener--Hopf operators}. arXiv:1801.02520 (2018).
+\bibitem{Swingle} B.~Swingle.
+\href{https://arxiv.org/abs/1007.4825}{R\'enyi entropy, mutual information,
+and fluctuation properties of Fermi liquids}. arXiv:1007.4825 (2010).
+\end{thebibliography}
+\end{document}

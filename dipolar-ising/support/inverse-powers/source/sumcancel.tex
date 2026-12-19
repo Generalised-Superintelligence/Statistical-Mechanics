@@ -1,0 +1,32 @@
+\sectionpage{13. Cancellation at the axis}{13 \quad Cancellation before taking bounds}
+In Sections 13--18 assume $3\le p\le6$ and the diagonal plan. Keep the principal part of \eqref{d} and \eqref{wtri} for $0<z\le20$. We next bound all omissions. A subscript $0$ on $T$ denotes this restriction. Define, with continuous values at zero,
+\[
+ A=2(1+\tau^2),\quad
+ B_z=\frac{V(z)-4-Az^2}{z^4},\quad
+ B_y^*=\frac{U(y)-4+Ay^2}{y^4},
+\]
+\begin{align*}
+ F(z,y)&=\frac{z^2B_z+y^2B_y^*}{z^2+y^2}-\frac{A\tau^2}3,&
+ \circA(y)&=\int_0^{20}\frac{w_p(z)F(z,y)}{V(z)}\dd z,\\
+ \Dp(x,y)&=\int_0^{20}\frac{w_p(z)\dd z}{(z^2+x^2)(z^2+x^2+y^2)},&
+ L(x)&=U(x)\int_0^{20}\frac{w_p(z)\dd z}{(z^2+x^2)V(z)} .
+\end{align*}
+We always have $d(x)\ge L(x)$. For $x>0$, $0<y\le7/2$, the principal contribution to $[d(0)-d(y)]/y^2$ has integrand
+\[
+ w_p(z)\frac{4C_z(0)-U(y)C_z(y)}{y^2V(z)} .
+\]
+The noncentral terms in \eqref{C} obey
+\[
+ C_z(y)-\frac1{z^2+y^2}\ \ge\ C_z(0)-\frac1{z^2},
+ \qquad 0\le C_z(0)-\frac1{z^2}\le\tau^2/3 .
+\]
+For the first comparison pair opposite terms and use convexity of $1/(z^2+s^2)$ for $s\ge z/\sqrt3$, since $2\pi m-7/2\ge5\pi-7/2>20/\sqrt3$. For the second use $\sum_{j\ge1}j^{-2}=\pi^2/6$. Also $0\le4-U(y)\le Ay^2$ by its cosine expansion.
+
+Subtract the last integrand from the first term in $I(x,y)/y^2$. After removal of the common weight and multiplication by $V(z)$ this leaves at least
+\[
+ \frac{V(z)}{z^2(z^2+y^2)}
+ -\frac{4/z^2-U(y)/(z^2+y^2)}{y^2}-\frac{A\tau^2}3
+ =F(z,y).
+\]
+The $Az^2$ and $-Ay^2$ terms cancel exactly. The resulting integrand is regular up to both axes. We have therefore converted a difference of potentially singular quantities into the difference $\circA(y)-\Dp(x,y)$ of finite integrals for every $x>0$.
+\par

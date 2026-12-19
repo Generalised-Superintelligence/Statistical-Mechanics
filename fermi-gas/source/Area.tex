@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[left=25mm,right=25mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={The area term in the entropy of a free Fermi gas},pdfauthor={Kishan Kumar and Yashraj Shukla}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TC}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ds}{\mathrm dS}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Kdim}{(2\pi)^{1-d}}
+\newcommand{\Ufun}{\mathcal U}
+\newcommand{\MR}{\mathcal M}
+\newcommand{\MA}{\mathcal A}
+\newcommand{\Trm}{\operatorname{tr}}
+\pagestyle{plain}
+\hypersetup{hidelinks}
+\raggedbottom
+\linespread{1.035}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt plus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\footskip}{12mm}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+\allowdisplaybreaks[2]
+\title{The area term in the entropy of a free Fermi gas}
+\author{Kishan Kumar and Yashraj Shukla}
+\date{}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\fontsize{17}{21}\selectfont\bfseries\@title\par}
+    \vskip 1em
+    {\fontsize{13}{16}\selectfont\bfseries Generalised Superintelligence\par}
+    \vskip .35em
+    {\large\@author\par}
+    \vskip 1em
+    {\itshape In memory of Harold Widom (1932--2021), whose conjecture\\
+     shaped the asymptotic theory of spatial entanglement.\par}
+  \end{center}
+  \vskip .4em}
+\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive a formula for the term proportional to area in the R\'enyi
+entropy of a zero-temperature continuum free Fermi gas. For bounded
+spatial and momentum sets with one-sided \(C^2\) boundaries in dimension
+\(d\ge2\), the coefficient is a symmetric sum of directional translation
+deficits and a local integral over pairs of boundary normals. The
+expansion has a power-saving remainder for each fixed positive R\'enyi
+order. With a regular momentum boundary, we also give a criterion for
+the existence of the area coefficient at a Lipschitz spatial boundary.
+The argument uses a uniform mixed trace estimate, a translated-box
+localization, and the single-interval sine-kernel determinant.
+\end{abstract}
+\input{ahead}
+\input{amix}
+\input{afunc}
+\input{abox}
+\input{acal}
+\input{asum}
+\input{adual}
+\input{acount}
+\input{arough}
+\input{atest}
+\input{acont}
+\input{avariance}
+\input{arefs}
+\end{document}

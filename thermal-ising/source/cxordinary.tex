@@ -1,0 +1,282 @@
+\sectionpage{9. The first ordinary stripe tie}{9 \quad When the single-spin terms cancel}
+Let $p=3$ and $J_0=s_1$. Take the two patterns $q_h(x,y)=(-1)^{\lfloor x/h\rfloor}$, $h=1,2$, together with their translates and rotations. Write $F_*=f(\pi,0)$ at this tie.
+
+\tagline{Theorem 3 \quad The first ordinary stripe transition.}
+Put
+\[
+ \Delta=-4F_*=3\zeta(3)-4\sum_{n\ge1}K_n^-,\qquad
+ \Delta_2=2\Delta-\sqrt2.
+\]
+The complete list of nonempty finite alterations costing at most $2.4$ is as follows. Densities count unordered sets per site in a fixed background.
+\begin{center}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Alteration&Cost&Width one&Width two\\
+\midrule
+Single spin&$\Delta=1.870924\ldots$&1&1\\
+Unlike diagonal pair&$\Delta_2=2.327635\ldots$&2&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Consequently for some $a>0$,
+\begin{equation}
+ \boxed{\quad J_{\rm coex}(T)=s_1+T e^{-\Delta_2/T}\big(1+O(e^{-a/T})\big).\quad}
+ \label{shift2}
+\end{equation}
+At fixed $J=s_1$, every translation-invariant Gibbs state matches a width-one stripe on any fixed finite window with probability $1-O_{\rm window}(e^{-a/T})$, decreasing $a$ if necessary. No preference between orientations is asserted.
+
+\begin{center}
+\begin{tikzpicture}[x=.30cm,y=.30cm]
+\foreach \r in {0,1}{
+\foreach \i in {0,...,13}{\foreach \j in {0,...,6}{
+\pgfmathtruncatemacro{\bit}{mod(floor(\i/(1+\r)),2)}
+\ifodd\bit\fill[ink](\i+19*\r,\j)rectangle+(.935,.935);
+\else\fill[mist](\i+19*\r,\j)rectangle+(.935,.935);\fi}}
+\foreach \y in {2,4}{
+\draw[clay,line width=1.5pt](5.47+19*\r,3.47)--(6.47+19*\r,\y+.47);
+\ifnum\r=0\draw[clay,line width=1.5pt](5.47,3.47)--(4.47,\y+.47);\fi}
+\fill[clay](5.47+19*\r,3.47) circle (.21);}
+\node[font=\sffamily\small,text=grayblue] at (7,-1.5){Four unlike diagonal neighbors};
+\node[font=\sffamily\small,text=grayblue] at (26,-1.5){Two unlike diagonal neighbors};
+\end{tikzpicture}
+\end{center}
+{\small\color{grayblue}Each orange segment gives a possible pair to flip. Dividing the neighbor count by two gives the densities above.}
+
+Both patterns are eigenfunctions of the pair convolution with eigenvalue $2F_*$ by their frequency supports. Hence, for a flip set $A$, we have
+\begin{equation}
+ E_q(A)=|A|\Delta+
+ 4\sum_{\{x,y\}\subset A}q_xq_y\big(|x-y|^{-3}-s_1\one_{|x-y|=1}\big).
+ \label{pairadd}
+\end{equation}
+This gives both costs at once. The main task is excluding all other sets, of arbitrary size.
+
+\hd{A stronger spectral inequality}
+Use $X=(1+\cos k)/2$, $Y=(1+\cos l)/2$, $S=X+Y$, $P=XY$, $w=S-1$ and $u=P-w$. Denote the zero-exchange symbol by $F(X,Y)$, and set
+\[
+ L(w)=F(0,1+w),\quad R(w)=F(1,w),\quad m=2s_1,\quad
+ c=2\big(R'(1/2)-m\big),\quad \alpha=1.30 .
+\]
+We strengthen the inequality used for the window cost in \cite[Sec.~11]{Thermal} to
+\begin{equation}
+ F-F_*-mw-cw(w-1/2)-\alpha u(w+1/4)\ \ge\ .60u .
+ \label{residual}
+\end{equation}
+Here only the coefficient of $u$ is needed. We use the window bound separately.
+
+\subh{Three positive coefficients}
+For $x=e^{-t}$ and positive odd $j$, put $d_j=4x^j/(1-x^j)^2$. Jacobi's product as in \cite[Sec.~2]{Thermal} gives
+\[
+ F=\int_0^\infty\sqrt{t/\pi}\left[b(t)^2
+ \prod_{j\ {\rm odd}}(1+d_j S+d_j^2 P)-1\right]\dd t .
+\]
+All product indices are positive. At fixed $S$, differences in $P$ admit lower bounds by retaining terms of the product derivative at the smaller $P$. When $w\le0$, keep $b^2d_1^2(1+d_3 S)$, giving integrated coefficients $A_0+A_1 S$ with $A_0>.82$, $A_1>.16$. When $w\ge0$ evaluate at the minimum $P=w$, keeping the three differentiated factors $j=1,3,5$ in turn. The resulting integrated lower bound is at least
+\[
+ 1.14+.78 w+.34 w^2.
+\]
+The polynomial checks are below. These arguments can all be made before integration, with no assumption on a derivative at a singular endpoint.
+
+\subh{Combining the bounds}
+For $w\ge0$, $R$ lies above its Hermite interpolant $F_*+mw+cw(w-1/2)$ at $0,1/2,1/2$ by the nonnegative higher coefficients of its power series. The last displayed polynomial exceeds $.60+\alpha(w+1/4)$ by the discriminant test, proving \eqref{residual}.
+
+For $w\le0$ we have $L(w)\ge F_*+L'(0)w+L''(-1)w^2/2$ by the positive product. The left side of \eqref{residual} is at least
+\begin{align*}
+ &(-w)\big[m-c/2-L'(0)-\alpha/4+(c-\alpha-L''(-1)/2)w\big]\\
+ &\quad+P\big[A_0+A_1(1+w)-\alpha(w+1/4)\big].
+\end{align*}
+Both affine brackets exceed $.60$ at $-1$ and $0$, as checked below. This proves \eqref{residual}.
+
+\hd{A polynomial certificate for the constants}
+Here are details for reproducing the bounds with \code{ordinary\_shift.py}. Use
+\[
+ b^2=\prod_{j\ {\rm even}}(1-x^j)^2\prod_{j\ {\rm odd}}(1-x^j)^4,
+ \qquad \ip(x^j)=8/j^{3/2}\quad(j>0).
+\]
+The functional $\ip$ integrates against $16\sqrt{t/\pi}\dd t$. Enclose $j^{-3/2}$ by $\lfloor\sqrt{10^{50}/j^3}\rfloor$ and its successor, divided by $10^{25}$.
+
+For the two coefficients on the left, define
+\[
+ U_k=(1-x^2)(1-x^3)^k(1-x^4)^2(1-x^5)^4(1-x^6)^2
+       (1-x^2-4x^7-2x^8).
+\]
+Then $A_0\ge\ip(x^2 U_4)>.846$ and $A_1\ge\ip(4x^5 U_2)>.170$. After canceling denominators in $b^2d_1^2$ and $b^2d_1^2d_3$, the omitted product is at least $1-(4x^7+2x^8)/(1-x^2)$, using $\prod(1-a_i)\ge1-\sum a_i$ for $0\le a_i\le1$.
+
+On the right each undifferentiated odd factor at $P=w$ contributes
+\[
+ B_j=(1-x^j)^4(1+d_j)(1+wd_j)
+       =(1-x^{2j})^2+4x^j(1+x^j)^2w .
+\]
+Retain the $w$-dependence for $j\in I=\{1,3,5\}$. Bound the omitted product, including even factors beyond $12$, by $1-4x^{14}/(1-x^2)$ from below. The three coefficients are bounded below by those of
+\[
+ \ip\left[(1-x^2)(1-x^2-4x^{14})
+ \prod_{j=2}^6(1-x^{2j})^2
+ \sum_{i\in I} x^{2i}\prod_{j\in I\setminus\{i\}} B_j\right].
+\]
+These exceed $1.14143$, $.78577$ and $.34198$, respectively. All omissions are made first with nonnegative coefficients in $w$ at each fixed $x$.
+
+\subh{Edge constants}
+Let $C_n=K_n^+-2/n^2$ and $\theta_n=\pi n/2$. As in \cite[Secs.~2,11]{Thermal},
+\begin{align*}
+ s_1&=\pi^2/8+\sum_{n\ge1} C_n(\cos\theta_n-(-1)^n),&
+ R'(1/2)&=\pi+2\sum_{n\ge1} n C_n\sin\theta_n,\\
+ L'(0)&=2\sum_{n\ge1}n^2K_n^-,&
+ L''(-1)&=\tfrac43\sum_{n\ge1}(-1)^n(n^4-n^2)K_n^- .
+\end{align*}
+The first two formulas separate the Fourier series of a quadratic. The others use the derivatives of $\cos(nk)$ as a polynomial in $\cos k$.
+
+\hd{Three integer tests for finite changes}
+For $n=1,\ldots,12$, sum each line through transverse distance $8192$. Bound the alternating error by the next term and the positive error by $8192^{-2}$, using half that for $\zeta(3)$. The positive sequences $K_n^-$ and $C_n$ have ratios at most $1/23$ and $1/529$, respectively, by the Laplace representations. For the tails from $n=13$ use coefficient bound $2n^4$ and successive fourth-power ratios below $2$. Use Machin's formula for $\pi$ with alternating remainders. This gives
+\[
+\begin{array}{cc}
+ 1.25853<s_1<1.25855,&1.34850<c<1.34852,\\
+ .90725<L'(0)<.90726,&.08664<L''(-1)<.08666,\\
+ 1.8709242<\Delta<1.8709244,&2.3276349<\Delta_2<2.3276351 .
+\end{array}
+\]
+In particular the first affine bracket above exceeds $.6053$ at both ends.
+
+\subh{From frequencies to counts}
+For the changed spin array $s$ let $Q$ average the four nearest neighbors and $n_z=s_z(Qs)_z$. With $T_1,T_2$ the two coordinate shifts, set
+\[
+ N=\sum_z n_z(n_z-1/2),\qquad
+ D=\tfrac14\sum_z[(1-T_1)(1-T_2)s]_z^2.
+\]
+Let $M$ count monochromatic triples
+$\{z,z+(a,2b),z+(2a,b)\}$ over sites and $a,b\in\{-1,1\}$. All counts vanish in both perfect backgrounds. The terms of $N$ are nonnegative since $n_z$ is a half-integer. The triangle identity is
+\[
+ w(w-1/2)+2u(w+1/4)
+ =\tfrac18(1+\cos k\cos 2l+\cos k\cos l+\cos 2k\cos l).
+\]
+For three signs $a,b,c$, $1+ab+bc+ca$ is four on a monochromatic triple and zero otherwise. Averaging over the four orientations proves that the right side sums to $M/8$ under the spin Fourier weights. The summed values for $w(w-1/2)$ and $u$ are $N$ and $D/4$. Thus \eqref{residual} implies
+\begin{align}
+ E_q(A)&\ge(c-\alpha/2)N+\alpha M/16+.60D/4\notag\\
+       &\ge .69N+.08125M+.15D . \label{localtriple}
+\end{align}
+Formally repeat the change in growing period boxes with side divisible by four. Multiply the energy excess by the volume. The local counts stabilize exactly, and absolute summability gives the isolated energy in the limit.
+
+\hd{Why a bounded search suffices}
+Let $f=q\one_A$. Then $D=\sum_z[(1-T_1)(1-T_2)f]_z^2$ is even, since the squared integers agree with the integers modulo two and the latter sum to zero. As in Section 8 we have $D\ge4$, and at $D=4$ the function $f$ is constant on a rectangle and zero elsewhere. Its horizontal width then cannot exceed $h$.
+
+\subh{Every nonempty change has $M\ge4$}
+Fix the signs $a,b$ of the triple. In width one choose a changed site minimizing $by$ and use it as the vertex $z+(a,2b)$. Both companions have smaller $by$, so are unchanged, with signs opposite to its original sign.
+
+In width two maximize $by-ax/2$ over the changed sites. Fix a parity of $x$ represented among these maximizers. According to this parity the unlike horizontal neighbor is always in the same direction. If the neighbor is in direction $a$, choose the maximizer of largest $ax$ in the parity class and use it as $z$. If the neighbor is in direction $-a$, choose the smallest $ax$ and use it as $z+(2a,b)$. In each case the other vertices have the opposite original sign. One has larger $by-ax/2$ and the other has the same value and parity, farther in the chosen direction. Both are unchanged. This gives one monochromatic triple in each of the four orientations.
+
+\subh{Rectangles and separation}
+Every $D=4$ rectangle has $N\ge1$. In width one, an unchanged site just above and one just below lose one of their two like neighbors, each adding $1/2$. In width two each horizontal side across an unlike bond adds $1/2$ per row at the outside sites. There is at least one such side, and both sides qualify for two columns. For a single spin the center adds $1/2$ too.
+
+For a one-column rectangle each extra row costs at least $\Delta+4(1-s_1)$ by \eqref{pairadd}. For two columns the first row costs $2\Delta+4(1-s_1)>2.4$ and every extra row costs at least $2\Delta+12(1-s_1)>0$. Thus only the singleton qualifies at $D=4$.
+
+For $D\ge14$ the lower bound \eqref{localtriple} is at least $2.425$. Also every nonempty piece contributes more than $1.2$ to that bound, using $N\ge1$ at $D=4$ and $M\ge4$ for $D\ge6$. Two consecutive empty rows or columns split all three counts additively because each stencil has coordinate span at most two. Such a split is impossible at cost at most $2.4$, regardless of the direct interaction between pieces.
+
+\hd{Enumerating the remaining shapes}
+It remains to check $6\le D\le12$. Each change between consecutive column vectors of $f$ contributes at least two to $D$, since the vertical difference of their difference is a nonzero integer vector summing to zero. The same statement holds with rows and columns exchanged. Thus there are at most six transitions in each direction, counting entry from and return to the exterior zero vector. There are at most five plateaux between the exterior zeros.
+
+A nonzero column cannot repeat more than twice because its sign belongs to a single stripe. An internal zero column cannot repeat by separation. Hence the width is at most ten. Compress each plateau of identical rows to length at most two. This preserves $D$ exactly. In $N,M$ it removes only terms involving three identical rows, with no increase. The compressed shape fits in a $10\times10$ box.
+
+\subh{Finite integer certificate}
+The following recursion is implemented in \code{ordinary\_shapes.py}. A row is a binary mask, low bit at the left. Translate to put the least occupied column at zero, using origin $o$ for the background $(-1)^{\lfloor(x+o)/h\rfloor}$. Reversal of all signs is immaterial, so $0\le o<h$ suffices.
+\begin{enumerate}
+\item Start with two exterior zero rows. Append any of the $2^{10}$ masks. Forbid a first empty row, two consecutive empty rows and three identical consecutive rows.
+\item Add the mixed count from the last pair of rows and the contributions to $2N,M$ on the last three rows, including horizontal exterior sites within stencil reach. Test the integer budget
+\[
+ 276(2N)+65M+120D\ \le\ 1920 .
+\]
+If the latest row of $f$ has horizontal difference vector $v$, reserve at least $\|v\|_1$ further units of $D$. Indeed the remaining integer increments telescope to $-v$, with squares summing to at least this much. The accumulated $D$ has the same lower bound by telescoping from the first exterior row.
+\item At each nonempty last row through length ten, attempt termination by two exterior zero rows without applying the repetition rule. Test the complete counts, the origin and the absence of two consecutive internal empty columns.
+\end{enumerate}
+The cutoffs are on nonnegative integer sums. In particular the budget tests retain the boundary case of equality.
+
+\hd{Restoring unbounded lengths}
+Let $\calL$ denote $(1,2),(1,1,2),(1,2,2)$ and their reversals, where each integer is a row mask. The recursion returns precisely
+\begin{center}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$h$ & $o$ & Count & Sequences\\
+\midrule
+1 & 0 & 6 & $\calL$\\
+2 & 0 & 2 & $(3,4),(4,3)$\\
+2 & 1 & 9 & $\calL$ and $(1,6),(6,1),(6,9,9,6)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each adjacent pair of identical rows in a compressed sequence stands for any run of at least two such rows. We now account for every possible length using \eqref{pairadd}.
+
+\subh{Opposite signs on a diagonal}
+The family $\calL$ gives a column of length $L\ge1$ and one spin of opposite sign in the next row and an adjacent column. At $L=1$ the cost is $\Delta_2$. At each lengthening step the new spin has only one negative nearest-neighbor interaction in its own column and lies at squared distance at least five from the opposite sign. The increment is at least
+\[
+ \Delta+4(1-s_1)-4/5^{3/2}>.47.
+\]
+Thus $L\ge2$ exceeds the cutoff. The shapes $(3,4)$ and $(1,6)$ and their reversals have cost in $(2.8066,2.8067)$ by direct substitution.
+
+\subh{Two end rows and a middle of variable length}
+In $(6,9,9,6)$ the two end rows each have columns $1,2$ with one sign, and the middle rows have columns $0,3$ with the opposite sign. For $L=2$ middle rows the cost lies in $(2.7032,2.7033)$. Going from $L\ge2$ to $L+1$ increases the energy by at least
+\[
+ 2\Delta+4/27+8(1-s_1)-48/27>0.
+\]
+Indeed the first three terms bound the change from middle rows alone. In each end-to-middle sum there is just one new row at distance $L+1$ vertically. The eight new opposite-sign pairs and the weakening of four like-sign end-to-end pairs cost at most $12\cdot4/27$ in total. This completes the exclusion.
+
+The diagonal neighbor counts at the start of this section give the two densities. Now \eqref{count} with $E_{\rm cut}=2.4<2\Delta$ and $\dv=1$ proves \eqref{shift2}.
+
+\subh{A second enumeration}
+There is a shorter route to the cutoff that does not assume a bound on either dimension. The proof of \code{OrdinarySelection.theorem\_three} in Lean uses it. Multiply \eqref{localtriple} by $800$ and regard $276(2N)+65M+120D$ as a sum of integer scores. Charge each triple to its middle row and split each mixed difference equally between its two columns.
+
+A nonempty end row, together with the exterior row and the seams on either side of the end row, costs at least $740$. A seam between distinct rows costs at least $240$. For the first claim scan two rows from left to right. The state records the stripe phase and two consecutive columns of those rows, hence has $3\cdot4^2=48$ possibilities. The two tables in \code{StripCost} give lower bounds on the cost to reach each state, forward and backward. Each bound is zero at the empty boundary. Each increase is at most the score of the intervening column. At a marked column the two bounds sum to at least $740$ for an occupied end row, or $240$ for a change between rows. These finite inequalities telescope.
+
+With at least four rows, two changes between the interior rows would therefore cost at least $2(740)+2(240)>1920$. Keep the first and last row and at most two copies of each constant interior run. Only nonnegative scores are lost. Four row masks and two flags now suffice, padding a short pattern with zeros. The flags distinguish a single interior row from a run of length at least two.
+
+Read these four masks by columns. The $3\cdot16^2$ states again admit lower bounds on the remaining cost. The recursion in \code{StripEnumeration} rejects a prefix when the cost so far plus this bound exceeds $1920$. It tests all four flag choices at termination. No unfinished branch survives the depth test. All surviving flags are zero. There are eight column words for width one, and five and eleven at the two origins of width two. Substitution into \eqref{pairadd} leaves exactly the two rows of the theorem. The aggregate count includes different orientations and origins.
+
+For the pressure comparison, one can also avoid working at a root with fixed contour cutoff. At the limiting root, the first insertion estimate controls the occupation probabilities in all admissible fields. Apply it again, charging the field to the defects of the smaller detection window. By increasing the interaction cutoff, this charge can be made less than $\theta$ times the excess energy for any fixed $\theta>0$. The finitely many bounded shapes now contribute at rate arbitrarily close to $(1-\theta)\Delta$, and the large-contour tail can be made faster by increasing the size threshold. Inserting this improved estimate in the pressure bound gives an error of smaller order than the diagonal term since $\Delta_2<2\Delta$. The proof in \code{SecondActivity.coefficient} allows the same cancellation at any exponent below twice the minimum and strictly below the omitted energies.
+
+\hd{Selection at a fixed exchange}
+The support inequality \eqref{support} controls the mean exchange signal. For ordinary stripes that mean alone cannot identify the phase. The following argument applies under the assumptions of Theorem 1.
+
+\tagline{Lemma.}
+If $\beta|J-J_0|\le C e^{-a\beta}$, every translation-invariant Gibbs state $\mu$ at $J$ has bad-window density $\rho\le C'e^{-a'\beta}$ for some $a'>0$. If $J<J_{\rm coex}(T)$, the probability of a good label in orbit $1$ is exponentially small. If $J>J_{\rm coex}(T)$, the corresponding assertion holds for orbit $0$.
+
+\subh{One bit per site}
+A period gives a direct bound, without counting components. Let $n$ be
+a common square period and enlarge the test window to include $0$ and
+$-ne_1$. As in Section 2, \eqref{input} holds with some $\kappa>0$ for
+the enlarged window. We show
+\begin{equation}
+ \rho\le 4\beta|J-J_0|+\exp(1-\beta\kappa).
+ \label{prediction}
+\end{equation}
+Here $\rho$ can refer to the original or the enlarged test.
+
+Fix a reference pattern $q$. Fill a finite region $\Lambda$ with spins
+$s$ and use $q$ outside. Record a bit at $x\in\Lambda$ whenever
+$s_x\ne s_{x-ne_1}$. These bits determine $s$ by reading each row from
+left to right. Every binary string occurs. If $M$ counts set bits and
+$D$ counts bad tests contained entirely in $\Lambda$, both are at most
+the number of enlarged bad centers in the full plane. Consequently, for
+$0\le u\le\kappa$,
+\[
+ uD+(\kappa-u)M\le H_{J_0}(s\mid q)-H_{J_0}(q\mid q).
+\]
+Use the same two fillings with an arbitrary common exterior $\eta$ and
+exchange $J$. The right side changes by at most
+$4|J-J_0|\,|\Lambda|+o(|\Lambda|)$ along growing squares, uniformly in
+the spins. There are at most two internal bonds per site, each changing
+by at most two. The absolute weight of all bonds leaving the square is
+subextensive by summability.
+
+Average $e^{\beta uD}$ under the conditional Gibbs law. In the denominator
+keep only the reference filling. In the numerator sum the independent
+bit weights to obtain
+\[
+ \log\E_\eta e^{\beta uD}\le
+ \big[4\beta|J-J_0|+\log(1+e^{-\beta(\kappa-u)})\big]|\Lambda|
+ +o(|\Lambda|).
+\]
+Jensen's inequality, the Gibbs equations and translation invariance now
+give the same bracket as an upper bound on $\beta u\rho$. Take
+$u=1/\beta$ when $\beta\kappa\ge1$. Otherwise \eqref{prediction} is
+automatic. At $J=J_0$, agreement on overlapping good tests therefore
+gives one common pattern on a square of side $R$ except with probability
+at most $R^2 e^{1-\beta\kappa}$. This remains exponentially small for
+$R\le e^{\beta\kappa/4}$. The argument does not determine the orbit.
+
+By stationarity $\bar b_\mu=b_0+\dv\,\E_\mu g_0$. On the left of the curve convexity and \eqref{support} give $\bar b_\mu\le b_0+O(e^{-c\beta})$ using the lower-signal state at the curve. Since $g_0$ equals the orbit index on good centers and is bounded on the rest, this proves the second assertion. Reverse the argument on the right. A union bound in any fixed connected box gives the claim of Theorem 3 at $J=s_1$ by \eqref{shift2}. \hfill$\square$
+\par

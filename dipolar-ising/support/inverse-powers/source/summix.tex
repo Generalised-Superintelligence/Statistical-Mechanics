@@ -1,0 +1,49 @@
+\sectionpage{20. Positive mixtures}{20 \quad How to prescribe very fast width growth}
+\tagline{Theorem 3.} Let $\nu$ be a nonzero finite positive measure on $(2,\infty)$ with $\int_{(2,3]}(p-2)^{-1}\dd\nu(p)<\infty$. Replace $|r|^{-p}$ by
+\[
+ V_\nu(r)=\int |r|^{-p}\dd\nu(p),\qquad r\ne0 .
+\]
+Theorem 1 holds with all thresholds integrated against $\nu$. Moreover,
+\[
+ J_c(\nu)=\infty\quad\Longleftrightarrow\quad
+ \nu((2,3])>0\quad\text{or}\quad \int_{(3,4]}\frac{\dd\nu(p)}{p-3}=\infty .
+\]
+
+\subh{The same states touch each component bound}
+The hypothesis is precisely summability for such mixtures. On the shell $\|r\|_\infty=n$ there are $8n$ sites with $n\le|r|\le\sqrt2 n$. Compare the shell sums with $\sum n^{1-p}$ up to $p=3$, and use the $p=3$ majorant thereafter. Thus energies integrate, as do all finite-width thresholds since $D_h^\pm\le h\sum_n K_n^+$ and $K_n^-\le K_1^+e^{-\pi(n-1)}$.
+
+At $J=\int s_h(p)\dd\nu(p)$ use the crossing exchange for each component before integrating. Both widths $h,h+1$ minimize in every component. A stationary law attaining equality has zero nonnegative gap for almost every component, hence exactly the required support. The same proof covers $J=0$, other crossings, $J_*$ and finite $J_c$. Strict ordering passes to integrals. The limits commute by monotone convergence and affinity fills the intervening bands. Above finite $J_c$ add the nonnegative cost of broken nearest-neighbour bonds. Finally \eqref{scaleK} bounds $K_n^+$ between fixed positive multiples of $n^{1-p}$ uniformly on $3\le p\le4$, giving the criterion. Above four use $J_c(4)$ as a uniform bound.
+
+\subh{A potential with double-exponential stripe width}
+Take $\dd\nu(p)=\one_{p>3} e^{-(p-3)}\dd p$, so $V_\nu(r)=|r|^{-3}/(1+\log|r|)$. For the resulting line kernel,
+\[
+ K_n^+=\frac{2}{n^2\log n}+O\!\left(\frac1{n^2\log^2 n}\right).
+\]
+Indeed the decreasing transverse summand differs in sum from its integral over $\mathbb R$ by at most twice its value at zero, $O(n^{-3})$. Substitute $y=nt$ in the integral. The denominator becomes $1+\log n+\frac12\log(1+t^2)$. Replacing it by $\log n$ costs the stated error because $(1+t^2)^{-3/2}[1+\frac12\log(1+t^2)]$ is integrable, and $\int_{\mathbb R}(1+t^2)^{-3/2}\dd t=2$.
+
+\hd{No universal upper rate for mixtures}
+There is a finite constant $C$ such that
+\[
+ \sum_{n\le h} nK_n^+=2\log\log h+C+O(1/\log h).
+\]
+This follows by the integral test with remainder for $1/(n\log n)$ and absolute convergence of the error with tail $O(1/\log h)$. The difference from $D_h^+$ is at most $h\sum_{n>h}K_n^+=O(1/\log h)$, and $h(D_{h+1}^+-D_h^+)$ is at most twice that upper bound by Section 3 and integration. Thus
+\[
+ s_h=2\log\log h+C+O(1/\log h).
+\]
+For either optimal width at a tie, $s_{h-1}\le J\le s_h$ gives
+\[
+ \boxed{\quad h(J)=\exp\!\left(\exp((J-C)/2)+O(1)\right)\quad(J\to\infty). }
+\]
+Indeed $\log\log h=(J-C)/2+O(1/\log h)$, so after the first exponentiation the additive error is bounded.
+
+\subh{An arbitrary prescribed rate}
+Let $F:[0,\infty)\to[1,\infty)$ be any nondecreasing finite-valued function. There is even a normalized mixture $V_\nu(1)=1$, with $V_\nu(r)=o(|r|^{-3})$, such that every optimal ordinary width exceeds $F(J)$ for all $J\ge3$.
+
+Put $U_n=\lceil F(n+3)\rceil$ for $n\ge1$. Choose $p_n>3$ sufficiently close to three that, for $w_n=1/J_c(p_n)$,
+\[
+ w_n<2^{-n-1},\qquad w_n s_{U_n}(p_n)<2^{-n}.
+\]
+This is possible by divergence of $J_c(p)$ and the uniform bound for each fixed finite width. Assign mass $w_n$ at $p_n$ and put the remaining mass at six. There is no atom at three, so dominated convergence gives the stated little-oh bound. Still $J_c(\nu)=\infty$ since every chosen component contributes one. Also $J_c(6)<2$ by \eqref{scaleK} and $K_1^+(6)\le 1+1/4+2\sum_{n\ge2}n^{-6}<1.3$, using $\sum n^{-4}<1.1$.
+
+For $J\in[k+2,k+3]$, $k\ge1$, the first $k-1$ components contribute at most $k-1$ to $s_{U_k}(\nu)$. Later components contribute at most $\sum_{n\ge k}2^{-n}\le1$ by monotonicity in width. Therefore $s_{U_k}(\nu)<2+(k-1)+1\le J$, proving the assertion. This is a construction of interactions with specified behavior. It makes no prediction of double-exponential growth for a pure dipolar force. \hfill$\square$
+\par

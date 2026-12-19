@@ -1,0 +1,124 @@
+\sectionpage{E. The inverse-cube crossings}{E \quad The inverse-cube crossings}
+We now verify the finite tests of Appendices B--D for the physical
+inverse cube. This gives an independent proof of the location bound
+and the pressure corner in Theorem 1 for both rows of the table.
+It also gives a simultaneous family of ordered Gibbs laws.
+
+\tagline{Proposition.}
+Fix $h\ge1$ and either row, let $J_0$ be its width-$h$ crossing
+and put $\dv=2/[h(h+1)]$. There is an $a>0$ such that, for all
+sufficiently large $\beta$, some $J$ satisfies
+\[
+ |J-J_0|\le\frac{8e^{-a\beta}}{\beta\dv},\qquad
+ \partial_J^+\Pi(\beta,J)-\partial_J^-\Pi(\beta,J)
+ \ge\beta(\dv-16e^{-a\beta})>0 .
+\]
+At that same $J$, for every pattern $q$ of width $h$ or $h+1$ in
+the row there is a Gibbs law with
+$\sup_i\pr(s_i\ne q_i)\le e^{-a\beta}$. Distinct patterns give
+distinct laws. The statement fixes the width before taking $\beta$
+large.
+
+\hd{From the infinite tail to a pair of marks}
+Use Appendix A with a common period $n$. The mark at $i$ consists
+of $X_i=(As)_i/2$ and the four differences $s_{i+u}-s_i$ across
+period steps. The factor $1/2$ here differs from the convention
+in Appendix A. A test mark may have any scalar of magnitude at
+most one and any differences of magnitude at most two. The pure
+mark vanishes by periodicity and the sign-reversing translation.
+
+Choose $r$ as in Appendix D, large enough also to read every
+mark. The finite-change estimate from \cite{D} at $J_0$ gives a
+$\kappa>0$ for this fixed window. Let $B$ be the finite set of
+retained displacements. For $b\in\Z^2$ set
+\[
+ v_*(b)=4\one_{b\notin B}|V(b)|,\qquad
+ r_*(b)=4\sum_{a\notin B}|E(a)|N_a(b),
+\]
+where $N_a(b)$ counts pairs $(l,j)$ with $l<j$ and $b_l=b$ in
+the path for $a$. The signed pair itself uses the product
+of the differences in directions $-u_l$ and $u_j$. Since
+$\sum_b N_a(b)\le |a|_1^2$ and $1+|b|_1\le4n(1+|a|_1)$ at
+every such occurrence,
+\[
+ M_{1/2}(v_*)<\infty,\qquad
+ M_1(r_*)\le16n\sum_{a\notin B}(1+|a|_1)^3 |E(a)| .
+\]
+In particular both masses can be made arbitrarily small.
+Average each signed pair with its transpose, without discarding
+the diagonal. This leaves the sum with factor $1/2$ unchanged.
+Let $v_0,r_0$ be the even parts of the two nonnegative envelopes.
+The kernels in Appendix C are $\beta v_0,\beta r_0$. In the
+scalar channel the other mark supplies the scalar coefficient.
+In the difference channel absolute values suffice. Choose $B$
+so that $m=M_0(v_0+r_0)<\kappa/2$.
+
+\hd{The exact local term}
+Let $L_J$ denote the finite linear functional on pair readings
+formed by the core in Appendix A, including the factor $1/2$.
+At center $i$ evaluate it on
+\[
+ f_i(s;b)=|S|^{-1}\sum_{u\in S}s_{i+u}s_{i+u+b}.
+\]
+For an edit from $q$ to $s$ the sum of $f_i(s;b)-f_i(q;b)$ over
+$i$ is the original pair loss at $b$. This uses only reindexing
+of finitely supported differences. On a pure label $q$ the reading
+is independent of $i$ and is the pair function of its uniform
+translation law. Its $Q$ average vanishes and it has zero period
+differences. Thus the same splitting on this bounded pair function
+has zero tail. The energy of the pure law equals $L_J(f_i(q))$.
+In particular, at the crossing the local value is the common
+ground energy $e_0$ for all labels. This is where equality of
+the ground energies enters the argument.
+
+Write $b_0$ for the narrower stripe's exchange signal.
+Set $J=J_0+z/(\beta\dv)$ and take the local log weight to be
+\[
+ -\beta\big[L_J(f_i(s))-e_0+(J-J_0)b_0\big].
+\]
+This has pure value $0$ or $z$ and depends affinely on $z$.
+Subtracting the exterior value at every site and adding the
+symmetric pair scores gives exactly $-\beta[H_J(s)-H_J(q)]$.
+The identity retains every bond to the infinite exterior.
+Choose $R\ge r$ large enough to evaluate the local term. The
+alphabet is now fixed and finite. Let $G\ge1$ bound the relative
+slope in $z$ and $\beta C_2$ bound the relative local log weight at
+zero. We can take $L=\beta C_2+2G+\beta m/2$ in Appendix C.
+
+\subh{Zero-source comparisons}
+A translation, interchange of axes or global sign reversal transports
+the two families of patterns into themselves. Each motion maps
+components and filled bodies to their images. Indeed, escape from a
+finite set is equivalent to belonging to the unique infinite component
+of its complement. The total score is preserved by the energy identity,
+even if the particular cutoff or period paths break the symmetry.
+Thus the relative tables at a fixed area cutoff transform by bijections.
+This proves periodicity and the required comparison within each width.
+
+For an object with exterior $q$ use the reading
+$Y_i=(s_i-q_i)/2$, extended by zero off the body. Its sum over the
+objects is the same difference for the full spin array. The scalar
+channel is the cell average of this reading since $Aq=0$. If $a$
+is an antiperiod and $u\in S$, let $u'$ be $u+a$ reduced modulo $n$.
+Translation through $u'-u$ followed by global spin reversal fixes
+$q$. In the correspondingly translated domain the mean of $Y_{i+u'}$
+is therefore the negative of the old mean of $Y_{i+u}$. Enlarge
+the comparison catalogue to include the finitely many translated
+domains before taking the averages. This proves both cell identities.
+
+\hd{Choice of constants}
+Set $s=\kappa/(8|V_R|)$, $\tau=\beta s$, $B_0=2\tau$, $C_1=40$
+and $c=1$ in Appendix C. For sufficiently large $\beta$,
+\[
+ (2\tau+10G)|V_R|+\beta m\le\beta\kappa,\qquad
+ \tau+40+2G\le 2\tau .
+\]
+Thus Appendix D gives the emptied-score bound including the field
+of every admissible exterior. All three products $\beta^i\eta$,
+$i=0,1,2$, tend to zero by the formula for $\eta$ in Appendix C.
+Consequently $c_0,\lambda,r_0,C$ there tend to zero and all remaining
+scalar conditions hold. Moreover $\eta\le e^{-\beta s/2}$ eventually.
+Use Appendix C with $a=s/2$. Two different labels disagree at some
+site, so a single law could realize both bounds only if $2\eta\ge1$.
+The supporting-pressure inequality gives the stated jump.
+\hfill$\square$

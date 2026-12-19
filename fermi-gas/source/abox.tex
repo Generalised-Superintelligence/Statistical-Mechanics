@@ -1,0 +1,202 @@
+\section{Localization by translated boxes}
+\label{sec:area-boxes}
+
+Write \(P_\Gamma=P\). Let \(S(U)=\operatorname{Tr}h_\alpha(\mathbf 1_U P_\Gamma\mathbf 1_U)\) and put
+\(B=S-R\), with \(B(\varnothing)=0\). Write
+\[
+ b_\alpha=\frac{1+\alpha^{-1}}6,\qquad
+ k_{\alpha,d}=\frac{b_\alpha}{2}(2\pi)^{1-d}.
+\]
+For later use, the ray functional has the following equivalent form. For a unit vector \(v\), let
+\[
+ D_U(t,v)=|U|-|U\cap(U-tv)|.
+\]
+On each line parallel to \(v\), translating the occupied set by \(t\) loses the same measure of overlap as translating it by \(-t\). Slicing and Fubini give
+\begin{equation}
+ R(U)=k_{\alpha,d}\int_{\partial\Gamma}\int_1^\infty
+                 \frac{D_U(t,\nu_p)}{t^2}\,dt\,dS_p ,
+ \label{eq:area-r-deficit}
+\end{equation}
+where \(\nu_p\) is the outer momentum normal. Here
+\(b_\alpha=\pi^{-2}\int_0^1 h_\alpha(u)/(u(1-u))\,du\).
+We use the mixed ray estimate \eqref{a:power} in the form
+\begin{equation}
+ \begin{gathered}
+ \left|J_B(X,Y\mid C)\right|\le C r^{d-1-\delta},\\
+ J_B(X,Y\mid C)=B(X\cup C\cup Y)+B(C)-B(X\cup C)-B(C\cup Y).
+ \end{gathered}
+ \label{eq:area-mixed-input}
+\end{equation}
+The configurations in this section are restrictions of boxes with side lengths of order \(r\), with \(X,Y\) separated by a coordinate slab of thickness at least \(r\), and \(r\ge1\). The classical mixed difference is independent of \(C\). Indeed the mixed difference of \(D_U(t,\nu_p)\) consists of the two negative cross terms between \(X\) and \(Y\). On a ray, these give the full pair integral with kernel \(-k_{\alpha,d}|s-t|^{-2}\), since the separation is at least one. Thus \eqref{eq:area-mixed-input} subtracts precisely the classical leading mixed term.
+
+The spatial restrictions below are \(LA\), a slab, or full space. A bounded \(C^2\) set \(A\) has, for \(1\le r\le C_A L\), surface measure \(O_A(r^{d-1})\) inside every ball of radius \(O(r)\) on the scale of \(LA\). At small \(r/L\) this follows from uniformly Lipschitz local boundary graphs. At larger \(r/L\) use the full surface measure. Intersecting with a box or its coordinate slabs adds \(O(r^{d-1})\) face area to the perimeter. For a slab in any orientation the same bound follows by intersecting its two boundary planes with a box. Thus the rescaled masks have uniformly bounded support and perimeter in the regular families to which \eqref{eq:area-mixed-input} is applied.
+
+\subsection{Exact identities for the box averages}
+
+For \(\ell=(\ell_1,\ldots,\ell_d)\) let \(Q_\ell=\prod_i[-\ell_i/2,\ell_i/2]\), and set
+\[
+ W_B(U;\ell)=\int_{\mathbb R^d} B\bigl(U\cap(z+Q_\ell)\bigr)\,dz .
+\]
+For each width variable \(i\), \(D_i(r)\) means evaluation at width \(2r\) minus evaluation at width \(r\), divided by \(r\). The operators in different coordinates commute. Set
+\begin{align*}
+ G_B(U;r)&=\Bigl(\prod_{i=1}^d D_i(r)\Bigr)W_B(U;\ell),\\
+ g_B(r)&=\Bigl(\prod_{i=1}^d D_i(r)\Bigr)B(Q_\ell),\\
+ H_B(U;r)&=G_B(U;r)-|U|g_B(r).
+\end{align*}
+Here \(g_B(r)\) is the box average per unit volume for the full space.
+
+If \(r\) is at least every coordinate span of a bounded \(U\), then
+\begin{equation}
+ G_B(U;r)=B(U).
+ \label{eq:area-box-exact}
+\end{equation}
+For the proof, one can take the boxes to be anchored at a corner, since the translation integral is unchanged. Hold all coordinates except \(i\) fixed and let \([a_i,b_i]\) be a containing interval for the \(i\)-th projection of \(U\). For \(\ell_i\ge b_i-a_i\), an interval that fully covers \([a_i,b_i]\) has a range of translations of length \(\ell_i-(b_i-a_i)\). If it crops only at the left or the right, the cropping point ranges through \([a_i,b_i]\), with the same integration measure for all these widths. Translations with empty intersection give zero. Consequently \(D_i(r)\) deletes that coordinate restriction from the integrand. Repeating for each \(i\) gives \eqref{eq:area-box-exact}.
+
+To compare scales, telescope the product of the \(D_i\)'s, changing one coordinate at a time. In the changed coordinate the coefficient acts on a one-width function \(W\) by
+\begin{align}
+ (D_i(2r)-D_i(r))W
+  &=\frac{W(4r)-3W(2r)+2W(r)}{2r}\notag\\
+  &=\frac{W(4r)-2W(3r)+W(2r)}{2r}
+       +\frac{W(3r)-2W(2r)+W(r)}{r}.
+ \label{eq:area-box-telescope}
+\end{align}
+The other widths range over \(r,2r,4r\), with total coefficients \(O(r^{1-d})\).
+Each of the two second differences in \eqref{eq:area-box-telescope} is an integrated mixed difference. Take the longest box of the bracket, partition its changed coordinate into the first and last slabs of width \(r\) and the middle slab of width \(r\) or \(2r\). Intersect all three pieces with \(U\) and call the results \(X_z,Y_z,C_z\). The four sets in \(J_B(X_z,Y_z\mid C_z)\) have precisely the widths in the bracket. The two terms of equal width agree after integrating over \(z\). Their boxes differ only by a translation. This proves the identity for \(W_B\). It also proves the identity for \(B(Q_\ell)\) itself, by translation invariance without the integral. In particular, \eqref{eq:area-mixed-input} gives
+\begin{equation}
+ |g_B(2r)-g_B(r)|\le C r^{-1-\delta}.
+ \label{eq:area-box-g-increment}
+\end{equation}
+
+\subsection{The full-space contribution and the boundary bound}
+
+For completeness, \(g_B(r)\) tends to zero without using an entropy expansion. Write \(p_\Gamma\) for the kernel of \(P_\Gamma\). For a box \(Q\) whose sides are comparable to \(r\), set \(K_Q=\mathbf 1_Q P_\Gamma\mathbf 1_Q\). The projection identity gives
+\[
+ \operatorname{Tr}\bigl(K_Q(1-K_Q)\bigr)
+ =\int_{\mathbb R^d}|p_\Gamma(z)|^2
+                       \bigl(|Q|-|Q\cap(Q-z)|\bigr)\,dz
+ =o(r^d).
+\]
+The last step uses \(p_\Gamma\in L^2\) and dominated convergence after division by \(|Q|\). For every fixed \(0<q<1\), \(\operatorname{Tr} K_Q^q=O_q(r^d)\). To see this, split \(Q\) into its intersections with unit cubes, and choose an orthonormal eigenbasis of each diagonal compression. In the combined basis scalar spectral Jensen gives
+\(\langle u,K_Q^q u\rangle\le\langle u,K_Q u\rangle^q\).
+Each unit-cube compression has uniformly summable eigenvalue powers, since the band is bounded and therefore its kernel on the unit cube admits finite-rank polynomial approximations with arbitrarily fast uniform decay of the error. Compression to a subset can only decrease its eigenvalues. Summing over \(O(r^d)\) cubes proves the power bound. Choose \(0<q<a<\min(1,\alpha)\). The estimate \(h_\alpha(t)\le C[t(1-t)]^a\) and H\"older's inequality on the eigenvalues of \(K_Q(1-K_Q)\) now give \(S(Q)=o(r^d)\) through the estimate
+\[
+ \operatorname{Tr}\!\left[\bigl(K_Q(1-K_Q)\bigr)^a\right]
+ \le \left(\operatorname{Tr}K_Q(1-K_Q)\right)^{(a-q)/(1-q)}
+      \left(\operatorname{Tr} K_Q^q\right)^{(1-a)/(1-q)} .
+\]
+The translation deficit of a box is bounded by \(C\min(r^d,r^{d-1}t)\), so
+\eqref{eq:area-r-deficit} gives \(R(Q)=O(r^{d-1}(1+\log r))\). The finite linear combination defining \(g_B\) has coefficients of order \(r^{-d}\), so \(g_B(r)\to0\). Summing \eqref{eq:area-box-g-increment} towards infinity on dyadic scales gives
+\begin{equation}
+ |g_B(r)|\le C r^{-1-\delta}\qquad(r\ge1).
+ \label{eq:area-box-g-tail}
+\end{equation}
+
+For \(H_B\), each mixed difference in the scale increment can be written as the integral of
+\[
+ J_B(X_z,Y_z\mid C_z)-\mathbf 1_U(z)J_B(X_z^{\rm full},Y_z^{\rm full}\mid C_z^{\rm full}).
+\]
+Here the superscript denotes the same three slabs without spatial restriction. The box center \(z\) is the common center of the longest box in the bracket. The subtraction is exact after integration because \(\int\mathbf 1_U(z)\,dz=|U|\). This integrand vanishes whenever \(z\) is further than \(C_d r\) from the boundary of \(U\), because the longest box is then wholly inside or wholly outside \(U\). Thus for \(U=LA\) and \(r\le C_A L\), its support in \(z\) has measure \(O_A(rL^{d-1})\), by the tubular neighborhood bound and scaling. Multiplying by the coefficient \(O(r^{-d})\) and \eqref{eq:area-mixed-input} gives
+\begin{equation}
+ |H_B(LA;2r)-H_B(LA;r)|\le C_A L^{d-1}r^{-\delta}.
+ \label{eq:area-box-h-increment}
+\end{equation}
+For \(r\ge C_A L\), take \(C_A\) at least the largest coordinate span of \(A\). Then \eqref{eq:area-box-exact} makes the whole difference equal to \(-|LA|(g_B(2r)-g_B(r))\), which satisfies the same bound by \eqref{eq:area-box-g-increment}. As \(j\to\infty\), \(H_B(LA;2^j r)\to B(LA)\) by \eqref{eq:area-box-exact} and \eqref{eq:area-box-g-tail}. Another dyadic sum yields
+\begin{equation}
+ |B(LA)-H_B(LA;r)|\le C_A L^{d-1}r^{-\delta}.
+ \label{eq:area-box-uniform}
+\end{equation}
+
+\subsection{Tangent planes and the orientation constant}
+
+For \(\varepsilon\in\{0,1\}^d\), write \(Q_{\varepsilon,r}=Q_\ell\) with
+\(\ell_i=2^{\varepsilon_i}r\). For a unit vector \(n\), define
+\begin{equation}
+ \begin{split}
+ c_r(n)&=\frac{1}{r^d}
+       \sum_{\varepsilon\in\{0,1\}^d}(-1)^{d-|\varepsilon|}
+       \int_{\mathbb R}F_{\varepsilon,r}(n,t)\,dt,\\
+ F_{\varepsilon,r}(n,t)
+    &= B\bigl(Q_{\varepsilon,r}\cap\{x:x\cdot n+t<0\}\bigr)
+              -\mathbf 1_{\{t<0\}}B(Q_{\varepsilon,r}).
+ \end{split}
+ \label{eq:area-box-cr}
+\end{equation}
+The boxes are centered, so that neither the integrand nor the finite-scale orientation constant picks up a change of anchor under inversion. Inversion composed with complex conjugation is an antiunitary symmetry of \(P_\Gamma\) and carries the mask of \(U\) to that of \(-U\). Therefore \(S(-U)=S(U)\), even for a Fermi body without inversion symmetry. The same property for \(R\) follows from \eqref{eq:area-r-deficit}. Inversion of the centered boxes in \eqref{eq:area-box-cr} now gives \(c_r(-n)=c_r(n)\).
+
+For fixed \(r\), the box functional is bounded and continuous under convergence in measure of its spatial masks. For \(R\) this is immediate from \eqref{eq:area-r-deficit}, as changing the mask by measure \(\eta\) changes \(D_U(t,v)\) by at most \(3\eta\) uniformly. For \(S\), the nonzero spectra of \(P_\Gamma\mathbf 1_E P_\Gamma\) and the spatial compression to \(E\) agree. For such operators, changing bounded \(E\) to \(E'\) changes the operator by trace norm at most
+\(p_\Gamma(0)|E\mathbin{\triangle}E'|\), by writing the difference as two positive compressions. For \(E\) inside a fixed box, the eigenvalues are bounded above by those of the box compression, whose positive powers are summable. These bounds and continuity of each ordered eigenvalue prove entropy continuity by dominated summation. Applied to \eqref{eq:area-box-cr}, the same facts give continuity in \(n\), since the integrand has support \(|t|\le C_d r\) uniformly in \(n\).
+
+For a fixed width \(r\), parametrize each relevant box center by
+\(z=Lx+t n_x\), where \(x\in\partial A\) and \(n_x\) is the outer spatial normal. The normalized Jacobian is \(1+O_A(|t|/L)\) on \(|t|\le C_d r\). In a fixed box around this center, after translating to the center, the spatial mask converges in measure to \(\{u:u\cdot n_x+t<0\}\). This follows by expanding the signed distance to \(\partial A\) at \(x\), with the scaled argument \(x+(t n_x+u)/L\). The center bulk factor is exactly \(\mathbf 1_{\{t<0\}}\) in tubular coordinates. Dominated convergence in the box sum therefore gives
+\begin{equation}
+ \lim_{L\to\infty}L^{1-d}H_B(LA;r)
+       =\int_{\partial A} c_r(n_x)\,dS_x .
+ \label{eq:area-box-tangent}
+\end{equation}
+
+There is also a uniform scale estimate for this orientation constant. Write
+\(\Omega_W(n)=\{x:0<x\cdot n<W\}\) for a slab. For a slab the quantities \(W_B,G_B,H_B\) are taken per unit transverse area, by integrating the box center over \(t=z\cdot n\) only. The bulk subtraction in \(H_B\) is then \(Wg_B(r)\). Identity \eqref{eq:area-box-telescope} is unchanged because translating the box center along any coordinate translates \(t\) by a constant and the slab is invariant in its tangent directions. The mixed integrand after bulk subtraction is supported in
+\(\{|t|\le C_d r\}\cup\{|t-W|\le C_d r\}\). Its support has measure \(O(r)\) independently of \(n,W\). With the same slab masks in \eqref{eq:area-mixed-input}, this gives
+\begin{equation}
+ |H_B(\Omega_W(n);2r)-H_B(\Omega_W(n);r)|\le C r^{-\delta},
+ \qquad W>0,\ r\ge1 .
+ \label{eq:area-box-slab-bound}
+\end{equation}
+When \(W>C_d r\) with sufficiently large \(C_d\), the box averages at widths \(r,2r\) near either boundary see only that boundary. Formula \eqref{eq:area-box-cr} then gives
+\(H_B(\Omega_W(n);r)=c_r(n)+c_r(-n)=2c_r(n)\), and the analogous identity at \(2r\). In particular,
+\[
+ \sup_{|n|=1}|c_{2r}(n)-c_r(n)|\le C r^{-\delta}.
+\]
+The dyadic limit \(c_\Gamma(n)=\lim_{j\to\infty}c_{2^j}(n)\) is continuous and even, with a uniform error \(O(r^{-\delta})\) on these scales. Passing to the limit first in \(L\) at fixed dyadic \(r\) in
+\eqref{eq:area-box-tangent}, then in \(r\) using \eqref{eq:area-box-uniform}, proves
+\begin{equation}
+ S(LA)-R(LA)
+   =L^{d-1}\int_{\partial A}c_\Gamma(n_x)\,dS_x+o(L^{d-1}).
+ \label{eq:area-box-remainder}
+\end{equation}
+The slab estimate \eqref{eq:area-box-slab-bound} will also be used to calibrate \(c_\Gamma\).
+
+\subsection{The geometric finite part}
+
+Let
+\[
+ V_A(v)=\frac12\int_{\partial A}|v\cdot n_x|\,dS_x .
+\]
+For \(C^2\) boundary the translation deficit satisfies
+\begin{equation}
+ D_A(t,v)=t V_A(v)+O_A(t^2)\qquad(t\downarrow0)
+ \label{eq:area-box-small-deficit}
+\end{equation}
+uniformly over unit \(v\). Indeed the lost volume lies within distance \(t\) of the boundary. In inward tubular coordinates \(x-u n_x\) with \(0\le u\le t\), its signed distance after translation by \(tv\) is
+\(-u+t\,v\cdot n_x+O_A(t^2)\). The boundary Jacobian is \(1+O_A(t)\). The resulting leading lost length in that normal fiber is \(t(v\cdot n_x)_+\). Integrating and using \(\int_{\partial A}v\cdot n_x\,dS_x=0\) gives \eqref{eq:area-box-small-deficit}.
+
+Define the finite geometric term
+\begin{equation}
+ \mathcal R_\Gamma(A)=k_{\alpha,d}
+  \int_{\partial\Gamma}\int_0^\infty
+  \frac{D_A(t,\nu_p)-t\,\mathbf 1_{\{t<1\}}V_A(\nu_p)}{t^2}\,dt\,dS_p .
+ \label{eq:area-box-geometric}
+\end{equation}
+It is absolutely convergent by \eqref{eq:area-box-small-deficit} near zero and \(D_A(t,v)\le |A|\) at infinity. Scaling \eqref{eq:area-r-deficit} changes its lower cutoff to \(1/L\). Separating the subtracted linear term yields
+\begin{align*}
+ L^{1-d}R(LA)
+ &=\frac{b_\alpha(2\pi)^{1-d}}4\,\log L
+      \int_{\partial\Gamma}\int_{\partial A}
+                      |\nu_p\cdot n_x|\,dS_x\,dS_p\\
+ &\quad+\mathcal R_\Gamma(A)+o(1).
+\end{align*}
+Thus the geometric and orientation terms enter additively at order \(L^{d-1}\) in the entropy. The deficit formula remains meaningful without any uniform bound on the number or lengths of individual intersections of a ray with \(A\).
+
+For a convex \(A\), the section over \(y\in\pi_v A\) is an interval of length
+\(\ell_A(v,y)\), and \(D_A(t,v)=\int_{\pi_v A}\min(t,\ell_A(v,y))\,dy\).
+Here \(V_A(v)=|\pi_v A|\). Direct integration of
+\(\bigl[\min(t,\ell)-t\mathbf 1_{\{t<1\}}\bigr]/t^2\) gives \(1+\log\ell\).
+The positive and negative parts can be integrated separately by
+\eqref{eq:area-box-small-deficit}. Projecting the two sheets of \(\partial A\)
+onto \(v^\perp\) has Jacobian \(|v\cdot n_x|\). Consequently
+\[
+ \mathcal R_\Gamma(A)=\frac{k_{\alpha,d}}2
+ \int_{\partial\Gamma}\int_{\partial A}|\nu_p\cdot n_x|
+        \bigl[1+\log\ell_A(\nu_p,\pi_{\nu_p}x)\bigr]\,dS_x\,dS_p .
+\]
+This is the geometric term in the chord expression for convex \(A\).

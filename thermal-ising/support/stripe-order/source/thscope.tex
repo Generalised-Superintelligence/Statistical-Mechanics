@@ -1,0 +1,96 @@
+\sectionpage{12. Wider applications}{12 \quad From the zero-temperature estimates}
+This section uses the accompanying ground-state manuscripts. It is independent of the two direct calculations in Sections 2 and 11. We give the link between energy-density bounds and the finite-change hypothesis \eqref{peierls} because the identification of minimizers alone would not yield it.
+
+\subh{The two sequences}
+For each $p>2$ write $u_h(j)=(-1)^{\lfloor j/h\rfloor}$ and use the thresholds
+\begin{align*}
+ K_n^\pm&=\sum_{j\in\Z}(\pm1)^j(n^2+j^2)^{-p/2},
+   &D_h^\pm&=\sum_{n\ge1}K_n^\pm\dist(n,2h\Z),\\
+ c_h&=(h+1)D_h^- -hD_{h+1}^-,
+   &s_h&=(h+1)D_h^+ -hD_{h+1}^+ .
+\end{align*}
+With $c_0=0$, $s_0=J_*=\sum nK_n^-$, the zero-temperature classification in \cite{S} has
+\[
+ 0<c_1<c_2<\cdots\uparrow J_*<s_1<s_2<\cdots\uparrow J_c=\sum nK_n^+.
+\]
+The last limit is infinite exactly for $2<p\le3$.
+
+\tagline{Corollary \quad Ordered bands.}
+Fix $p>2$ and $J$ strictly inside one of the intervals in the table, at $B=0$. At all sufficiently large $\beta$, each translation and orientation of the indicated pattern gives a pure Gibbs state as in Theorem 2.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Exchange & Pattern & Type\\
+\midrule
+$c_{h-1}<J<c_h$ & $u_h(x_1)(-1)^{x_2}$ & $h\times1$ checkerboard\\
+$s_{h-1}<J<s_h$ & $u_h(x_1)$ & Ordinary stripe of width $h$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The temperature bound may depend on the width and the distance to a crossing. In particular, this assertion does not give simultaneous order at unbounded widths at any one positive temperature.
+
+\subh{Local tests}
+For a fixed set of minimizing patterns let $G$ be the excess energy per site of a stationary law. It suffices to have a finite list of forbidden local events, each of probability at most $CG$, whose joint absence everywhere characterizes precisely the listed patterns. The compactness, union bound and periodization argument at the end of Section 11 proves \eqref{peierls}. For the dipolar case this is already established in \cite[Appendix G]{D}. We spell out how to use \cite{S} for the other powers too.
+
+\hd{Checkerboards and ordinary crossings}
+For $J<J_*$ let $\mathcal A$ consist of the optimizing minus-kernel run lengths and $1$. Write $F_H$ for the minus-kernel equal-run line energy at length $H$ including the exchange, $g=F_1-\min_H F_H$ and $w(H)=F_H-F_1+g\one_{H>1}$. Let $H_i$ be the run length at the origin on axis $i$, and $r_i$ the line energy minus $\E F_{H_i}$. Keeping the nonnegative remainders in \cite[Secs.~3--4]{S} gives, with $P_0$ the sum of the four spins of a unit cell,
+\[
+ G\ \ge\ \sum_{i=1}^2[r_i+\E w(H_i)]
+      +g\pr(H_1=H_2=1)+(\gamma-g/4)\E P_0^2,\qquad \gamma>g/4 .
+\]
+The limit $F_\infty$ exceeds the minimum, so $w$ has a positive lower bound off $\mathcal A$. Forbid $H_i\notin\mathcal A$, $P_0\ne0$ and, when $g>0$, simultaneous inactivity. Each test is finite because permissible lengths are bounded.
+
+Also forbid a wall followed by two different run lengths in $\mathcal A$. In the line identity of \cite[Sec.~3]{S}, put $\xi=e^{-t}$ for $4\le t\le5$. For those runs the variables $1-z_i=\xi^{h_i}z_{i+1}$ and $1-\xi\le z_i\le1$ imply $|z_1-z_0|\ge(1-2\xi)\xi^{\max\mathcal A}$. The positive square term in that identity controls the unconditional event probability by $C r_i$, including the wall density. The minus-kernel measure has positive mass on this interval. If all tests pass, $P_0=0$ makes the staggered array $(-1)^{x_1+x_2}s_x$ additive in the two coordinates and hence a function of at most one. The remaining tests select exactly the minimizing lengths, including both at a tie.
+
+\subh{Ordinary stripes}
+At $J=s_h$ let $\mathcal N_h$ be the axis frequencies of widths $h,h+1$ (odd multiples of $\pi/h$ or $\pi/(h+1)$). The proofs in \cite[Secs.~5--10, 18E]{S} give
+\[
+ G=\E Q_{\rm loc}+\int Z\,\dd\sigma,\qquad Q_{\rm loc}\ge0,
+\]
+with $\sigma$ the spin spectral measure. The local term is the finite sum of the discrete spin tests there. At $h=1$, the analogue of \eqref{sone} proved in \cite[Sec.~5]{S} retains a strictly positive coefficient of $|w|+u$ near $w=0$ and of $(w-1/2)^2+u$ near $1/2$ in the remainder. Thus $Z$ dominates squared angular distance to $\mathcal N_1$. Near $(0,\pi)$ use $Y=w+1-X$ and the control of $1-X$ by $u$. At $(0,\pi/2)$ use that $Y$ has nonzero angular derivative.
+
+\hd{Obtaining the finite tests}
+For $h\ge2$ write $M_0(\theta,\phi)=(1-\cos\theta)(1-\cos\phi)$. At $2<p\le6$, \cite[Sec.~18E]{S} gives $Z\ge\lambda_p M_0$ and another lower bound by a positive constant times the minimum of one and the axial remainder at the larger absolute angle. The latter has quadratic zeros in angle at the interpolation nodes, including $\pi$. Near each axis node the first estimate controls transverse distance squared and the second controls longitudinal distance squared. Elsewhere there is a strict bound by compactness.
+
+\subh{A correction for rapid decay}
+For $p\ge6$, the rectangle argument of \cite[Sec.~10]{S} gives $G\ge c_M\int M_0\,\dd\sigma$, $c_M>0$. Here $Z$ alone need not be nonnegative. Write $R$ for the axial remainder of Section 6 there. On $|\phi|\le|\theta|$ the identity in Section 9 there gives
+\[
+ Z(\theta,\phi)\ge R(\theta)-C\phi^2.
+\]
+Indeed $R(\phi)-R(0)=O(\phi^2)$ by the finite second moment of the line kernel. The subtracted sum of triangle terms is $O(\phi^2)$ at fixed width and the mixed part is nonnegative. Near the origin $Z>0$ by $R(0)>0$. Outside a fixed neighborhood of the origin in this sector, $1-\cos\theta$ is bounded below. Exchanging axes where necessary, choose a finite constant $A_0'$ large enough that
+\[
+ Z+A_0'M_0\ge c\,\dist((\theta,\phi),\mathcal N_h)^2 .
+\]
+Its integral plus $\E Q_{\rm loc}$ is bounded by $(1+A_0'/c_M)G$. The correction vanishes on the nodes.
+
+\subh{From spectral zeros to events}
+Take $n=2h(h+1)$. Test both $1-T_i^n$ and, for each reciprocal $n$-grid frequency $k$ off $\mathcal N_h$, the filter
+$\sum_{z\in\{0,\ldots,n-1\}^2}e^{-ik\cdot z}T^z$.
+Their symbols vanish on $\mathcal N_h$, so their squared outputs have expectations bounded by $CG$. The outputs take finitely many values. Forbid nonzero outputs and $Q_{\rm loc}>0$. The joint zeros are periodic with the allowed spectrum and zero energy excess, hence are exactly the two minimizing widths by \cite{S}.
+
+In a strict band combine the tests at the two endpoints using affinity in $J$. Between $J_*$ and $s_1$ take just the test $P_0\ne0$ from $J_*$, excluding width two among the $s_1$ optimizers. This proves the corollary. At each finite width crossing we have also proved \eqref{peierls} for the \emph{union} of two orbits. Theorem 2 alone cannot select between these inequivalent orbits.
+
+\hd{Limits of the criterion}
+The tests are not uniform at $J_*$ or finite $J_c$. At $J_*$ the width-$h$ checkerboard has excess $2(J_*-D_h^-)/h=o(1/h)$ while a fixed window sees its reversals with frequency of order $1/h$. An estimate \eqref{peierls} there would transfer to these periodic trials by inserting large patches, a contradiction. The thermal behavior at the accumulation point remains open.
+
+\sectionpage{13. Scope and references}{13 \quad Scope and references}
+The key claim here concerns an infinite-volume scalar model with the Euclidean interaction extending to all distances. Section 2 and Sections 3--10 together address the low-temperature existence question of \cite{GLL,BCK} in a specific dipolar interval. Section 11 enlarges the set of examples. Section 12 depends on separate, more extensive energy calculations.
+
+\subh{Method and limits}
+The argument uses finite-volume contour restrictions and comparisons of independent samples. These have precedents in phase coexistence theory and disagreement percolation \cite{BK,BM,CMR}. The estimates supplied here are for whole filled regions with nested decorations and long-range signed interactions. In particular the coefficient of a uniform field and even its sign can matter for free-energy comparisons. The common-source correction in Section 9 uses the symmetry orbit in Theorem 2.
+
+The result does not establish the full list of Gibbs states, a value for the melting temperature, a finite-temperature phase diagram, or behavior at a fixed zero-temperature width tie. A separate two-orbit calculation is needed to study a displacement of a width boundary. No experimental assertion about a measured film or a vector dipole system follows from these lattice theorems.
+
+\begingroup
+\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}
+\bibitem{GLL} A. Giuliani, J. L. Lebowitz and E. H. Lieb. \href{https://arxiv.org/abs/cond-mat/0604668}{Ising models with long-range antiferromagnetic and short-range ferromagnetic interactions}. Phys. Rev. B \textbf{74}, 064420 (2006), Sec.~V.2.
+\bibitem{BCK} M. Biskup, L. Chayes and S. A. Kivelson. \href{https://doi.org/10.1007/s00220-007-0260-0}{On the absence of ferromagnetism in typical 2D ferromagnets}. Commun. Math. Phys. \textbf{274}, 217--231 (2007), Theorem 2.1 and Sec.~5, Problem 3.
+\bibitem{BK} M. Biskup, C. Borgs, J. T. Chayes and R. Koteck\'y. \href{https://arxiv.org/abs/math-ph/0312041}{Partition function zeros at first-order phase transitions. Pirogov--Sinai theory}. See Sec.~4.
+\bibitem{BM} J. van den Berg and C. Maes. \href{https://doi.org/10.1214/aop/1176988728}{Disagreement percolation in the study of Markov fields}. Ann. Probab. (1994).
+\bibitem{CMR} L. Chayes, J. Machta and O. Redner. \href{https://arxiv.org/abs/cond-mat/9806312}{Graphical representations for Ising systems in external fields} (1998).
+\bibitem{D} K.~Kumar and Y.~Shukla. \emph{Ground states of the square-lattice dipolar Ising model at every exchange strength}, Appendix G.
+\bibitem{S} K.~Kumar and Y.~Shukla. \emph{Ground states of the square-lattice Ising model with competing interactions for every summable inverse power}, Sections 3--10 and 18E.
+\end{thebibliography}
+\endgroup

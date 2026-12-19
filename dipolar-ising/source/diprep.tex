@@ -1,0 +1,62 @@
+\sectionpage{A. Reproduction and independent checks}{A \quad Reproduction and independent checks}
+Sections 14--19 and Appendix B use the following checks in
+\code{dipolar-ising/checks/}. Install the packages in \code{requirements.txt}
+and run these commands from the repository root with assertions enabled.
+\begin{verbatim}
+python3 run_checks.py --group dipolar --jobs 8
+python3 -I -S -B dipolar-ising/checks/elementary.py
+lake build Dipolar
+\end{verbatim}
+The elementary check uses only the standard library. For Section 3,
+\code{LineRigidity} proves the stationary comparison and equality
+condition, \code{WallShift} and \code{WallAverage} give the induced
+shift and site weighting, and \code{WidthKernel} proves the threshold
+criterion under the moment hypothesis. \code{SpinEnergy} derives the discounted
+correlation identity for each exponential kernel.
+
+\subh{Statements checked in Lean}
+Both theorems are in the \code{Dipolar} namespace. The first,
+\code{GroundStates.theorem\_one}, uses the stationary energy infimum
+in both the open-square bound and the equality case.
+\code{PatternTable} identifies the two
+rows of the table, \code{TriangleDistance} gives \eqref{kernels},
+and \code{OrbitMixtures} identifies the weight of a translate in a
+given orbit. The statement \code{CriticalField.theorem\_two} uses
+the supremum in Theorem 2.
+\code{TrialEnergy} and \code{FieldTail} give the competing law and
+sum its energy. The periodic result, including the counts at a tie,
+is \code{FermiGiuliani.conjecture\_1\_1}.
+
+The formal argument uses a separate estimate of the Fourier
+remainder for $h\ge 10$, given in Appendix B. The programs below
+check the quantitative estimates in the text. No value computed
+by these programs enters Lean as an assumption.
+
+\subh{What each certificate establishes}
+\begin{center}
+\small
+\begin{tabular}{@{}p{.45\linewidth}p{.50\linewidth}@{}}
+\toprule
+File in \code{checks/} & Role\\
+\midrule
+\raggedright\code{check\_tangent.py}, \code{check\_first\_stripe.py} & Sections 4--5 and Appendix B. The mixed coefficient and the first ordinary stripe crossing.\\[4pt]
+\code{check\_mixed.py} & Sections 11--12. The global correction to the continuum Fourier kernel.\\[4pt]
+\code{check\_hermite\_coefficients.py} & An alternative large-width check on the axial weights in Section 13.\\[4pt]
+\raggedright\code{check\_hermite\_constants.py}, \code{check\_mixed\_triangle.py} & Sections 15--17. Scalar estimates for the continuum comparisons.\\[4pt]
+\code{check\_dipolar.py} & Sections 14, 18 and 19. Finite weights, all central cells, far bounds and the reference for unbounded widths.\\[4pt]
+\code{independent\_hermite.py} & Separate implementation of the coefficient and continuous cell tests.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{Independent calculation of the central inequalities}
+The second implementation uses direct Laplace quadrature for the weights after subtracting a singular term. It integrates the intercept in \eqref{R} at zero, avoiding the subtraction of two crossing energies. It uses a $1/40$ mesh, trigonometric tables at spacing $1/8192$, nearest-point error bounds, and separate minima on each cell. The lowest cell score is $109329/8388608>0.0130$. Every width from 256 onward is covered through the uniform comparison. The implementation of the quadrature and interpolation bounds is in \code{independent\_hermite.py}.
+
+Appendix C checks interpolation at the actual nodes in integer arithmetic.
+All three implementations share the mathematical reduction.
+A separate test checks the exact projection on 124 rational inputs.
+\code{HermiteTriangleChecks.lean} proves the triangle inequalities
+and coefficient matching. The sharper numerical constants for local defects and the
+extensions in the later appendices use the separate calculations
+described above.
+\par

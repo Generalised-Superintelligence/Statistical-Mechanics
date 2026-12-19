@@ -1,0 +1,251 @@
+\section{Number variance from two changes of scale}\label{a:cosine}
+
+The variance admits a shorter argument that also works at corners.
+For a bounded open convex set $D\subset\RR^d$ and a second such set
+$\Gamma$ put
+\[
+ k_\Gamma(z)=(2\pi)^{-d}\int_\Gamma e^{-ip\cdot z}\,\dd p,\qquad
+ V(D,\Gamma)=\int_D\int_{D^c}|k_\Gamma(y-x)|^2\,\dd y\,\dd x .
+\]
+The projection identity gives $V(D,\Gamma)=\TC(C_D-C_D^2)$. Indeed
+the squared Hilbert--Schmidt norm of the Fourier transform restricted
+from $D$ to $\Gamma$, with the unitary normalization, is
+$(2\pi)^{-d}|D|\,|\Gamma|$. The squared Hilbert--Schmidt norm of
+$C_D$ is the double integral on $D\times D$. Subtract and use
+Plancherel.
+
+\begin{proposition}\label{a:convex-count}
+For nonempty $D,\Gamma$ as above in any dimension $d\ge1$,
+$V(LD,\Gamma)=V(L\Gamma,D)$. There are $A>0$ and $B\in\RR$ such that
+\[
+ L^{1-d}V(LD,\Gamma)=A\log L+B+O(L^{-1/3})\qquad(L\ge1).
+\]
+\end{proposition}
+We derive both coefficients from translation losses
+in \eqref{a:identified}, independently of the single-interval formula.
+
+\subsection{A comparison for finite measures}
+
+For a finite positive measure $\mu$ on $\RR^d$ define
+\[
+ d_\mu(y)=\int(1-\cos(x\cdot y))\,\dd\mu(x),\qquad
+ F_{\mu,\nu}(L)=L\int d_\nu(x/L)\,\dd\mu(x).
+\]
+By Fubini $F_{\mu,\nu}=F_{\nu,\mu}$. Assume each measure satisfies
+\begin{equation}\label{a:profile}
+ |d_\mu(x+y)-d_\mu(x)|\le K|y|,\qquad
+ |a d_\mu(x/a)-d_\mu(x)|\le K |x|^2\quad(a\ge1).
+\end{equation}
+Constants may depend on the measure. We shall prove the two-term
+expansion for $F_{\mu,\nu}$ under these hypotheses. For positivity
+of its leading coefficient we use in addition a lower bound
+$d_\mu(x)\ge c|x|$ near zero for each measure.
+
+Write $H_s(x)=\exp(-s^2|x|^2/2)$ and let $Z$ be a standard Gaussian.
+The Fourier transform of the Gaussian gives
+\[
+ \int(1-H_s)\,\dd\mu=\mathbb E d_\mu(sZ)=O(s),\qquad
+ d_{H_s\mu}(y)=\mathbb E[d_\mu(y+sZ)-d_\mu(sZ)] .
+\]
+The first identity uses the Lipschitz bound for its estimate. Consider
+two differences of measures $\rho=\mu_1-\mu_2$ and
+$\sigma=\nu_1-\nu_2$. Assume the Lipschitz estimate for the four
+positive measures and $|d_\rho(x)|+|d_\sigma(x)|\le C|x|^2$. We claim
+\begin{equation}\label{a:bilinear}
+ |F_{\rho,\sigma}(L)|=O(L^{-1/3}).
+\end{equation}
+Put $t=L^{-1/3}$ and $H=H_{t^2}$. For $f=d_\sigma$ the quantity
+$f(y)-f(y+z)+f(z)$ is bounded both by $C'|z|$ and by
+$C'(|y|^2+|z|^2)$. At $y=t^3 x$, $z=t^2 Z$, use the first bound
+with weight $1-H(x)$ and the second with weight $H(x)$. Since
+$t^4|x|^2 H(x)\le2(1-H(x))$, taking expectations gives
+\[
+ |d_\sigma(t^3x)-d_{H\sigma}(t^3x)|
+ \le C''\big[t^2(1-H(x))+t^4\big].
+\]
+Its integral against $|\rho|$ is $O(t^4)$. For the term left over
+exchange the measures. Now $H(x)|d_\rho(t^3x)|$ is at most
+$2Ct^2(1-H(x))$, also of integral $O(t^4)$ against $|\sigma|$.
+Multiplying by $L$ proves \eqref{a:bilinear}.
+
+\subsection{Excluding a periodic correction}
+
+Write $\mu_a$ for the image of $a\mu$ under $x\mapsto x/a$.
+The two inequalities in \eqref{a:profile} give a Lipschitz bound for
+$d_{\mu_a}$ and a quadratic bound for $d_{\mu_a-\mu}$. Also
+$F_{\mu_a,\nu}(L)=F_{\mu,\nu}(aL)$. Thus for $F=F_{\mu,\nu}$ and
+$\Delta_a F(L)=F(aL)-F(L)$, \eqref{a:bilinear} gives
+\[
+ \Delta_b\Delta_a F(L)=O_{a,b}(L^{-1/3})\qquad(a,b\ge1).
+\]
+Sum first with $a=b=2$. The limit of $\Delta_2 F(2^j L)$ exists
+with error $O(2^{-j/3}L^{-1/3})$. It is independent of $L\ge1$
+by the mixed estimate with $a=2$, $b=L$ at $2^j$. Call the limit
+$A\log 2$. The same summation applied to $G(L)=F(L)-A\log L$ gives
+\[
+ g(L)=\lim_{j\to\infty}G(2^j L),\qquad |G(L)-g(L)|=O(L^{-1/3}).
+\]
+The function $g$ is invariant under doubling and bounded on $[1,2]$,
+hence bounded on $[1,\infty)$. Passing to the limit in the mixed
+estimate gives $g(ab)-g(1)=g(a)-g(1)+g(b)-g(1)$. Apply this identity
+to powers of $a$ to conclude that $g$ is constant. This last step rules
+out oscillations periodic in $\log L$.
+
+If $A\le0$, the pairing is bounded above. The lower bound for $d_\nu$
+on a ball of radius $r>0$ would give
+$\int_{|x|\le rL}|x|\,\dd\mu(x)=O(1)$, hence a finite first moment.
+But then $L d_\mu(v/L)\to0$ by dominated convergence, using
+$1-\cos u\le |u|$. This contradicts the lower bound for $d_\mu$
+at any fixed $v\ne0$.
+
+\subsection{Return to the cut}
+
+For a body $S$ take
+$\dd\mu_S(x)=(2\pi)^{-d}|\widehat{\1_S}(x)|^2\,\dd x$ in angular
+units. Plancherel gives $d_{\mu_S}(v)=|S\setminus(S-v)|$.
+Changing variables to $y-x$ in the cut integral gives exactly
+\[
+ L^{1-d}V(LD,\Gamma)=(2\pi)^{-d} F_{\mu_\Gamma,\mu_D}(L).
+\]
+It remains to check the bounds. In a unit direction $u$ write
+$\ell(y)$ for the chord length over a point of the orthogonal
+projection $P$. The loss at $tu$ is $\int_P\min(t,\ell(y))\,\dd y$.
+An interior ball of radius $b>0$ gives a chord of length at least
+$2b$. By convexity the chords on the contraction of $P$ toward this
+chord by factor $1-t/(2b)$ have length at least $t$ for $0<t<2b$.
+Thus the loss is $t|P|+O(t^2)$, uniformly in $u$, since $S$ is
+bounded. Subadditivity gives the Lipschitz bound. The first variation
+cancels in \eqref{a:profile}. Finally $|P|$ has a positive lower bound
+from the same ball. This proves Proposition~\ref{a:convex-count}.
+\hfill$\square$
+
+\subsection{Identifying the coefficients from the losses}
+
+Under \eqref{a:profile} each $d_\mu$ has a uniform first variation
+\[
+ w_\mu(y)=\lim_{s\to\infty}s d_\mu(y/s),\qquad
+ |d_\mu(y)-w_\mu(y)|\le K|y|^2 .
+\]
+Indeed, comparing scales $r\ge s$ costs at most $K|y|^2/s$.
+There is a finite positive measure $\sigma$ on the unit sphere with
+$w_\mu(y)=\int |u\cdot y|\,\dd\sigma(u)$. We give a construction below.
+Write $\tau$ for a measure representing $w_\nu$ and put
+\[
+ T_\mu(u)=\int_0^\infty
+  [d_\mu(tu)-t w_\mu(u)\1_{\{t<1\}}]\,\frac{\dd t}{t^2}.
+\]
+For $a=|u\cdot v|$ we claim
+\begin{align}
+ F_{\mu,\nu}(L)
+  &=\frac2\pi\left\{
+   \int T_\nu\,\dd\sigma+\int T_\mu\,\dd\tau \right. \notag\\
+  &\hspace{2em}\left.+
+   \iint a\big(\log L+\gamma_{\rm E}-1+\log a\big)
+        \,\dd\sigma(u)\,\dd\tau(v)\right\}
+    +O(L^{-1/3}).
+ \label{a:identified}
+\end{align}
+The formula holds for every pair of representing measures. In
+particular the two coefficients are independent of their choice.
+
+Let $P_u$ be the distribution of $Xu$ for a standard Cauchy variable
+$X$. For a unit vector $u$,
+\begin{equation}\label{a:probe}
+ \frac\pi2 F_{P_u,\mu}(L)=
+ \int_0^\infty\frac{d_\mu(tu)}{t^2+L^{-2}}\,\dd t
+ =w_\mu(u)\log L+T_\mu(u)+O(L^{-1}).
+\end{equation}
+The subtracted linear term integrates to
+$\tfrac12 w_\mu(u)\log(1+L^2)$. The difference of the two kernels,
+multiplied by the residual, is bounded by $K/(1+L^2t^2)$.
+The estimate is uniform in $u$. For fixed $y$ the same calculation
+holds with $u=y$, with a constant depending on $y$.
+
+To construct $\sigma$, push the measures
+\[
+ \frac{\pi}{2\log L}|x|H_{1/L}(x)\,\dd\mu(x),\qquad L>1,
+\]
+to the sphere by $x\mapsto x/|x|$, ignoring zero.
+Their integrals of $|u\cdot y|$ tend to $w_\mu(y)$. To see this, the
+Cauchy characteristic function gives
+$F_{P_y,\mu}(L)=L\int(1-e^{-|x\cdot y|/L})\,\dd\mu(x)$.
+For $H=H_{1/L}(x)$,
+\[
+ \left|H|x\cdot y|-L(1-e^{-|x\cdot y|/L})\right|
+ \le L(1+2|y|^2)(1-H).
+\]
+Use $0\le z-1+e^{-z}\le z^2$ for $z\ge0$ and
+$H|x|^2/L^2\le2(1-H)$. The integral of the bound is $O_y(1)$,
+so \eqref{a:probe} gives the limit. Testing the coordinate directions
+bounds the total masses since $\sum_j|u_j|\ge1$ on the sphere.
+Weak compactness now gives the asserted representation.
+
+For the calculation of \eqref{a:identified}, set
+$P_\sigma=\int P_u\,\dd\sigma(u)$. Its deficit is
+$\int(1-e^{-|u\cdot y|})\,\dd\sigma(u)$, so $d_{P_\sigma}-d_\mu$
+is Lipschitz and $O(|y|^2)$. Apply \eqref{a:bilinear} to
+$\mu-P_\sigma$ and $\nu-P_\tau$. This leaves
+\[
+ F_{P_\sigma,\nu}+F_{\mu,P_\tau}-F_{P_\sigma,P_\tau}
+\]
+up to $O(L^{-1/3})$. Use \eqref{a:probe} in each term. In the last,
+the ray deficit for a pair of directions is $1-e^{-at}$.
+Its finite part is $a(1-\gamma_{\rm E}-\log a)$ for $a>0$ and zero
+for $a=0$. Indeed, for a unit exponential random variable $Y$ this
+deficit is $\mathbb E\min(at,Y)$. Subtract $at$ below one and
+integrate first in $t$ to get $a\,\mathbb E[1+\log(Y/a)]$.
+The negative part near zero has integrable expectation by the
+quadratic bound, and the tail is bounded by $t^{-2}$. This proves
+\eqref{a:identified}.
+
+For the cut, multiply \eqref{a:identified} by $(2\pi)^{-d}$.
+Whenever the projection formula holds, half the surface area pushed
+forward by the normal is a representing measure. Thus on smooth
+convex bodies this calculation gives the coefficients of
+\eqref{a:general} with $b=\pi^{-2}$ and
+$c=(1+\gamma_{\rm E})\pi^{-2}$ directly for the variance.
+
+\subsection{Fourier exchange for arbitrary measurable sets}
+
+Here is a spectral proof of the exchange used in Section~\ref{a:dual}.
+It needs no boundary assumptions, even at small positive R\'enyi orders.
+Write $A:L^2(D)\to L^2(\Gamma)$ for the restricted Fourier transform with
+kernel $(2\pi)^{-d/2}e^{-ip\cdot x}$ and $B$ for the transform in the
+reverse direction with the same sign. Then $B=\mathcal C A^*\mathcal C$,
+where $\mathcal C$ is complex conjugation on the appropriate space.
+Both maps are contractions by Plancherel.
+
+Choose orthonormal eigenbases $(u_i)$ and $(v_j)$ of $A^*A$ and $B^*B$
+with respective eigenvalues $s_i,t_j\in[0,1]$. The operators are compact.
+More precisely, on bounded sets, truncating the exponential just before
+degree $n$ leaves an error at most $C_\rho\rho^n$ in operator norm for
+every $0<\rho<1$. Each power of the inner product is a sum indexed by
+words in $d$ coordinate labels, so the truncation has rank at most
+$(d+1)^n$. On the kernel of the truncation the quadratic form of $A^*A$
+is bounded by $C_\rho^2\rho^{2n}$ on unit vectors. Thus at most $(d+1)^n$
+eigenvalues can exceed this bound. Given $q>0$, choose $\rho$ with
+$(d+1)\rho^{2q}<1$. Summing in successive bands gives
+$\sum_i s_i^q<\infty$ and likewise for $t_j$.
+
+For $0\le f(s)\le C s^q$ the operator
+$\sum_i f(s_i)|u_i\rangle\langle u_i|$ converges in norm. It acts by
+$f(s)$ on the whole eigenspace at $s$, and Parseval and Tonelli give
+the same diagonal sum in every basis. In particular these statements
+hold for $h_\alpha$, using $q=\alpha$ below order one, $q=1/2$ at
+one and $q=1$ above one.
+
+Define $p_{ij}=|\langle\mathcal C A u_i,v_j\rangle|^2$.
+The transpose identity and Parseval give row sums $s_i$ and column
+sums $t_j$. Since $B^*B\mathcal C A=\mathcal C A A^*A$, a nonzero entry
+requires $s_i=t_j$. Consequently, with the quotient set to zero at zero,
+\[
+ \sum_i f(s_i)=\sum_{i,j}p_{ij}\frac{f(s_i)}{s_i}
+ =\sum_{i,j}p_{ij}\frac{f(t_j)}{t_j}=\sum_j f(t_j).
+\]
+For comparison with the variance, putting $m=\max(s,1-s)$ gives
+$h_\alpha(s)\ge-\log m\ge s(1-s)$. The first inequality follows by
+comparing $s^\alpha+(1-s)^\alpha$ with $m^{\alpha-1}$, with the sign
+reversed below one, or directly at one. For $\alpha>1$,
+$h_\alpha(s)\le-\alpha\log(m)/(\alpha-1)\le4\alpha s(1-s)/(\alpha-1)$.
+Thus Proposition~\ref{a:convex-count} already gives the order of
+growth above one for convex bodies with corners.

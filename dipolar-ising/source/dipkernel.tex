@@ -1,0 +1,60 @@
+\sectionpage{11. Mixed dipolar kernel}{11 \quad The mixed dipolar kernel}
+It remains to prove the bounds used in Sections 7--9. We start with \eqref{Mbound}. The Gaussian representation from Section 4 yields
+\[
+ \M(\theta,\phi)=\frac{1}{\sqrt\pi}\int_0^\infty\sqrt{t}\,
+ [\theta_t(0)-\theta_t(\theta)][\theta_t(0)-\theta_t(\phi)]\,\dd t.
+\]
+Jacobi's product implies that each bracket is nonnegative and increasing in its argument on $[0,\pi]$. This proves the required monotonicity.
+
+\subh{The term from the origin}
+Use the centered differences $\nabla_a^2 f(u,v)=f(u+a,v)+f(u-a,v)-2f(u,v)$ in the first coordinate, and analogously in the second. Poisson summation in both coordinates gives
+\begin{equation}
+ \M(\theta,\phi)=-\frac\pi4\sum_{r\in(2\pi\Z)^2}
+          \nabla_{\theta,1}^2\nabla_{\phi,2}^2 |r| . \label{lattice}
+\end{equation}
+Indeed Poisson turns the weight into $\sqrt\pi\,t^{-1/2}$ multiplying shifted Gaussians $e^{-|r|^2/(4t)}$. Averaging both signs independently gives the factor $1/4$. Integrate the differences by
+\[
+ \int_0^\infty t^{-1/2}(e^{-a^2/(4t)}-e^{-b^2/(4t)})\dd t
+ =-\sqrt\pi\,(a-b)\qquad (a,b\ge0),
+\]
+which follows by differentiation and continuity at zero. For nonzero images the displaced radii lie between $(1-1/\sqrt2)|r|$ and $(1+1/\sqrt2)|r|$. The mixed difference is bounded by $\theta^2\phi^2$ times a fourth derivative bound $Ct^{-2}(1+|r|^4/t^2)e^{-c|r|^2/t}$. Integration gives a summable $O(|r|^{-3})$, justifying the interchange. At zero the contribution is exactly $\pi(\theta+\phi-\sqrt{\theta^2+\phi^2})$.
+
+\subh{What has to be bounded}
+Let $a=\theta/(2\pi)$, $b=\phi/(2\pi)$, $w(s)=(1-|s|)_+$ and
+\[
+ D(u,v)=\partial_{uuvv}\sqrt{u^2+v^2}=
+ \frac{2}{r^3}-\frac{15u^2v^2}{r^7},\quad r=\sqrt{u^2+v^2}.
+\]
+Twice integrating a second derivative represents a centered difference as a triangular average times the squared step. By homogeneity, the amount subtracted from the origin term in \eqref{lattice} equals $\theta^2\phi^2 S(a,b)/(32\pi^2)$, where
+\[
+ S(a,b)=\sum_{(i,j)\in\Z^2\setminus\{0\}}
+ \int_{-1}^1\!\!\int_{-1}^1 w(s)w(t)D(i+as,j+bt)\,\dd s\,\dd t .
+\]
+We prove $S/(32\pi^2)<0.022$ on the entire square $0\le a,b\le1/2$.
+
+\sectionpage{12. Lattice correction certificate}{12 \quad A uniform lattice correction}
+\subh{Images of maximum norm at most 12}
+At each nonzero image $(i,j)$ in this box expand $f(u,v)=|(i+u,j+v)|=\sum c_{rs}u^r v^s$ up to total degree 104. Write $R^2=i^2+j^2$ and set negative indices to zero. Use $c_{00}=R$ and the recurrence
+\[
+ R^2(r+1)c_{r+1,s}=(1-2r)i c_{rs}+(2-r)c_{r-1,s}
+ -2j(r+1)c_{r+1,s-1}-(r+1)c_{r+1,s-2}.
+\]
+This follows from $f^2\partial_uf=(i+u)f$, using the transposed version for $r=0$ in the first column. The centered mixed differences divided by $a^2b^2$ retain exactly the even powers at least two in each variable, with factor four and powers reduced by two. Thus the retained sum is a polynomial of degree at most 50 in each of $(2a)^2,(2b)^2$. For both variables apply
+\[
+ t^\ell=\sum_{k=\ell}^d\frac{\binom k\ell}{\binom d\ell}
+              \binom dk t^k(1-t)^{d-k}\qquad(d=50).
+\]
+The basis functions are nonnegative and sum to one. Hence the maximum Bernstein coefficient bounds the polynomial on the square.
+
+To bound the omitted terms write $z=i+\mathrm i j$, $\zeta=u+\mathrm i v$ and expand $|z|(1+\zeta/z)^{1/2}(1+\overline\zeta/\overline z)^{1/2}$. Each binomial series has absolute coefficient sum two. Since $|\zeta/z|\le1/\sqrt2$ and $|z|\ge1$, four derivatives of the degree $k$ terms cost at most $4k^4(0.71)^{k-4}$. Sum from $k=105$ by the geometric ratio $0.71(106/105)^4$ and multiply by the number of images. The same bound holds for the triangular averages.
+
+\subh{Remaining images}
+Sum the centered values $D(i,j)$ through maximum norm 500, adding $16/500$ for the omitted tail by $D\le2/r^3$ and shell size $8k$. Each pure second derivative of $D$ is bounded in magnitude by $62/r^5$. Indeed $r^5 D_{uu}=-36+585z-1470z^2+945z^3$ for $z=u^2/r^2$, with Bernstein coefficients $(-36,61.5,36.5,7.125)$ and $(7.125,-22.25,-56,24)$ on the two half intervals. Use symmetry for $v$.
+
+The two displacements have zero mean and total second moment $(a^2+b^2)/6\le1/12$. Taylor expansion in one coordinate at a time bounds the total shift error for $k>12$ by
+\[
+ \frac{62}{24}\sum_{k>12}\frac{8k}{(k-1/2)^5}
+ \le\frac{62}{3}\left(\frac{1}{3(11.5)^3}+\frac{1}{8(11.5)^4}\right).
+\]
+The script \code{check\_mixed.py} combines the bounds with interval arithmetic and gives $S/(32\pi^2)<0.021829$. This proves \eqref{Mbound}.
+\par

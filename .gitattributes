@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.pdf binary
+
+# AsymBernstein.lean records the exact bytes of this input, including its final blank line.
+dipolar-ising/checks/bernstein/trial.py -text whitespace=-blank-at-eof

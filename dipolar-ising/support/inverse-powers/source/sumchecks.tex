@@ -1,0 +1,52 @@
+\sectionpage{A. Numerical details and replay}{A \quad Numerical details and replay}
+\subh{Tails for Section 5}
+At $t\ge1$ sum the ordinary theta series through frequency 6. Errors for the values or cosine derivatives are at most $4\cdot49e^{-49}<1.1\cdot10^{-19}$ using derivative weights bounded by $n^2$ and a geometric ratio below $1/2$. For $1/50\le t\le1$ use
+\[
+ \theta_t(k)=\sqrt{\pi/t}\sum_{j\in\Z}e^{-(k+2\pi j)^2/(4t)} .
+\]
+Compute $U_1,H_1$ by the negative second angular derivative at zero and the negative first angular derivative at $\pi/2$. Keep $|j|\le3$. The distances for $|j|\ge4$ lie between $(2|j|-1)\pi$ and $(2|j|+1)\pi$. The error for each component is bounded by
+\[
+ 4\sqrt{50\pi}\,[25+625(9\pi)^2]e^{-49\pi^2/4}<10^{-42}
+\]
+using both signs and a ratio below $1/2$.
+
+For $t<1/50$, put $b=\pi^2/16$. In the Poisson sums the distances for $H$ are successive positive odd multiples of $\pi/2$, once each, and for $V$ they are odd multiples of $\pi$, twice each. The remaining series after the first distances are bounded geometrically, even with the derivative factors. In particular
+\begin{align*}
+ |U|&\le2\sqrt\pi\,t^{-1/2},& |U_1|&\le2\sqrt\pi\,t^{-5/2},\\
+ |H|&\le2\sqrt\pi\,t^{-1/2}e^{-b/t},& |V|&\le3\sqrt\pi\,t^{-1/2}e^{-b/t},\\
+ |H_1|&\le\pi\sqrt\pi\,t^{-3/2}e^{-b/t}.&&
+\end{align*}
+Before the factor $t^{a-1}$ the two numerators for $\Gamma(a)D_*,\Gamma(a)c$ are bounded by $210t^{-3}e^{-b/t}$. The omitted small integral costs at most $210b^{-3/2}\Gamma(3/2,50b)$ using the upper incomplete gamma function. At $t>18$ the direct series give $|U|,|V|\le2$, $|U_1|,|H_1|\le4e^{-t}$ and $|H-V|\le8e^{-t}$. A bound $96t^2 e^{-t}$ including the power weight costs $96(18^2+36+2)e^{-18}$. For the positive lower bound on $A$ discard both tails.
+
+For $1\le a\le3/2$ replace the small-time cost above by $210b^{-2}\Gamma(2,50b)$, since $t^{a-1}\le1$. The added intercept combination has the same integrand bound. In the derivative tests for $D(q)$, use derivatives in $X$ instead of cosine, keeping errors $3\cdot10^{-19}$ in the ordinary sum. At interior points $k$ on that grid, $\sin k>1/3$. Use the angular derivative times $-2/\sin k$, or twice the angular second derivative at $\pi$ and minus twice at zero. The omitted Poisson terms cost at most
+$4\sqrt{50\pi}[1+50+1250(9\pi)^2+150(9\pi)]e^{-49\pi^2/4}<10^{-40}$.
+
+\sectionpage{B. Reproduction and prior work}{B \quad Reproduction and scope}
+\subh{Reproducing the finite calculations}
+Use \code{python -B verify.py --summable} from the extracted archive with the listed packages and assertions enabled. The files below use no external numerical inputs.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+File in \code{checks/} & Task\\
+\midrule
+\code{check\_stripe\_exponents.py} & First tie for $p\ge3$, including radial prefixes\\
+\code{check\_first\_subdipolar.py} & First tie for $2<p<3$\\
+\code{check\_lower\_weights.py} & Two moments and both length assignments\\
+\code{check\_heat\_all.py} & Five heat-loss endpoints\\
+\code{check\_diagonal.py} & Uncoupled comparison on $[3,6]$\\
+\code{check\_lower\_powers.py} & Coupled comparison down to the limit $p=2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last calculation the package also supports \code{python -B checks/check\_lower\_powers.py --integer}. This performs all array products in integer arithmetic. Replay with this option is slower. Both implementations returned identical integer scores.
+
+\subh{What to test independently}
+First derive the line interpolation with the Fourier normalization of Section 2. A different convention for counting ordered pairs moves every phase boundary. Check that the three-spin coefficients reproduce the constant and the first harmonic as well as all higher harmonics.
+
+For the residual, check the power of $m$ in the passage to the heat variables. Recompute the cancellation at the origin before letting $p$ approach two. The lower endpoint is used to certify continuous regularized inequalities, with no statement of absolute summability at that endpoint.
+
+Finally, check that the plan chosen in Section 18B is fixed at each $p,h$ and that the power interpolation uses the same alternative throughout a cell. The upper plan depends on its power endpoint. Its two marginals are thinned and the deficit restored to obtain a feasible plan at each interior power. This is why the restoration cost appears even though an upper density was used.
+
+\subh{Beyond the numerical checks}
+The proof uses standard stationarity, positive series, Fourier analysis, and elementary finite comparisons. Separate Lean files in the archive verify selected algebraic and discrete components.
+\par

@@ -1,0 +1,107 @@
+\hd{An exact variance criterion for the pressure jump}
+There is a unique exchange $J_\beta$ with a stationary Gibbs law of
+mean $m$. We give a quantitative proof of uniqueness and then ask
+how much of the variation in a single period cell persists on large
+squares. Neither argument assumes coexistence.
+
+\subh{Strict ordering of responses}
+Write $\Gamma(J)$ for the infinite-volume limit of
+$(\beta|\Lambda|)^{-1}\log Z_\Lambda(J)$ at fixed $\beta>0$.
+Let $W_J$ be the signed interaction in the energy,
+$R_J=\sum_z|W_J(z)|$ and $U_i^J=\sum_z W_J(z)s_i s_{i+z}$.
+For $K>J$ put $\delta=K-J$ and define
+\[
+ M=e^{2\beta R_K},\qquad C=5(2+2M)+8\beta M R_K,\qquad
+ q=16\beta M^{-1}e^{-10\beta R_J}/32 .
+\]
+Every stationary Gibbs law at $J$ with mean $b$ satisfies
+\begin{equation}
+ \Gamma(K)\ge\Gamma(J)+\delta b+
+           \frac{q^2\delta^2}{4(1+2\beta C)} .
+ \label{strictsignal}
+\end{equation}
+
+To prove this, denote a flip at $i$ by $s^i$, put $g_i=(X_i)_+$ and set
+\[
+ L_i(s)=g_i(s^i)-e^{2\beta U_i^K(s)}g_i(s).
+\]
+Flip balance at $J$ and $U_i^J-U_i^K=2\delta X_i$ give
+\[
+ \E_J L_i=\E_J[(e^{2\beta U_i^J}-e^{2\beta U_i^K})g_i]
+     \ge 4\beta M^{-1}\delta\,\E_J g_i^2\ge q\delta .
+\]
+Indeed, the all-plus assignment on the five-site cross has conditional
+probability at least $e^{-10\beta R_J}/32$ and gives $g_i=2$.
+
+In a square with fixed exterior, tilt the conditional weights at $K$ by
+$\exp(\beta t L)$, where $L=\sum_{i\in\Lambda}L_i$ and $t\ge0$.
+Flipping any one spin changes $L$ by at most $C$. At the five affected
+crosses use the full range $[-2M,2]$. Elsewhere only the exponential
+changes, with total variation at most $8\beta M R_K$. Changing
+variables by one flip gives
+\[
+ \E_t L_i=\E_t\!\left[g_i(s^i)
+       \left(1-e^{\beta t(L(s^i)-L(s))}\right)\right]\le 2\beta t C .
+\]
+Convexity bounds the rise in normalized log partition function by
+$t\,\E_t L/|\Lambda|\le2\beta Ct^2$. Testing the tilted partition
+function with the conditional law at $J$ gives a lower bound of
+$\Gamma(J)+\delta b+tq\delta$ in the limit, after averaging over
+exteriors. Absolute summability makes the boundary errors per site
+vanish uniformly. Taking $t=q\delta/[2(1+2\beta C)]$ proves
+\eqref{strictsignal}. The ordinary supporting-line inequality at $K$
+now implies that every response there exceeds every response at $J$.
+
+\subh{Variance at fixed temperature}
+Set $\ell=\Gamma'_-(J)$ and $r=\Gamma'_+(J)$. The responses at $J$
+fill $[\ell,r]$. Indeed, each response is a supporting slope by the
+finite-volume variational inequality. Approaching $J$ from either side,
+the supporting slopes converge to the corresponding one-sided
+derivative by convexity. The closed graph of stationary Gibbs laws
+gives both endpoints, and mixing gives the rest.
+
+Let $Y_n$ be the mean of $X$ on an $n\times n$ square and fix a
+realizable mean $b$. Write $V_n(\mu)=\E_\mu(Y_n-b)^2$. Then
+\begin{equation}
+ \lim_{n\to\infty}\ \sup_{\mu\,:\,\E_\mu X_0=b} V_n(\mu)
+       =(b-\ell)(r-b),
+ \label{exactvariance}
+\end{equation}
+where the supremum runs over stationary Gibbs laws at $J$.
+A fixed mixture of the endpoint laws attains the lower bound at
+every $n$, by Jensen's inequality.
+
+For the upper bound compare the conditional probabilities at $J$ and
+$K$ on this square, with the same exterior. Their log ratio (weight
+at $K$ over weight at $J$) is
+$\beta n^2[(K-J)Y_n-\Gamma(K)+\Gamma(J)+o(1)]$ uniformly.
+Since $x_+\le e^x$, the expectation at $J$ of the positive part of
+the bracket is at most $1/(\beta n^2)$. First take $n\to\infty$,
+then take $K$ down to $J$ and up to $J$ in turn. It follows that
+$\E_\mu\dist(Y_n,[\ell,r])\to0$ uniformly, even for Gibbs laws
+without translation invariance. Now use
+$(y-\ell)(y-r)\le4\dist(y,[\ell,r])$ on $[-2,2]$ and
+$\E_\mu Y_n=b$ for stationary laws. This proves \eqref{exactvariance}.
+
+\subh{The loss on doubling the side}
+Partition a square of side $2n$ into four children. Let $D_n(\mu)$
+be the mean over children of the expected squared difference between
+their readings and the parent's reading. Stationarity gives exactly
+$D_n=V_n-V_{2n}$. Hence, for any starting side $n\ge1$,
+\begin{equation}
+ (b-\ell)(r-b)=\max_\mu\left[V_n(\mu)-
+                       \sum_{j\ge0}D_{2^j n}(\mu)\right] .
+ \label{lossbudget}
+\end{equation}
+The sum telescopes and the endpoint mixture gives equality. Thus
+a residual variance $c>0$ forces $r-\ell\ge2\sqrt c$.
+
+At $J_\beta$ take $b=m$ and $n$ a multiple of the common period
+$2h(h+1)$. Averaging \eqref{midcov} over pairs of period cells
+in the square gives
+\[
+ |V_n-d^2/4|\le(48+128n)e^{1-\beta\kappa}.
+\]
+This fixes the starting variance on exponentially growing squares.
+A proof of a jump by this route must still control the loss beyond
+those scales at fixed $\beta$.

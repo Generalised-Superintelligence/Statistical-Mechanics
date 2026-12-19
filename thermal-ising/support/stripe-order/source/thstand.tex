@@ -1,0 +1,74 @@
+\sectionpage{2. A direct dipolar bound}{2 \quad A direct proof for width one}
+On an even square torus with the full periodically summed tail the energy per site is the average of the symbol
+\[
+ f_0(\theta,\phi)-J(\cos\theta+\cos\phi),\qquad
+ f_0=\frac12\sum_{r\ne0}|r|^{-3}\cos(r_1\theta+r_2\phi)
+\]
+against the squared Fourier coefficients of the spins, normalized to total mass one. Use
+\[
+ X=(1+\cos\theta)/2,\quad Y=(1+\cos\phi)/2,\quad
+ w=X+Y-1,\quad u=(1-X)(1-Y)
+\]
+and write $f_0=F(X,Y)$. Set $F_*=F(1,0)=F(0,1)$. Our aim is the pointwise bound
+\begin{equation}
+ F(X,Y)-2Jw-F_*\ge c_0(1+\cos\theta\cos\phi),\quad c_0>0. \label{diag}
+\end{equation}
+
+\subh{Reduction to two edges}
+Let $\Theta_t(k)=\sum_{n\in\Z}e^{-tn^2}\cos(nk)$ and $b_t=\Theta_t(\pi)>0$. By the gamma integral and Jacobi's triple product,
+\begin{align*}
+ f_0&=\frac1{\sqrt\pi}\int_0^\infty t^{1/2}
+       \left(\Theta_t(\theta)\Theta_t(\phi)-1\right)\dd t,\\
+ \Theta_t(\theta)\Theta_t(\phi)&=b_t^2
+       \prod_{j\ge1}\left(1+a_j(X+Y)+a_j^2XY\right),\qquad
+ a_j=\frac{4e^{-(2j-1)t}}{(1-e^{-(2j-1)t})^2}.
+\end{align*}
+At fixed $X+Y$ the product increases with $XY$. Even just the first factor on $1\le t\le2$ gives a strictly positive lower bound on its integrated slope, since the other factors are at least one. At fixed $w\le0$ the least product $XY$ is zero, and at $w\ge0$ it is $w$. Consequently for a fixed $a>0$,
+\[
+ F\ge
+ \begin{cases}
+ F(0,1+w)+aXY,& w\le0,\\
+ F(1,w)+a u,& w\ge0 .
+ \end{cases}
+\]
+The right side of \eqref{diag} is $2c_0(|w|+2\min(XY,u))$. It remains to bound the edge increments from $F_*$ by the required linear terms in $w$.
+
+\subh{The two line interactions}
+On the edges with first coordinate $0$ and $1$ the nonconstant cosine coefficients in $\phi$ are, respectively,
+\[
+ K_n^-=\sum_{r\in\Z}\frac{(-1)^r}{(n^2+r^2)^{3/2}},\qquad
+ K_n^+=\sum_{r\in\Z}\frac{1}{(n^2+r^2)^{3/2}},\quad n\ge1.
+\]
+
+\hd{From the edges to diagonal pairs}
+Poisson summation gives
+\begin{align*}
+ K_n^-&=4\sum_{j\ge0}\int_{(2j+1)\pi}^{\infty}
+      e^{-nt}\sqrt{t^2-(2j+1)^2\pi^2}\,\dd t,\\
+ K_n^+&=2/n^2+4\sum_{j\ge1}\int_{2j\pi}^{\infty}
+      e^{-nt}\sqrt{t^2-(2j\pi)^2}\,\dd t.
+\end{align*}
+The transverse Fourier transform for $v>0$ is $2\int_0^\infty e^{-n^2t-v^2/(4t)}\dd t$. Put $t=ve^z/(2n)$, combine the two signs of $z$, and integrate by parts to get $2\int_v^\infty e^{-nt}\sqrt{t^2-v^2}\dd t$.
+
+On the left edge $1-\cos\phi=-2w$. Using $1-\cos(n\phi)\le n^2(1-\cos\phi)$ gives
+\[
+ F(0,1+w)-F_*\ge2w\sum n^2 K_n^-\ge 2w\cdot.783 .
+\]
+For the last estimate put $t_0=1/23>e^{-\pi}$. Bound each square root by $t$ and sum the geometric series. This gives
+\[
+ \sum n^2K_n^-\le4\left[
+ \frac{(22/7)t_0(1+t_0^2)}{(1-t_0^2)^2(1-t_0)^2}
+ +\frac{t_0}{(1-t_0^2)(1-t_0)}\right]<.783 .
+\]
+On the right edge the contribution of $2/n^2$ to the increment is
+$(\pi-\phi)^2/2=2\arcsin^2\sqrt{w}\ge2w$ for $\phi\in[0,\pi]$, by the Fourier series of a quadratic. The other terms are positive mixtures of geometric kernels. For $0<q<1$,
+\[
+ \sum_{n\ge1}q^n\cos(n\phi)=\frac{q\cos\phi-q^2}{1-2q\cos\phi+q^2}
+\]
+has strictly positive derivative in $\cos\phi$, uniformly for $q$ in a compact subinterval of $(0,1)$. Retaining just $2\pi+1\le t\le2\pi+2$ in the first nonzero mode, with $q=e^{-t}$, yields $F(1,w)-F_*\ge(2+c_1)w$ for $c_1>0$. This proves \eqref{diag} uniformly for the stated exchanges.
+
+\subh{A local test}
+The Fourier average of $1+\cos\theta\cos\phi$ is the sum of the fractions of equal spins on bonds $(1,1)$ and $(1,-1)$. If neither diagonal ever has equal endpoints in a square, the two parity sublattices each alternate along their diagonal edges. Each is connected in that square, so the four choices of initial signs give exactly the four patterns of Theorem 1. Thus every bad window contains a failed bond. Each bond occurs in $(2b)^2$ windows.
+
+For a finite change repeat it in larger and larger even period cells. Interactions between copies tend to zero by absolute summability, giving \eqref{peierls}. This proof of the input to Theorem 1 uses only the calculations on these two pages.
+\par

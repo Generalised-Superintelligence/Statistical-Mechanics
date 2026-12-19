@@ -1,0 +1,38 @@
+\sectionpage{10. The Gibbs states}{10 \quad Removing the restrictions}
+Take $V=V_*$, $h=0$, $u=0$ and squares $D$ increasing to $\Z^2$. Set $N\ge|D|$. The volume cutoff has no effect. For a pair of squares choose the same $N$ large enough for both. The comparison \eqref{pin} and its cylinder version then hold with the same summable majorant $\Psi$, independent of $N$. They prove convergence of all cylinder probabilities to a measure $\mu_q$, independent of the exhausting squares. Translation and point symmetry covariance follow as for the auxiliary limits.
+
+\subh{The original conditional laws}
+In a square, containment of all filled hulls is equivalent to $N_\ell(\calB)\subseteq D$, since each hull lies inside the coordinate rectangle of its support. Use this condition on configurations equal to $q$ off $D$. Fix a finite microscopic set $I$. If $N_{b+\ell}(I)\subseteq D$, changing any spins in $I$ can create bad centers only in $N_b(I)$ and always leaves the configuration allowed. Therefore for every exterior of positive probability the conditional law on $I$ uses \emph{all} spin assignments. By \eqref{split} and \eqref{Z} it is exactly the conditional law of the original Hamiltonian. Absolute summability gives uniform convergence of those conditional probabilities as the exterior interaction range tends to infinity, so they are continuous in the exterior configuration. Passing the conditional identities against cylinder tests to the limit proves the Gibbs property.
+
+\subh{Concentration and purity}
+A site where $s_x\ne q_x$ lies in an outermost filled hull. Summing \eqref{A} using Section 4 proves \eqref{concentrate}, uniformly in $x$. Distinct patterns differ at some site, so the measures are distinct for large $\beta$.
+
+Bound \eqref{cov} passes to the limit. For fixed local $F$ it implies, uniformly over $\|G\|_\infty\le1$ supported outside $N_j(I)$ where $I$ supports $F$,
+\[
+ |\cov_{\mu_q}(F,G)|\le C\|F\|_\infty
+        \sum_{x\in I,\ y\notin N_j(I)}\Psi(x,y)\longrightarrow0.
+\]
+Approximation by exterior cylinder functions gives the same statement for bounded measurable exterior tests. Thus tail events are independent of every cylinder event and have probability zero or one. For completeness, if $\mu_q$ is a nontrivial mixture of two Gibbs measures, the density of each component with respect to $\mu_q$ is bounded. Having the same conditional law on $I$ implies the density equals its conditional expectation given the exterior of $I$. By the reverse martingale theorem it is tail measurable and hence constant. This proves extremality.
+
+\hd{What order means here}
+\subh{A quantitative periodic signal}
+The bound \eqref{cov} yields summable connected correlations. For each wavevector $k$ on the reciprocal $n$-grid and growing square $\Lambda$, write
+\[
+ Y_\Lambda(k)=\frac1{|\Lambda|}\sum_{x\in\Lambda}s_x e^{-ik\cdot x}.
+\]
+The variance $\E|Y_\Lambda-\E Y_\Lambda|^2$ is at most $C e^{-c\beta}/|\Lambda|$ by \eqref{mass}. Its expectation converges to the period Fourier coefficient of the mean profile. By \eqref{concentrate} that coefficient differs from the corresponding coefficient of $q$ by at most $2C e^{-c\beta}$. For the vertical width-$h$ pattern $q_x=(-1)^{\lfloor x_1/h\rfloor}$ the magnitude at $k=(\pi/h,0)$ is
+\[
+ \frac1{2h}\left|\sum_{x=0}^{2h-1}(-1)^{\lfloor x/h\rfloor}e^{-i\pi x/h}\right|
+      =\frac1{h\sin(\pi/(2h))}\ge\frac2\pi .
+\]
+This proves a nonvanishing periodic signal in mean square. For the four phases of Theorem 1 take $h=1$ and interchange axes as needed. The uniform magnetization is zero there also by the exact symmetry consisting of a one-site translation across the stripes followed by spin reversal. Every part of the zero-source construction respects this symmetry when $m=0$ and $B=0$.
+
+\subh{High temperature for the pair model}
+For \eqref{ham} the effect of changing just the spin at displacement $r$ on the one-site conditional probability is at most
+\[
+ a_r=\tanh\!\left(\beta\left||r|^{-p}-J\one_{|r|=1}\right|\right).
+\]
+This follows by maximizing the difference of two logistic probabilities over the common local field. For sufficiently small $\beta$, $\sum_{r\ne0} a_r<1$ by summability. To see uniqueness, in a finite volume couple heat-bath updates with common random sites and uniform random numbers for any two boundary conditions. A stationary coupling exists by finiteness and its marginals are the finite Gibbs distributions. The probability of disagreement at $x$ is bounded by the weighted sum with weights $a_r$ of the disagreements at $x+r$, using one outside. Iterating gives a bound by the summed weights of paths first reaching the exterior. This tends to zero for each fixed $x$ as the volume grows by domination by the geometric series. Averaging over the exteriors of any two infinite Gibbs measures proves uniqueness.
+
+Thus Theorem 1 gives a change of phase with temperature. It specifies neither the transition temperature nor how many intervening phases there are.
+\par

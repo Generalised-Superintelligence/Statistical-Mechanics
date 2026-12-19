@@ -1,0 +1,166 @@
+\sectionpage{11. The next ordinary stripe transition}{11 \quad The ordinary width-two to three tie}
+The first two ordinary boundaries move in opposite directions as well. We state this separately since it uses an additional computer-assisted spectral estimate and a finite integer enumeration.
+
+\tagline{Theorem 5 \quad A pair along a stripe edge.}
+At $p=3$ and $J=s_2=2.1724544953785\ldots$ let $q_w(x,y)=u_w(x)$ for $w=2,3$. Up to horizontal and vertical symmetry, the table gives every nonempty finite flip through the respective cutoff in that background.
+\begin{center}
+\begin{tabular}{@{}clrlc@{}}
+\toprule
+Width & Minimizing flip & Cost & Cutoff & Density\\
+\midrule
+2 & One spin & $5.5265882177\ldots$ & $5.55$ & 1\\
+3 & Vertical pair on an edge & $4.5355264997\ldots$ & $4.55$ & $2/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $E_3$ be the pair cost. The coexistence line satisfies
+\begin{equation}
+ \boxed{\quad J_{\rm coex}(T)=s_2-2T e^{-E_3/T}\big(1+O(e^{-a/T})\big).\quad}
+ \label{s2}
+\end{equation}
+At fixed $J=s_2$, translation-invariant Gibbs measures match width three on every fixed window except with exponentially small probability as $T\downarrow0$.
+
+\subh{Straight runs at a wall}
+To compute these costs for any $w\ge2$, put
+\[
+ L_w^+=\sum_{j\ge1}(-1)^{j+1}K_{jw}^+
+       =\int_0^\infty \frac{e^{-wt}}{1+e^{-wt}}\dd\mu_+(t).
+\]
+Here $\mu_+$ has density $2t+4\sum_{j\ge1}\sqrt{(t^2-4j^2\pi^2)_+}$ by \cite[Sec.~2]{Thermal}. On an edge column, the horizontal single-site sum cancels except at multiples of $w$, as in \eqref{linewall}. The same-column dipolar contribution is now $-4\zeta(3)$. Thus a straight vertical run of $L$ flips has cost $U_w(L)$ given by
+\begin{align*}
+ U_w(1)&=4J-4\zeta(3)+4L_w^+,\\
+ U_w(L+1)-U_w(L)&=4\Big[L_w^+-\sum_{n>L} n^{-3}\Big].
+\end{align*}
+The latter follows by restoring the internal pairs. At width three a singleton on an edge costs $4.6126722406\ldots$. Its neighbor brings the combined cost below either single-site cost, with $E_3=2U_3(1)+4(1-s_2)$.
+
+\hd{Strengthening the axial comparison}
+Use the comparison $f=Q+Z$ of \cite[Secs.~6--8]{D} at $s_2$, with the minimum energy subtracted. Define $\Delta_n(x)=1-\cos(nx)$, $u=\Delta_1(x)\Delta_1(y)/4$ and $\delta_n=K_n^+-2/n^2$. The coefficients $H_n$ of the axial comparison for $n\ge1$ are those of the degree-four cosine interpolant to
+\[
+ (\pi-x)^2/2+\sum_{n\ge1}\delta_n\cos(nx)
+\]
+at $\pi/3,\pi/2,\pi$ with first derivatives at the first two. Constants are immaterial. Write $R(x)$ for this function minus its interpolant. Set $H_n=0$ for $n>4$ and
+\[
+ \calT_3=\{(1,3),(2,2),(3,1)\},\qquad
+ \calT_4=\{(2,4),(2,2),(4,2)\}.
+\]
+We use the following sharper estimates.
+\[
+ v_2=H_2-H_3-2H_4>.1981,\quad H_3>.0902,\quad H_4>.0303,
+ \qquad Z\ge1.8u .
+\]
+We give the certificate for the last bound since the earlier positivity result alone would give no suitable finite search size.
+
+\subh{Cancel the cusp first}
+Take $0\le y\le x\le\pi$. By the mixed-kernel estimate in \cite[Secs.~11--12]{D},
+\begin{align*}
+ Z-1.8u\ &\ge R(x)+R(y)-R(0)+\pi\big(x+y-\sqrt{x^2+y^2}\big)\\
+ &\hspace{9pt}-.022x^2y^2-\sum_{n=3}^4 H_n
+   \sum_{(i,j)\in\calT_n}\Delta_i(x)\Delta_j(y)-1.8u .
+\end{align*}
+Here $R(0)>1.07$ and $\sum_{n\ge1}(\delta_n-H_n)_+n^2<.0001$. For $x\le1/5$ expand both remainders. Use $\Delta_n(t)\le n^2t^2/2$, keep the constant $R(0)$ once and bound the net linear loss by $\pi\sqrt2/5$. The bound is positive, as checked by the script.
+
+For $x\ge1/5$ the right side is $R(x)+y^2 B(x,y)$, with $D_j(y)=\tfrac12j^2(\sin(jy/2)/(jy/2))^2$ extended by continuity and
+\begin{align*}
+ B={}&\tfrac12+\sum_{n\ge1}(H_n-\delta_n)D_n(y)
+       -\sum_{n=3}^4 H_n \sum_{(i,j)\in\calT_n}\Delta_i(x) D_j(y)\\
+ &-\frac{\pi}{x+\sqrt{x^2+y^2}}-.022x^2-.45\Delta_1(x)D_1(y).
+\end{align*}
+
+\hd{The residual and the triangle counts}
+\subh{A finite interval check}
+The script \code{check\_s2\_residual.py} uses Arb at 40 decimal digits. The positive images $\delta_n$ and their tails through two derivatives use \code{check\_first\_stripe.py}, specifically the Poisson series through 14 images with the remaining square roots bounded by $t$. For $n\ge25$ use the geometric majorant on $n^j\delta_n$ with ratio $e^{-2\pi}(26/25)^j$, $j\le2$. For $R(x)$ take the maximum of zero, the direct axial lower estimate and a lower bound from the Hermite formula of \cite[Sec.~6]{D},
+\[
+ (1+\cos(2x))(1+\cos(3x))
+ \int_{.01}^{4}\frac{t\sinh t}
+ {(1+\cosh(2t))(1+\cosh(3t))(1+\cosh t)}\dd t.
+\]
+This keeps just $\dd\mu_+\ge2t\dd t$ and uses $\cos x\ge-1$. Take lower interval values on panels of length $.01$ in this integral.
+
+Bisect the longer side of the rectangle $[1/5,\pi]\times[0,\pi]$, ignoring cells entirely above the diagonal. On each cell with upper $y$ endpoint $Y$, certify either $B>0$ or $\inf R+Y^2\inf B>0$, using interval lower bounds. The script passes on $68\,254$ terminal cells plus the small corner. This proves the claimed residual estimate, including the axis.
+
+\subh{Local terms}
+Write $D=\sum|\nabla_x\nabla_y(q_w\one_F)|^2$. Let $I$ count axial triples of consecutive sites with the middle spin opposite to both endpoints, in both axes. Let $M_n$ count monochromatic triples with offsets
+\[
+ (0,0),\ (a_n a,nb),\ (na,a_n b),\qquad a,b=\pm1,\qquad a_3=1,\quad a_4=2 .
+\]
+The axial term of \cite[Sec.~7]{D} gives $4I$ before weighting. The other terms give $M_n$ by the four-reflection identity used in Section 9, now without division by eight. Summing $u$ gives $D/4$. Periodic repetition and the preceding estimates therefore give
+\begin{equation}
+ E_{q_w}(F)\ge .45D+.7924 I+.0902M_3+.0303 M_4 . \label{score2}
+\end{equation}
+All tests vanish in either perfect background. We next bound these counts for nonempty changes.
+
+\hd{Why only a few shapes remain}
+We first show $M_3\ge4$ in either phase. Fix $a,b$. For a changed site $p=(x,y)$ use the appropriate vertex of the triple so that both other background spins are opposite to the one at $p$.
+
+\subh{Width three}
+If the neighbor at horizontal offset $a$ has opposite sign take $p$ as the initial vertex. Otherwise the neighbor at offset $-2a$ has opposite sign by antiperiodicity at distance three, and take $p$ as the final vertex. Maximize $by-ax/3$ over changed sites and fix any represented residue of $x$ modulo three among the maximizers. This fixes the vertex choice. In either case one companion has larger functional and the other ties in the same residue. For the initial vertex choose the largest $ax$ in that residue among maximizers and for the final vertex the smallest. This ensures the tied companion is unchanged too.
+
+\subh{Width two}
+When the neighbor at offset $-a$ has opposite sign use the middle vertex $(a,3b)$, and otherwise use the final vertex $(3a,b)$. Both companions have the opposite sign because a shift by two reverses the signs and a shift by four preserves them. Maximize $-ax-by$ over changed sites, fixing a represented parity among the maximizers. One companion has strictly larger functional, the other ties at the same parity. Take the largest $ax$ in that class for the middle vertex or the smallest for the final one. Again both are unchanged. For $M_4$ take a changed site with least $by$ at the middle vertex. Its companions are unchanged and have horizontal offsets $\pm2$. Thus also $M_4\ge4$ at width two.
+
+\subh{Box reduction}
+By \eqref{score2} we can exclude $D\ge12$ at width two and $D\ge10$ at width three. As before $D$ is even, and $D=4$ means a constant-sign rectangle. For these rectangles the local score has lower bounds $3.728$ and $2.5216$ respectively, by the finite check below. That check needs only one horizontal stripe and at most four identical rows for rectangles. With $D\ge6$ the score exceeds half the respective cutoff using $M_3\ge4$. Thus a split across four consecutive empty rows or columns is impossible since the counts then add.
+
+There are at most four plateaux in each direction for width two, or three for width three, by the transition count of Section 9. A nonempty column plateau has length at most $w$ and an internal empty plateau at most three. At width two at most one plateau can be empty in four, since the first and last are occupied and empties cannot be adjacent. Thus nine columns suffice in both cases.
+
+\hd{The finite certificate and the remaining lengths}
+Compress repeated rows to at most four. Only stencils in five identical rows can be lost, and all scores are nonnegative. This bounds height by sixteen for width two and twelve for width three.
+
+The checker \code{check\_s2\_shapes.cpp} starts and ends with four zero rows and uses origins $0,\ldots,w-1$. As in Section 9 it appends every row through the stated height, pruning by the score multiplied by $10^6$ and the telescoping reserve for $D$. On appending a row count its horizontal triples, vertical triples ending there, and triangles on the last four and five rows respectively. Use the maxima of the accumulated triangle counts and their proven minima. Require the first occupied column at zero and no four-column gap. This also proves the stated rectangle score floors since partial scores over the cutoff need no further check. The only possible survivors with $D\ge6$ are these.
+\begin{itemize}
+\item At width two, origin zero, the rows are $(3,3,12,12)$ or the reversal. The cost exceeds $8.15$ by direct pair summation.
+\item At width three, origin two, there are $L$ rows of mask one followed by $K$ rows of mask two, or the reversal. The surviving compressed lengths are $(2,2),(2,3),(2,4),(3,2),(3,3),(4,2)$. Each four can stand for arbitrarily many rows. These are adjacent edge columns with opposite signs and consecutive disjoint vertical intervals.
+\end{itemize}
+For the second family, extending the $L$ run at its far end costs at least
+\[
+ 4\left(L_3^+-2\sum_{n>L}n^{-3}\right)>0,\qquad L\ge2.
+\]
+The first tail occurs in the same-column formula and the second bounds all opposite-sign contributions, whose vertical distances start at $L+1$. The other run is symmetric. At $L=K=2$ the cost exceeds $6.81$.
+
+Finally test each constant-sign rectangle of horizontal length $1,\ldots,w$ in every allowed position inside a band. For fixed horizontal interval, the cost increment for an extra row is strictly increasing from height one onward. Its difference adds only positive interactions at vertical separation at least two. Stop after the first positive increment. The checker \code{check\_edge\_runs.py} uses the single-site sums and pair additions with interval enclosures. Only the changes in the table survive.
+
+Apply \eqref{count} at cutoff $E_3$ with $d=-2/3$ and $\dv=1/3$. This gives \eqref{s2} and the lemma of Section 9 gives fixed-exchange selection. \hfill$\square$
+
+\subh{An independent proof of the two cutoffs}
+The proof in Lean (\code{SecondSelection.theorem\_five}) uses a different spectral estimate and enumeration. Write $X(t)=1-\cos t$. On $X(x)+X(y)\le5/4$ choose $z$ with $X(z)=X(x)+X(y)$ and put $t=5/4-X(z)$. For the dipolar symbol $\mathcal D$ in the energy per site, comparison of the Jacobi products at fixed $X(x)+X(y)$ gives
+\[
+ \mathcal D(x,y)-\mathcal D(z,0)
+ \ge X(x)X(y)\,(391+221t+134t^2+82t^3+46t^4)/1000 .
+\]
+In \code{AngularQuadrature.edge} the five coefficients are rounded down after integration over 719 intervals of a single variable. Combining this estimate with the axial remainder and the bounds on the complementary region gives $Z\ge1.8u$ in \code{SecondSymbol.full}.
+
+Use the weaker local bound $.45D+.78I+.088M_3+.03M_4$. The top and bottom rows give extra tests. At width two, ten nonzero mixed differences and one isolated spin already cost at least $4.5+.78+2(.148)>5.55$. If there is no isolated spin, each exposed row contains at least two flips that also occur one row inward. These supply eight contributions of $.148$. At width three a single exposed test adds $.06$ to $4.5$. Thus fewer than ten mixed differences can be nonzero in either case.
+
+Each transition between successive rows accounts for at least two such differences. Counting entry and exit leaves at most three runs of identical rows. Shorten each to four rows if necessary. Every retained five-row window embeds in the original array in strictly increasing order of its starting row. This gives $4^3$ length triples per starting residue. Read the columns as three-bit words. Four blank columns reset the local tests, and the search proves that each nonempty part costs more than half the cutoff. The proof therefore needs no width bound.
+
+Besides single columns, the search leaves only rectangles of width two and height at most three, two offset squares, and two vertically disjoint runs in neighboring columns. For the last case write $B_0=1.11$ and $B_n=1/(2n)$ for $n\ge1$. At vertical distance at least $n+1$ the interaction is at most $B_n-2B_{n+1}+B_{n+2}$. Summing twice from the nearest ends bounds the total interaction by $B_0$, for any lengths. Thus the cost exceeds $2(4.534)-4(1.11)>4.55$. Direct pair sums exclude the two remaining shapes at width two.
+
+\hd{Candidate energies for the wider stripes}
+The following comparison concerns only flips forming a straight interval parallel to the stripes, in a single column. It also explains why restricting the maximum length of a defect to any fixed constant would be hazardous in the large-width problem.
+
+\subh{The best column and length}
+At $J=s_h$, $h\ge2$, consider $w=h,h+1$. An interior column has larger single-site cost than an edge column. The internal pair contribution is the same in either case. To see this comparison, put $0\le j<w$, $0<\xi<1$ and
+\[
+ S_j(\xi)=\sum_{n\ge1}\xi^n[u_w(j+n)+u_w(j-n)].
+\]
+Summing the geometric series in bands gives
+\[
+ S_j-S_0=\frac{2\xi(1-\xi^j)(1-\xi^{w-1-j})}{(1-\xi)(1+\xi^w)}
+ \le \frac{2\xi}{1-\xi}.
+\]
+The exchange increment on an interior site is $4J$, while the dipolar decrease is at most $4\sum_{n\ge1}K_n^+$. The checker above proves $s_5>\sum K_n^+$ and tests all interior columns directly at $s_2,\ldots,s_5$. Use monotonicity of the crossings thereafter.
+
+The optimal length is the first $L\ge1$ with $L_w^+\ge\sum_{n>L}n^{-3}$, allowing also $L+1$ in case of equality. Summing the increments gives
+\[
+ U_w(L)=4J-4\zeta(2)+4L L_w^+
+             +4\sum_{n\ge L}(n^{-2}-Ln^{-3}).
+\]
+At every fixed $L$ the cost decreases strictly with $w$ by the integral for $L_w^+$. Hence at a common exchange the best straight run favors the wider phase.
+
+\subh{Length and energy scales}
+The zero mode $2/n^2$ gives $L_w^+=\pi^2/(6w^2)+O(e^{-2\pi w})$ including the small image correction. The length test gives $L=\sqrt3\, w/\pi+O(1)$. The last sum is $1/(2L)+O(L^{-3})$ by the integral rule with endpoint correction. Substitution gives
+\[
+ \min_L U_w(L)=4J-4\zeta(2)+\frac{4\pi}{\sqrt3\, w}+O(w^{-3}).
+\]
+Thus the energy difference for this family is $4\pi/(\sqrt3\, h^2)+O(h^{-3})$. Section 12 rules out all other shapes through the higher of these two energies at every $h\ge3$.
+\par

@@ -1,0 +1,30 @@
+\sectionpage{E. Anisotropic and diagonal exchange}{E \quad Anisotropic and diagonal exchange}
+Keep the dipolar tail unchanged. Replace the nearest-neighbour correction by $-(t+g)$ horizontally and $-(t-g)$ vertically, with $g\ge0$ after exchanging axes if necessary. Add $K_+$ and $K_-$ on the diagonals $(1,1)$ and $(1,-1)$, respectively, counting each unordered bond once. Define
+\[
+ S=K_++K_-,\qquad \eta=g+S,\qquad U=t+\eta,\qquad V=t-\eta.
+\]
+Suppose $\eta>-0.002$ and $g+\min(K_+,K_-)>-0.001$. This includes arbitrary nonnegative diagonal additions and arbitrary axial corrections. At zero field the following table gives all minimizing translation orbits, allowing mixtures of their uniform laws.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Range & Representative & Width selection in Theorem 1\\
+\midrule
+$U<\Jst$ & $u_h(x)(-1)^y$ & Checkerboard at $J=U$\\
+$U\ge\Jst,\ V\le s_1$ & $(-1)^y$ & Width one\\
+$V\ge s_1$ & $u_h(y)$ & Ordinary stripe at $J=V$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Include both widths at ties and both orientations if $g=0$. For example with equal additional diagonal couplings $K\ge0$ and $g=0$, every checkerboard crossing shifts by $-2K$ and every ordinary crossing by $+2K$. The width-one interval lengthens by $4K$.
+
+\subh{Two decompositions on one square}
+For spins $a,b,c,d$ in row order set $X=(ab+cd)/2$, $Y=(ac+bd)/2$, $P=a+b+c+d$, $Z=a-b-c+d$, $R=ad-bc$ and $q=(K_+-K_-)/2$. Write $E$ for the new stationary energy per site. Direct expansion gives
+\begin{align*}
+ E+S+2g&= e_{U,0}+\E[S P^2/4+qR+2g(1+Y)]\\
+       &= e_{V,0}+\E[S Z^2/4+qR+2g(1-X)] .
+\end{align*}
+Use the first line for $U\le\Jst$ and the second for $V\ge s_1$. Appendix D supplies a further $\varepsilon_0$ times the relevant square, $P^2$ or $Z^2$. If it is four, the total local charge is at least $4\varepsilon_0+2(g+\min K_\pm)>0$ since $X=Y=0$ and $R=\pm2$. If it is sixteen, the charge is $16\varepsilon_0+4\eta>0$. If zero, $R=0$ and the remaining charge is nonnegative.
+
+The listed orbits attain equality. Conversely equality forces the relevant square to vanish, with $Y=-1$ on the first branch or $X=1$ on the second when $g>0$. The isotropic classification now applies. At fixed $g,K_\pm$, the middle interval in $t$ has length $s_1-\Jst+2\eta>0$. Width one minimizes at both endpoints. Affinity fills the interval and enforces the intersection of the endpoint equality sets in its interior. \hfill$\square$
+\par

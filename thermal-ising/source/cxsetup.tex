@@ -1,0 +1,57 @@
+\sectionpage{2. Restricted partition functions}{2 \quad A common energy at the tie}
+We use the construction in \cite[Secs.~3--4]{Thermal} for the union of the two families. Those sections require common ground mean, here zero, and the finite-change inequality. Their constructions do not require transitivity on the union. A patch of any one pattern replaces a large square of any other with a boundary error $o(|\Lambda|)$ by summability. Applying \eqref{input} both ways also shows that their energy densities agree.
+
+\subh{A local variable for the exchange}
+Choose a common square period $n$. Average the translates of $B_x$ over a period square and then over the square symmetries about $x$. Write the result as $\bar B_x$ and put
+\[
+ g_x(s)=\frac{\bar B_x(s)-b_0}{\dv},\qquad z=\beta(J-J_0)\dv .
+\]
+Enlarge the test radius to contain both the stencil of $g$
+and the filter in \cite[Sec.~3]{Thermal}. If all original
+windows centered in an enlarged square are good, their labels
+agree by overlap and the enlarged window is good as well.
+Each enlarged bad center is therefore within a fixed distance
+of an original bad center. The bound \eqref{input} persists
+after decreasing $\kappa$ by a fixed factor.
+Then $g_x=i$ at every good site with label in $\calP_i$, and
+$|g_x|\le G_0$ everywhere for a fixed $G_0$.
+For a finite change, the sum of differences of $\bar B_x$
+equals the change of the full nearest-neighbor pair sum.
+The term $+z\sum g_x$ in the exponent is therefore exactly
+the exchange shift up to a configuration-independent constant.
+
+\subh{Weak interactions between defects}
+For clarity we record which parts of the construction are used. A real finite symmetric convolution $A_n$ of mass one kills all nonzero reciprocal $n$-grid modes. Its symbol is
+\[
+ 2-\cos(nk_1)-\cos(nk_2)+
+ \prod_{j=1}^2\left|n^{-1}\sum_{l=0}^{n-1}e^{ilk_j}\right|^2 .
+\]
+The field $X=A_ns$ vanishes at every good center, and $|X|\le M$ for a fixed $M$. The exact energy difference at $J_0$ is
+\begin{equation}
+ E_0(s\mid q)+\tfrac12\sum_{x,y}V_*(x-y)X_xX_y . \label{decomp}
+\end{equation}
+Here $E_0$ is the difference for a finite-range Hamiltonian. Its cost is at least $(15\kappa/16)|\calB(s)|$. The symmetric tail $V_*$ is supported beyond a sufficiently large fixed $R_0$ and obeys $M^2\|V_*\|_1\le\kappa/16$, $|V_*(r)|\le C(1+|r|)^{-p}$. The split respects translations, lattice rotations, reflections and global reversal of all spins.
+
+\hd{Filled hulls and an area cutoff}
+The supports $S$ are eight-connected components of a fixed thickening of the bad centers, wider than the test windows and the finite core. Fill in all bounded four-neighbor components of the complement to obtain $F_\gamma$. A contour $\gamma$ records its support, the spins there and the adjacent pattern labels. The following facts are proved in \cite[Sec.~4]{Thermal}.
+\begin{itemize}
+ \item Configurations and matching families of nested contours correspond bijectively. Distinct outermost hulls are separated by at least two in maximum distance. Outside them the pattern is $q$.
+ \item The local energy is the sum of the isolated contour energies. The bad centers on $S$ number at least $|S|/A_0$ for a fixed $A_0$. Every hull has area at most $(1+|S|)^2$, and the number with size $|S|=j$ covering any site is at most $C^j$.
+ \item The available regions $D_i$ in the holes are the holes minus the one-cell neighborhood of $S$. They satisfy $\sum_i P(D_i)\le C_0 |S|$ and $|F_\gamma\setminus\bigcup_iD_i|\le C_0 |S|$, enlarging $C_0$ if necessary. Here $P$ counts nearest-neighbor boundary edges.
+\end{itemize}
+
+\subh{The ensemble}
+Let $W_R$ be $V_*$ on $R<|r|\le2R$ and zero elsewhere, $R=2^jR_0$ for $j\ge0$. Let $V$ include all preceding shells and a fraction $t\in[0,1]$ of the current one. Include $0$ and $V_*$ as limits. On any finite $D$ take
+\[
+ h_x=\sum_{y\notin D}V(x-y)b_y^{\rm ext},\qquad |b_y^{\rm ext}|\le M .
+\]
+For $N\ge0$ allow only families with \emph{each entire hull} contained in $D$ and of area at most $N$. Take an auxiliary penalty $u\ge0$, and set
+\begin{equation}
+ Z_{q,N}(D,h)=\sum_s\exp\left\{-\beta E_0(s\mid q)-u|\calB(s)|
+  -\tfrac\beta2 X^{\mathsf T}V X-\beta h^{\mathsf T}X+z\sum_{x\in D}g_x(s)\right\}.
+ \label{partition}
+\end{equation}
+The matrix and vector indices range over $D$. The other parameters are implicit. The reference has weight $e^{zi|D|}$ when $q\in\calP_i$.
+
+The sum involving $g$ in a decorated outer hull is local, with its absolute labels fixed. Away from all such hulls $g=i$. At every seam, windows required to evaluate $g$ agree with the corresponding isolated or exterior filling by the collar property. Thus the excess $g-i$ travels with the entire decorated hull when exchanging two copies with the same exterior $q$.
+\par

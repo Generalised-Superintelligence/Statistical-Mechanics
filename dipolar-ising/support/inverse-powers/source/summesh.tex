@@ -1,0 +1,52 @@
+\sectionpage{17. Triangles at unbounded width}{17 \quad One estimate for infinitely many widths}
+For a fixed group let $V$ use $t_0$ and set
+\[
+ K_p(u)=\int_0^{20}w_p(z)\frac{\sinh(uz)}{2z V(z)}\dd z,\quad 0\le u\le1.
+\]
+This increasing convex function is bounded above by its chords on a $1/512$ mesh with the upper nodal bounds of Section 16. For widths $2$ through $127$ evaluate the actual lengths of the three pairs. In \eqref{wtri} bound the restricted mass at $n=2m-j$ by $K_p(j/m)/m$.
+
+\subh{All $h\ge128$}
+By convexity,
+\[
+ K_p(j/m)/m\le\int_{(j-1/2)/m}^{(j+1/2)/m}K_p(u)\dd u .
+\]
+These intervals are disjoint up to endpoints and lie in $[0,1]$. On each interval the actual scaled lengths $a_n/m,b_n/m,n/m$ differ from
+\[
+ 1-7u/10,\qquad1-3u/10,\qquad 2-u
+\]
+by at most $(17/20,13/20,1/2)/m$, respectively. At the center $u=j/m$, the difference for the middle length multiplied by $m$ is $3j/10-1/2-\lfloor(3j-1)/10\rfloor$, between $-2/5$ and $1/2$. The first difference is its negative, giving the stated radii after including the half interval.
+
+Split $[0,1]$ independently into $512$ panels and bound the mass of each by the trapezoid of the upper nodal estimates. Use the three nominal lengths at the panel midpoint, with radii
+\[
+ (\delta_1,\delta_2,\delta_3)=
+ (17/20,13/20,1/2)/128.5+(7/10,3/10,1)/1024 .
+\]
+For a nominal length $v$ and its radius $\delta$, use the Taylor upper bounds
+\begin{align*}
+ \Delta_{v'}(x)&\le\min(2,\Delta_v(x)+x|\sin(vx)|\delta+x^2\delta^2/2),\\
+ G_{v'}(y)&\le\min(2,G_v(y)+|\sin(vy)/y|\delta+\delta^2/2)
+\end{align*}
+whenever $|v'-v|\le\delta$ and $0\le v'\le2$. The second uses the continuous value at zero. Combine the three pairs with their respective lengths. This bounds the integrand for every original interval intersecting the panel, so its mass is counted only once. For the far bracket replace the first factors by two.
+
+At each node take the largest upper bound over the corresponding integer widths and, in the last group, this single integral comparison. Derivative bounds below are applied to each original smooth function, so differentiability of a maximum is unnecessary.
+
+\hd{Certifying full cells}
+At each power endpoint take the comparison integrals after the group substitutions, using the attenuation of Section 16 in positive terms. Denote these functions by $L_*,\circA_*,\bb_*$, with $U(x)$ in $L_*$ still at the actual $\tau$. Its nodal lower bound uses the minimum of $(\cos x+\cos(\tau x))^2$ over the group interval, since $\tau x\le1.6$ and $\cos(\tau x)$ is monotone. Use the actual scaled sides in the triangle sum before majorizing the nodal values.
+
+Let $l>0$ be the left endpoint of an $x$-cell. Write $J(l)$ for the upper comparison integral in $L_*(l)$ without $U(l)$ and without attenuation. Let $A_0$ be the same type of upper comparison for $\circA_*(0)$ and $K_*$ the mass bound of Section 17. Then throughout the cell
+\begin{align*}
+ |L_*''|&\le(5+13/l+24/l^2)J(l),\\
+ |\partial_{xx}\bb_*|+|\partial_{yy}\bb_*|
+   &\le3A_0+8K_*+2c+26\Dp(l,0)/l^2.
+\end{align*}
+For the first use $|U|\le4$, $|U'|\le3.2$, $|U''|\le4.16$ and first and second relative derivative bounds $2/l,6/l^2$ for $(z^2+x^2)^{-1}$. For the second use Section 16 and
+$G_b(y)=b^2\int_0^1(1-r)\cos(rby)\dd r$. Thus $|G_b''|\le b^4/12$. For the three pairs, the $x$ curvature costs at most $(4+1+4)/2$ times their common weight and the $y$ curvature at most $(16+1+1)/6$. For the rational product in $\Dp$, both denominators give relative first derivatives at most $2/l$ and second derivatives of their reciprocals at most $6/l^2$ in relative value. Only the second factor depends on $y$. This gives $20/l^2$ and $6/l^2$ respectively, with $\Dp(l,0)$ the largest integral.
+
+\subh{A common alternative for two exponent endpoints}
+Divide each curvature bound by $8\cdot48^2$ to get errors $e_L,e_B$. Interpolation in each variable in turn yields these same bilinear error bounds. At all four vertices and \emph{both} power endpoints take the score
+\[
+ \max\left(\min[\bb_*-e_B],\
+   \min[L_*-e_L+Y^2(\bb_*-e_B)]\right),
+\]
+where each minimum covers all eight inputs. A positive score proves one common alternative throughout the cell, including all intermediate powers. For the far bracket at fixed $X$, use just the $y$ interpolation, omitting $2c$ and replacing $l$ by $X$. The tests include all closed cells meeting $y\le x$, with bounds on the entire cell.
+\par

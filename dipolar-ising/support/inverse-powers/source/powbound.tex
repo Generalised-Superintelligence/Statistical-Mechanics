@@ -1,0 +1,22 @@
+\sectionpage{15. Regions and width groups}{15 \quad The finite comparisons}
+Set $a_0=3/8$, $b_0=7/2$, $c=m^{p-6}E(p)$. From left to right on the six consecutive half-unit intervals of $[3,6]$, take $X$ equal to
+\[
+ 8,\quad6,\quad 11/2,\quad5,\quad5,\quad9/2 .
+\]
+Each interval is closed. For $x\ge X$ and $y\le b_0$, monotonicity allows $M(x,y)$ to be replaced by $M(X,y)$. Replace every $\Delta$ factor of $T_0$ by two, calling the result $T_0^{\max}(y)$. The result is \eqref{comparison} with the same $d(x)$ and the bracket evaluated at $X,y$ with $T_0^{\max}$. This region is empty for $h=2$ and $X=8$.
+
+\subh{Four tests}
+We state bounds rounded down from Section 18. All remain true if the factor $c$ is increased by $10^{-7}$ and the small-region estimate uses only nonnegativity of the mixed term.
+\begin{enumerate}
+ \item For $x\le a_0$, both axial terms are at least $L(a_0)$ by monotonicity of its factors up to $a_0$. The scaled triangle loss is at most $(9/4)a_0^4K$ by $\Delta_i(v)\le i^2v^2/2$. Verify $2L(a_0)-d(0)-(9/4)a_0^4K>.24$.
+ \item For $y\ge b_0$, keep the mixed term at $(b_0,b_0)$. The identity $|1+e^{iat}+e^{-ibt}|^2\ge0$ gives $\Delta_a+\Delta_b+\Delta_{a+b}\le9/2$ at a common argument. Hence the scaled loss is at most $9K$. Verify $I(b_0,b_0)-cb_0^4-d(0)-9K>.33$.
+ \item For $a_0\le x\le X$, $0\le y\le\min(x,b_0)$, split into rectangles of side $1/48$. For each rectangle let $Y$ be its upper $y$ endpoint. Verify throughout the rectangle either
+ \[
+ \bb>.003\qquad\text{or}\qquad L(x)+Y^2\bb>.003 .
+ \]
+ \item For $x\ge X$, $0\le y\le b_0$, verify that the modified bracket exceeds $.011$.
+\end{enumerate}
+
+\subh{How five width groups suffice}
+Use $\{2\},\{3\},\{4\},[5,8],[9,\infty)$. Within a group let $t_0\le\tau\le t_1$ be the endpoint bounds, using zero for the last lower endpoint. Increase $c$ to its value at the least width. For lower bounds on $L,\circA$ use $V$ at $t_1$ in the denominator. For upper bounds on $d(0),T_0,K_0$ use $V$ at $t_0$. Bound the numerator $4z^2 C_z(0)$ by $4(1+z^2t_1^2/3)$. In $F$ take both $B$ terms at $t_0$ and the subtraction at $t_1$, justified below.
+\par

@@ -1,0 +1,69 @@
+\section{Scope and numerical checks}
+
+Theorem~\ref{a:both} applies to a single scalar occupation projection at
+zero temperature. The derivation uses the fixed-parameter single-interval
+sine determinant of \cite{Charlier} and a separate estimate for small
+eigenvalues. Equation~\eqref{a:power} controls the interaction between two marked sets. Its hypotheses permit the conditioning set to touch either
+marked set, and its power remainder is needed for summation over the
+window scales. Sections~\ref{sec:area-boxes} and \ref{area-calibration}
+then identify the absolute coefficient using translated windows and the
+slab trace per unit area. The Lipschitz extension requires the averaged
+tangent estimate of Section~\ref{a:roughsec}.
+
+Exact one-dimensional formulas for a massless Dirac ground state appear
+in \cite{FPS}. The comparisons below fix the normalization against the
+known radial formulas in \cite{SLMS} and against a tensor-product
+calculation for aligned boxes.
+
+\subsection{Two exact comparisons}
+For two unit balls the chords are both $2a$ and $\mathcal D=1/\Gamma(d)$, where the denominator denotes the gamma function. Indeed at fixed spatial normal the integral of $a$ is twice the volume of the unit $(d-1)$-ball. Under the probability measure proportional to $a\,\ds_x\,\ds_p$, the variable $a^2$ has beta law with parameters $1,(d-1)/2$ by spherical coordinates. The area constant in \eqref{a:convex} is therefore
+\[
+ \frac{1}{\Gamma(d)}
+ \left[c_\alpha+b_\alpha\left(2\log2-\tfrac32
+   \big(\gamma_{\rm E}+\psi((d+1)/2)\big)\right)\right],
+\]
+where $\psi$ is the digamma function. This agrees with the spherical case in \cite{SLMS}. In $d=2$ the weighted mean of $\log a$ is $\log 2-1$ and the constant becomes $c_\alpha+b_\alpha(5\log2-3)$. At von Neumann order the expansion is $S_1(LA)/L=\tfrac13\log L+0.65026\ldots+o(1)$.
+
+For parallel rectangular boxes let the spatial and momentum side lengths be $u_j,m_j$ and set $V_j=L u_jm_j$. Their compression is a tensor product. Independently of the high-dimensional proof, its entropy equals
+\[
+ \sum_{j=1}^d E_\alpha(V_j)\prod_{i\ne j}\frac{V_i}{2\pi}
+        +O(L^{d-2}\log^2 L).
+\]
+To see this for two factors put $h=h_\alpha$. For small enough $\lambda>0$, $h$ is $2\lambda$-H\"older. The function $h(xy)-x h(y)-y h(x)$ vanishes on all four sides of the unit square. Bounding it by its distances to each pair of opposite sides raised to $2\lambda$, then using the geometric mean, gives a bound $C[x(1-x)y(1-y)]^\lambda$. For a one-dimensional factor the sum of $[x(1-x)]^\lambda$ over eigenvalues is $O(\log L)$ by Appendix~\ref{a:one}. The sum of $x^\lambda$ is $O(L)$ by \eqref{area-cal-unit}. For a product of $k$ such factors use $1-\prod x_j\le\sum(1-x_j)$ and subadditivity of the $\lambda$ power to bound the first sum by $O(L^{k-1}\log L)$. Induction gives the displayed estimate since the trace of the $j$th factor is $V_j/(2\pi)$. Substitution of \eqref{area-cal-oned} agrees with \eqref{a:convex} through area order. Only parallel face pairs contribute.
+
+\subsection{Numerical checks without fitting}
+In the table $d=2$ and the reported quantity is $S_\alpha(LA)/L-b_\alpha\mathcal D\log L$. The slopes and constants were evaluated without fitting any spectral data. The finite-size observations test normalization and geometry. They do not certify the remainder.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr r r@{}}
+\toprule
+Geometry & $\alpha$ & $L$ & Predicted limit & Observed & Difference\\
+\midrule
+Unit disks & 1 & 16   & 0.650263 & 0.652817 & $+0.002554$\\
+           & 1 & 128  & 0.650263 & 0.650788 & $+0.000525$\\
+           & 1 & 1536 & 0.650263 & 0.650357 & $+0.000094$\\
+           & 2 & 1536 & 0.520483 & 0.520452 & $-0.000030$\\
+Rotated ellipses & 1 & 4 & 0.613992 & 0.621428 & $+0.007436$\\
+                 & 1 & 16 & 0.613992 & 0.616558 & $+0.002566$\\
+Annuli & 1 & 128 & 0.985482 & 0.986984 & $+0.001502$\\
+       & 1 & 512 & 0.985482 & 0.986094 & $+0.000612$\\
+       & 2 & 512 & 0.816862 & 0.816609 & $-0.000253$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The ellipse semiaxes and rotations in radians are $(1.35,0.72,0.41)$ and $(1.19,0.78,-0.57)$ in space and momentum respectively. The corresponding annular radii are $(0.41,1.12)$ and $(0.31,1.24)$. Circular spectra use angular momentum decomposition and radial quadrature checked against the finite Hankel transform. The ellipses use direct continuum kernel quadrature. At the largest disk and annulus sizes quadrature refinement changed $S_1/L$ by less than $8\times10^{-11}$ in each case. A separate kernel integration at $L=65{,}536$ gave a normalized variance residual of about $-7.0\times10^{-11}$ for the annuli. These are floating-point comparisons.
+
+A separate test probes \eqref{a:power} directly. Put three consecutive unit squares $X,Z,Y$ side by side, with a unit Fermi disk. Passing from oriented lines to pairs of points and integrating the transverse coordinate gives the same predicted $J_{h_1}/L$ limit for a filled or empty middle square,
+\[
+ -\frac{1}{6\pi}\int_1^3(1-|r-2|)\frac{2(\sqrt{r^2+1}-r)}{r^2}\,\dd r
+     = -0.00812884\ldots .
+\]
+The two observed values at $L=64$ were $-0.00817012$ and $-0.00816577$, respectively. At $L=8$ they were $-0.00839954$ and $-0.00905799$. The cancellation on the conditioning set is an asymptotic statement for entropy. It holds exactly for the variance by its quadratic trace identity.
+
+\paragraph{A polygon check.}
+For two unit squares at relative angle $\theta\in[0,\pi/4]$, put $u=\cos\theta$, $v=\sin\theta$, $w=1/u$. In the relevant directions the overlap loss equals $(u+v)t-uvt^2$ up to $w$ and one afterwards. This gives $T=(u+v)\log w-uvw+1/w$. Thus the predicted von Neumann coefficient is
+\[
+ \frac{(u+v)c_1+b_1[2T-2(u+v)+u\log u+v\log v]}{\pi}.
+\]
+It changes from $0.157569$ at zero to $-0.025265$ at $\pi/4$. At $\pi/4$ direct continuum spectra give $0.011928$ at $L=8$ and $-0.019643$ at $L=96$ after the predicted logarithm is removed. The two ordinary squares have finite coefficients at every angle. Corollary~\ref{a:rotate} uses a different spatial region with infinitely many scales. These finite square tests do not probe the exceptional geometry.

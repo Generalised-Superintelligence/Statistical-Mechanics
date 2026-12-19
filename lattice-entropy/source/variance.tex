@@ -1,0 +1,588 @@
+\appendix
+\section{A direct argument for the variance of a convex sample}\label{ap:pair}
+
+For the variance one can obtain two terms without imposing regularity
+on the boundaries of two convex bodies. The error is uniform even
+when a complete lattice layer enters the sample at once.
+
+\begin{proposition}\label{pr:convex-variance}
+Suppose $D$ is a bounded nonempty open convex body and $\Gamma$
+is a nonempty open convex body whose closure lies inside a translate of
+$(-\pi,\pi)^d$. At zero temperature there are $A>0$ and $B\in\RR$
+such that
+\[
+ \sup_{\theta\in[0,1)^d}
+ \left| L^{1-d}\TC(C_\Lambda-C_\Lambda^2)-A\log L-B\right|
+ =O(L^{-1/3}).
+\]
+\end{proposition}
+The class includes corners in momentum space. We give the coefficients
+below. The shift may vary with $L$.
+
+\subsection{Relative error at each displacement}
+
+For $S=LD$ write $N_\theta(h)$ for the number of sites of $\Lambda$
+whose translate by $h\in\ZZ^d$ lies outside $\Lambda$. Write
+$\ell_S(h)=|S\setminus(S-h)|$. Direct integration over the shift cube
+gives $\E_\theta N_\theta(h)=\ell_S(h)$. Suppose $S$ contains a
+closed sup norm ball of radius $1/u$ about $c$, with $0<u<1$. Then
+\begin{equation}\label{eq:convex-relative}
+ (1-u)^d\ell_S(h)\le N_\theta(h)\le(1+u)^d\ell_S(h).
+\end{equation}
+For $h\ne0$, each coset of $\ZZ h$ that meets the sample contributes
+exactly one last site, since its occupied indices form an interval.
+No primitivity of $h$ is required. Hence the count is monotone under
+inclusion of convex samples. For any second shift $\phi$, the samples
+at $\phi$ of $c+(1\pm u)(S-c)$ bracket the sample at $\theta$ by
+convexity and $\|\theta-\phi\|_\infty\le1$. Integrate both bounds in
+$\phi$. The two outside losses are $(1\pm u)^d\ell_S(h/(1\pm u))$.
+The loss is nondecreasing along a ray, by slicing into intervals.
+This gives \eqref{eq:convex-relative}, also immediate for $h=0$.
+
+For any measurable $0\le a\le1$, Parseval and the matrix trace give
+\[
+ \TC(C_\Lambda-C_\Lambda^2)-\#\Lambda\int a(1-a)\,
+ \frac{\dd k}{(2\pi)^d}=\sum_{h\in\ZZ^d}|\widehat a(h)|^2 N_\theta(h).
+\]
+Here the compression is that of the multiplier $a$. In particular
+\eqref{eq:convex-relative} compares the excess variance with its mean
+to relative error $O_D(L^{-1})$ by taking $u$ proportional to $L^{-1}$.
+
+\subsection{Pairing a discrete and a continuous spectrum}
+
+Set $a=\1_\Gamma$ and use the measures
+\[
+ \mu=\sum_h|\widehat a(h)|^2\delta_h,\qquad
+ \dd\nu(x)=\left|\int_D e^{-ix\cdot y}\,\dd y\right|^2
+               \frac{\dd x}{(2\pi)^d}.
+\]
+Use $d_\rho(v)=\int (1-\cos(x\cdot v))\,\dd\rho(x)$. Parseval
+on the torus gives $d_\mu(v)=(2\pi)^{-d}|\Gamma\setminus(\Gamma-v)|$
+with the translation taken modulo the period. Plancherel gives
+$d_\nu(v)=\ell_D(v)$. Consequently
+\[
+ L^{1-d}\E_\theta\TC(C_\Lambda-C_\Lambda^2)
+ = L\int d_\nu(x/L)\,\dd\mu(x).
+\]
+We use the finite-measure comparison in \cite[Appendix B]{countpair}.
+It requires for each deficit $d$ a Lipschitz bound and
+$|s d(x/s)-d(x)|\le K|x|^2$ for all $s\ge1$. For positivity of
+the leading coefficient it also uses $d(x)\ge c|x|$ near zero.
+
+In a neighborhood of the origin both losses are Euclidean, since the
+momentum body lies a positive distance from the faces of its period
+cell. Slicing each body along a unit vector gives its loss at distance
+$t$ as $t$ times projected area plus $O(t^2)$ uniformly in direction.
+Indeed, contracting the projection toward an interior ball of radius
+$b$ by the factor $1-t/(2b)$ leaves only chords of length at least $t$.
+The projected area is bounded above and below by positive constants.
+This gives the local bounds, with cancellation of the linear term
+under dilation. At larger displacements subadditivity and boundedness
+give a global Lipschitz estimate, and hence the second inequality by
+increasing $K$. The comparison yields $A\log L+B+O(L^{-1/3})$ for the
+normalized mean. By \eqref{eq:convex-relative} the additional error
+for any shift is $O(L^{-1}\log L)$, proving the proposition.
+\hfill$\square$
+
+\subsection{The two coefficients}
+
+The same argument gives their values. Choose finite positive measures
+$\sigma_D$ and $\sigma_\Gamma$ on the sphere representing the first
+variations of the two unnormalized losses, so
+\[
+ \lim_{t\downarrow0}\frac{D_E(t,u)}t
+ =\int |v\cdot u|\,\dd\sigma_E(v)=V_E(u),\qquad E=D,\Gamma .
+\]
+Such measures exist by the construction in \cite[Appendix B]{countpair}.
+The normalization for the two spectra in this appendix is
+$(2\pi)^{-d}\sigma_\Gamma$ for $\mu$ and $\sigma_D$ for $\nu$.
+With $a=|u\cdot v|$, the Cauchy integral calculation there gives
+\begin{align*}
+ A&=\frac{\K}{\pi^2}\iint a\,\dd\sigma_D(u)\,\dd\sigma_\Gamma(v),\\
+ B&=\frac{\K}{\pi^2}
+ \left\{\int T_\Gamma\,\dd\sigma_D+\int T_D\,\dd\sigma_\Gamma
+ +\iint a(\gamma_{\rm E}-1+\log a)\,\dd\sigma_D(u)\,\dd\sigma_\Gamma(v)\right\}.
+\end{align*}
+In particular $T_\Gamma$ uses the periodic loss even for a sea
+contained in a single period cell. Replacing it by the Euclidean
+loss leaves $A$ unchanged but can change $B$. For a smooth convex
+body one may take half the area measure of its normals, and these
+expressions agree with \eqref{eq:cold} at $T=0$ for the variance.
+
+\subsection{A numerical comparison at positive temperature}
+
+In one dimension the local part of \eqref{eq:warm} can be calculated
+without a singular double integral. Write
+$E(g)=\sum_{n\in\ZZ}|n|\,|\widehat g(n)|^2$ for a real periodic function
+with Fourier coefficients in the probability normalization. For
+$a=a_T$, $z=\log(1-a+ia)$ on the principal branch and either orientation
+of the normal, \eqref{def:B} gives
+\begin{align*}
+ 2B_{f_{\rm v}}&=E(a),\qquad
+ 2B_{h_2}=E(\operatorname{Im}z)-E(\operatorname{Re}z),\\
+ 2B_{h_1}&=\tfrac12\int_0^\infty
+    \left[E(\log(t+a))+E(\log(t+1-a))\right]\dd t .
+\end{align*}
+Indeed the integral in \eqref{def:U} for the logarithm at $x,y>0$
+is $\tfrac12(\log x-\log y)^2$, as differentiation in $x$ shows.
+The same identity holds in the right half-plane by continuation.
+Use the two conjugate factors of $x^2+(1-x)^2$ for $h_2$. For $h_1$
+use
+\[
+ h_1(x)=\int_0^\infty \log\left(1+\frac{x(1-x)}{t(t+1)}\right)\dd t .
+\]
+The logarithmic differences have nonnegative interpolation gaps, so
+Tonelli applies. Parseval and
+$\int_\RR(1-\cos nt)t^{-2}\dd t=\pi|n|$ give the three formulas.
+
+For $p$ spatial intervals with ordered endpoints $x_1,\ldots,x_{2p}$
+and Fermi points $k_j$, let $R_j=2\pi LT/v_{k_j}$. The prediction is
+\[
+ 2pB_f+\frac{b_f}2\sum_j\sum_{m<n}(-1)^{m+n+1}
+ \log\left(1-e^{-R_j(x_n-x_m)}\right).
+\]
+This follows from \eqref{eq:warm} by writing $D_D(t,1)-pt$ as the
+negative signed sum of $(t-x_n+x_m)_+$ with the same alternating signs.
+
+We compared the bulk-subtracted trace with \eqref{eq:cold} and
+\eqref{eq:warm} on the same matrices. At each size we used four cuts,
+four dispersions with two to eight simple Fermi points, three shifts
+and $LT=1/32,1/8,1/4,1/2,1,2,4,8$. The table gives mean absolute errors
+over the 384 cases at each indicated size. Neither formula has fitted
+parameters.
+\begin{center}
+\begin{tabular}{r rr rr rr}
+\toprule
+&\multicolumn{2}{c}{Variance}&\multicolumn{2}{c}{Von Neumann}&
+\multicolumn{2}{c}{R\'enyi order two}\\
+$L$&\eqref{eq:cold}&\eqref{eq:warm}&\eqref{eq:cold}&\eqref{eq:warm}&
+\eqref{eq:cold}&\eqref{eq:warm}\\
+\midrule
+32   &0.23502&0.04626&0.80474&0.15425&0.57670&0.12026\\
+128  &0.08977&0.01996&0.30690&0.05625&0.22620&0.06239\\
+512  &0.02531&0.00486&0.10332&0.01728&0.05789&0.01534\\
+1024 &0.01254&0.00238&0.05667&0.00771&0.02868&0.01074\\
+3073 &0.00794&0.00011&0.03855&0.00061&0.01583&0.00242\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $L=3073$ and $LT=8$ the mean error for $h_1$ was $0.1258$ nats
+with \eqref{eq:cold} and $0.0000351$ with \eqref{eq:warm}.
+Resolving the temperature dependence in $B_f$ accounts for most
+of the discrepancy on these samples. The comparison does not
+estimate the exponent in Theorem~\ref{thm:main}.
+
+\section{Variance when the normal speed vanishes}\label{ap:contact}
+
+Two dispersions can have the same occupied sea and the same thermal
+width in momentum space, yet different corrections to the area term.
+Here we give a formula that distinguishes them. It uses the law of a
+random threshold in a regular defining function for the sea.
+
+Let $g\in C^2(\TT^d)$ have zero as a regular value, with nonempty
+zero set $\Sigma$. Write $v_p=|\nabla g(p)|$ and $n_p=\nabla g(p)/v_p$.
+Let $U$ be a real random variable with finite first absolute moment
+and density $q$ of bounded variation satisfying
+$\sup_z(1+|z|)q(z)<\infty$. Put
+\[
+ a(k)=\Pr\{\delta U>g(k)\},\qquad
+ W(t)=|\E e^{itU}|^2,\qquad \delta>0.
+\]
+Use the notation of Appendix~\ref{ap:pair}, with $\mu$ formed from
+this $a$. Extend $V_D$ by homogeneity. Write $\A_{\rm v}$ for the
+excess variance of the sample.
+
+\begin{theorem}\label{thm:contact}
+If $D$ is bounded, nonempty, open and convex, then uniformly in
+$\delta>0$ and $\theta\in[0,1)^d$,
+\begin{align}
+ L^{1-d}\A_{\rm v}
+ &=\sum_{h\in\ZZ^d} V_D(h)|\widehat a(h)|^2 \nonumber\\
+ &\quad+\frac{\K}{2\pi^2}\int_\Sigma\ds_p\int_0^\infty
+ \left[D_D(t,n_p)-tV_D(n_p)\right]
+ W(L\delta t/v_p)\frac{\dd t}{t^2}+O(L^{-1/3}).\label{eq:contact}
+\end{align}
+\end{theorem}
+By the cosine integral for absolute value, the sum equals
+$\int_{\partial D} B_{f_{\rm v}}(a,n_x)\,\ds_x$, with $a$ in place of
+$a_T$ in \eqref{def:B}. The normal of a convex body exists almost
+everywhere and the projection formula follows by slicing parallel
+to the displacement.
+
+For $e-\mu_{\rm chem}=g^r$ with $r$ a positive odd integer, use
+$\delta=T^{1/r}$ and $U$ the real $r$th root of a standard logistic
+variable. Its survival function is $(1+\exp(z^r))^{-1}$. Its density
+$r z^{r-1}\exp(z^r)/(1+\exp(z^r))^2$ satisfies the hypotheses by
+exponential decay, also of its derivative. For $r=1$, substituting
+$x=(1+e^{-z})^{-1}$ in the characteristic function gives
+$\mathrm B(1+it,1-it)=\pi t/\sinh(\pi t)$ by reflection. This recovers
+\eqref{eq:warm} for the variance. For $r>1$ the gradient of $g^r$ vanishes on the surface.
+The regular defining function $g$ still supplies the speed in \eqref{eq:contact}.
+
+\subsection{Overlapping intervals}
+
+For $G(s)=\Pr\{U>s\}$ and an independent copy $U'$ of $U$,
+\begin{equation}\label{eq:overlap}
+ \int_\RR (G(s)-G(s+b))^2\,\dd s
+ =\E (|b|-|U-U'|)_+
+ =\int_\RR(1-\cos(bt))W(t)\,\frac{\dd t}{\pi t^2}.
+\end{equation}
+Indeed a threshold contributes the signed indicator of the interval
+with endpoints $U-b,U$. Squaring the expectation gives the expected
+overlap length. For $z=U-U'$ this length equals
+$(|z+b|+|z-b|)/2-|z|$. Apply the cosine integral to each absolute value
+and use $\E\cos(tz)=W(t)$. The first moment justifies the exchange.
+
+\subsection{A uniform estimate in level coordinates}
+
+For $H=|y|$ small we claim
+\begin{equation}\label{eq:local-contact}
+ d_\mu(y)=\int_\Sigma\frac{\ds_p}{2(2\pi)^d}
+ \int_\RR(1-\cos(t n_p\cdot y))W(\delta t/v_p)
+             \frac{\dd t}{\pi t^2}+O(H^2).
+\end{equation}
+The left side is half the mean square increment of $a$. Write
+$G_\delta(s)=G(s/\delta)$. Off a fixed band $|g|<b_0$ around the
+surface, the segment from $k$ to $k+y$ stays in $|g|\ge b_0/2$.
+There $q(s/\delta)/\delta\le C/|s|$, giving a contribution $O(H^2)$.
+
+In the band, flow from $p\in\Sigma$ along $\nabla g/|\nabla g|^2$
+for time $s$ to reach $k$. For small fixed $b_0$ this gives coordinates
+with $g(k)=s$, $|k-p|\le C|s|$ and volume element
+$(v_p^{-1}+O(|s|))\dd s\,\ds_p$. Indeed the initial normal velocity is
+$v_p^{-1}$ and the divergence of the flow field is bounded. Put
+$\ell=\nabla g(p)\cdot y$. Then
+\[
+ |g(k+y)-s-\ell|\le C H(|s|+H),\qquad |\ell|\le CH.
+\]
+Both increments from $G_\delta(s)$, using $g(k+y)$ or $s+\ell$,
+are bounded by $C\min(1,H/\delta)$. For a fixed threshold $\delta U$
+the two translated indicators can differ only if
+\[
+ |s+\ell-\delta U|\le CH(|s|+H)
+ \quad\Longrightarrow\quad
+ |s+\ell-\delta U|\le C'H(\delta|U|+H),
+\]
+by absorbing $CH|s+\ell-\delta U|$ on the left. Integrating the length
+of this interval and taking expectations gives an $L^1$ error
+$O(H(\delta+H))$. Multiplication by the bound on the sum of the
+increments gives $O(H^2)$ for the error in their squares.
+
+For the linear increment the same length argument gives
+\[
+ \int_\RR |s|\,|G_\delta(s)-G_\delta(s+\ell)|^2\,\dd s
+ \le C\min(1,H/\delta)|\ell|(\delta\E|U|+|\ell|)=O(H^2).
+\]
+Thus one can freeze the Jacobian and extend the remaining integral to
+the whole line, with error $O(H^2)$. Rescale $s$ by $\delta$ in
+\eqref{eq:overlap} and the Fourier variable by $\delta/v_p$ to obtain
+\eqref{eq:local-contact}.
+
+\subsection{From a local estimate to the full crossover}
+
+Only \eqref{eq:local-contact} uses the band geometry. We detail the
+comparison step since the first moment need not stay bounded on cooling.
+Let $\rho$ be the image under $(p,t)\mapsto tn_p$ of
+\[
+ \frac{\ds_p}{2(2\pi)^d}\,W(\delta t/v_p)\frac{\dd t}{\pi(1+t^2)}.
+\]
+It has bounded mass, and for each $\delta>0$ a finite first moment
+since integration by parts gives $W(t)=O((1+|t|)^{-2})$. Replacing
+$t^{-2}$ by $(1+t^2)^{-1}$ in \eqref{eq:local-contact} costs $O(H^2)$
+by $1-\cos u\le u^2/2$. The mass bound then gives
+$|d_\mu(y)-d_\rho(y)|\le C|y|^2$ globally. Both deficits are bounded
+by $C|y|$ uniformly, by $W\le1$ and the absolute value formula.
+
+Write $F_{\lambda,\eta}(L)=L\int d_\eta(x/L)\,\dd\lambda(x)$ and
+$\nu_s$ for the image of $s\nu$ by $x\mapsto x/s$. The Gaussian
+comparison in \cite[Appendix B]{countpair} gives
+\[
+ |F_{\mu-\rho,\nu}(L)-F_{\mu-\rho,\nu}(sL)|
+ =|F_{\mu-\rho,\nu-\nu_s}(L)|\le C L^{-1/3},\qquad s\ge1.
+\]
+Indeed in its first slot the estimate only uses bounded mass, a
+quadratic bound for the difference and
+$\int(1-e^{-h^2|x|^2/2})\,\dd(\mu+\rho)(x)=O(h)$.
+The last bound follows by averaging the linear deficit bound at
+$hZ$ for a standard Gaussian $Z$. In the second slot $d_{\nu_s}$
+is uniformly Lipschitz, $d_{\nu-\nu_s}$ is uniformly quadratic and
+the same Gaussian integral is $O(h)$ independent of $s$.
+No bound for the mass of $\nu_s$ enters.
+
+Taking $L=1$ gives boundedness of $F_{\mu,\nu}(s)$ for fixed
+$\delta$, since $D_D(t,u)\le tV_D(u)$ and $\rho$ has a first moment.
+By Fatou and the positive minimum of $V_D$ on the sphere, $\mu$
+has a first moment too. Letting $s\to\infty$ by dominated convergence
+in the last comparison yields
+\[
+ F_{\mu,\nu}(L)=\int V_D\,\dd\mu+
+ \int [L d_\nu(x/L)-V_D(x)]\,\dd\rho(x)+O(L^{-1/3}).
+\]
+The bracket is $O(|x|^2/L)$, so replacing $(1+t^2)^{-1}$ by $t^{-2}$
+in this integral costs $O(1/L)$. Scaling $t$ by $L$ gives exactly
+the second term of \eqref{eq:contact}. Finally,
+$|2d_\nu(x/2)-d_\nu(x)|\le C(1-e^{-|x|^2/2})$ by the convex loss
+estimate and boundedness. Hence $|F_{\mu,\nu}(2L)-F_{\mu,\nu}(L)|\le C$
+by the Gaussian estimate for $\mu$, giving $O(1+\log L)$ uniformly
+for $L\ge1$. The shift error in \eqref{eq:convex-relative} is therefore
+$O((1+\log L)/L)$. This proves Theorem~\ref{thm:contact}.
+\hfill$\square$
+
+\subsection{A test at fixed thermal width}
+
+We took four planar dispersions
+\[
+ g(k)=\big[a(1-\cos k_1)+b(1-\cos k_2)-m\big]
+       \big[1+\eta\sin(k_1+0.4)\cos(2k_2-0.6)\big],
+\]
+four rectangles at different angles and eight values of
+$L\delta$ between $0.75$ and $8$. In the table we compare the mean
+over shifts, obtained from the covariogram, with \eqref{eq:contact}.
+Each entry is a mean absolute error over $128$ cases. The control
+keeps the true occupation in the first term and uses the $r=1$ window
+in the second at the same $\delta=T^{1/r}$. The first column compares
+the ordinary dispersion with its own prediction.
+\begin{center}
+\begin{tabular}{r r rr rr}
+\toprule
+& $r=1$ & \multicolumn{2}{c}{$r=3$}&\multicolumn{2}{c}{$r=5$}\\
+$L$ & Formula & Control & Formula & Control & Formula\\
+\midrule
+8   & 0.001476 & 0.009349 & 0.001893 & 0.017286 & 0.002232\\
+16  & 0.000821 & 0.008887 & 0.000889 & 0.016681 & 0.000972\\
+32  & 0.000422 & 0.008734 & 0.000417 & 0.016487 & 0.000422\\
+64  & 0.000213 & 0.008696 & 0.000211 & 0.016446 & 0.000210\\
+128 & 0.000108 & 0.008683 & 0.000107 & 0.016432 & 0.000107\\
+\bottomrule
+\end{tabular}
+\end{center}
+The largest change on refinement of the Fourier grid was below
+$10^{-8}$ and that of the correction integral below $3\cdot10^{-8}$.
+We also evaluated six individual shifts at each point. At $L=128$
+the largest error for $r=5$ among these shifts was $0.00590$ or less.
+For a separate comparison with $r=1$ and $L=512$, including smaller
+$L\delta$, the mean absolute error fell from $0.00728$ with just the
+first term to $0.0000273$ with both terms.
+
+\section{A four-interval test for a thermal occupation}\label{ap:four}
+
+The correction in Theorem~\ref{thm:contact} is a sum over pairs of
+endpoints in one dimension. Can the same prescription give the
+entropy after a change of the threshold law? The alternating sum over
+four intervals tests this question without knowing any of the
+one- or two-interval constants. The question is related to extensivity
+of mutual information \cite{ch,abc} and to the multiblock entropy of
+free fermions \cite{ares}. Here the statistic is extracted directly
+from the lattice matrices.
+
+Let $U$ have an arbitrary symmetric probability law on $\RR$ and put
+\[
+ \phi(t)=\E\cos(tU),\qquad
+ a_L(k)=\Pr\{U/L>-\cos k\},\qquad f(t)=\phi(t)/t\quad(t\ne0).
+\]
+Take four translates of $\{0,\ldots,n-1\}$ by even integers
+$x_1<x_2<x_3<x_4$. Write $\epsilon=n/L$ and suppose that $L\to\infty$,
+$n$ is even, $\epsilon\to0$ and the three consecutive gaps of $x_j/L$
+converge to $a,b,c>0$. For a statistic $Q$ define
+\[
+ [Q]_4=\sum_{S\subset\{1,2,3,4\}}(-1)^{4-|S|}
+ Q\bigg(\bigcup_{j\in S}\{x_j,\ldots,x_j+n-1\}\bigg).
+\]
+Every contribution involving at most three of the intervals cancels.
+Use $Q= S_{h_2}$ for the entropy of order two and $Q=\kappa_4$ for the
+fourth cumulant of the particle count. For $C=C_\Lambda$ and
+$D=C-C^2$, this cumulant equals $\TC(D-6D^2)$ by differentiation of
+$\log\det(I+(\exp z-1)C)$.
+
+\begin{theorem}\label{thm:four}
+Put
+\begin{align*}
+ P(a,b,c)={}& f(a)f(c)f(a+b)f(b+c)\\
+ &+f(b)f(a+b+c)f(a+b)f(b+c)-f(a)f(b)f(c)f(a+b+c).
+\end{align*}
+Then
+\begin{equation}\label{eq:four}
+ \epsilon^{-4}[\kappa_4]_4=-\frac6{\pi^4}P(a,b,c)+o(1),\qquad
+ \epsilon^{-4}[S_{h_2}]_4=\frac{8d_n^2}{\pi^4}P(a,b,c)+o(1),
+\end{equation}
+where $1/4\le d_n\le1$ is a single-interval determinant defined below.
+If $n\to\infty$, then $d_n\to\pi^2/16$ and the second coefficient
+reduces to $1/32$. For either statistic the left side tends to zero
+for every positive gap triple if and only if $U$ has the distribution
+of a nonnegative constant times a standard logistic variable.
+\end{theorem}
+This characterizes cancellation at order $\epsilon^4$. The zero scale
+includes the sharp step. The criterion requires no density and no
+finite moments. In particular the real odd roots of a logistic
+variable of orders greater than one fail the criterion, since their
+distribution functions have zero derivative at the origin. A
+pairwise entropy formula valid for all those occupations would miss a
+four-interval term.
+
+\subsection{The three cycles}
+
+For $h\ne0$ the Fourier coefficient of $a_L$ is
+\[
+ \frac{\sin(\pi h/2)}{\pi h}\,
+ \E\!\left[\1_{\{|U|<L\}}\cos\big(h\arcsin(U/L)\big)\right].
+\]
+Indeed each threshold gives an arc, the whole circle or the empty
+set up to null sets. Symmetry gives the displayed formula and
+$\widehat a_L(0)=1/2$. Conjugation by the diagonal modulation
+$e^{i\pi j/2}$ makes the compressed matrix $I/2-iK$, for a real
+skew-symmetric $K$. Its norm satisfies $\|2K\|\le1$ since the
+compression is a positive contraction.
+
+Let $V$ have the two orthonormal columns $n^{-1/2}$ and
+$n^{-1/2}(-1)^j$ on the reference interval, and put
+$J=\diag(1,-1)$. For $i\ne j$, the block between the corresponding
+intervals has the expansion
+\[
+ 2K_{ij}=\frac{\epsilon}{\pi}\,f(t_{ij})VJV^*+o_{\HS}(\epsilon),
+ \qquad t_{ij}=\lim_L(x_i-x_j)/L.
+\]
+In fact $2\sin^2(\pi h/2)=1-(-1)^h$. The expectations converge to
+$\phi(t_{ij})$ uniformly over the entries by bounded convergence
+along every sequence with $h/L\to t_{ij}$. Thus the entrywise
+remainder is $o(1/L)$ and its Hilbert--Schmidt norm is
+$o(n/L)$. The even translations ensure that the same two columns
+work for every interval.
+
+Write $K_0$ for one diagonal block and set
+\[
+ R=(I+2K_0)^{-1},\qquad M=V^*RV,\qquad d_n=\det M .
+\]
+The symmetric part of $R$ is $(I-4K_0^2)^{-1}\ge I/2$ and
+$\|R\|\le1$. This gives the asserted determinant bounds, since a
+real matrix with positive symmetric part has positive determinant.
+Multiplication by $(-1)^j$ conjugates $R$ to its transpose and exchanges
+the two columns. Thus $M$ has equal diagonal entries, $\TC(MJ)=0$
+and $(MJ)^2=d_n I$.
+
+For each subset of the intervals,
+$S_{h_2}=\#\Lambda\log 2-2\log\det(I+2K)$. Factor out the diagonal
+blocks. With $H_{ii}=0$, $H_{ij}=2RK_{ij}$, the remaining determinant
+is $\det(I+H)$. Since $\|H\|_{\HS}=O(\epsilon)$, the logarithm series
+from degree five onwards costs $O(\epsilon^5)$, uniformly in $n$.
+Indeed $|\TC H^j|\le\|H\|_{\HS}^2\|H\|^{j-2}$ for $j\ge2$.
+The alternating sum retains only words visiting all four intervals.
+At degree four the prefactor is $1/2$, there are eight words per
+unoriented cycle and the matrix factor is
+$\TC((MJ)^4)=2d_n^2$. Products containing any remainder are
+$o(\epsilon^4)$ by the same norm bounds. The three cycles give precisely
+$P$, with the signs following from oddness of $f$. For the count
+cumulant only $-6\TC C^4$ can contribute. Use $\TC J^4=2$ and
+$(-i/2)^4=1/16$ in place of the resolvents. This proves
+\eqref{eq:four}.
+
+\subsection{The single-interval determinant}
+
+We give an elementary evaluation of its limit. First replace the
+thermal diagonal block by the sharp one. For $|U|\le A$ the change
+of the arc has length $O(A/L)$, so on $n$ sites the change has norm
+$O(nA/L)$. The remaining thresholds contribute at most
+$2\Pr\{|U|>A\}$. Let $L$ and then $A$ tend to infinity and use the
+resolvent identity.
+
+For the sharp problem let $v_t=(e^{ijt}/\sqrt n)_{0\le j<n}$ and
+$P_n(u)=n\int_0^u v_t v_t^*\,\dd t/(2\pi)$, $0<u<2\pi$.
+For any $r>1$ write $B=(rI-P_n(u))^{-1}$. By conjugation and
+reflection the diagonal entries of $B$ in $v_0,v_u$ are equal.
+Call this common value $b_n(u)$. Differentiation gives
+\[
+ b_n(u)=-\frac{2\pi}{n}\frac{\dd}{\dd u}\log\det(rI-P_n(u)),
+ \qquad b_n'(u)=\frac n{2\pi}|v_u^*Bv_0|^2 .
+\]
+The first normalized log determinant, $n^{-1}\log\det(rI-P_n(u))$,
+converges to
+$(1-u/(2\pi))\log r+(u/(2\pi))\log(r-1)$. Indeed subtract the
+linear interpolant of $\log(r-s)$ on $[0,1]$. The error is bounded
+by a constant times $s(1-s)$, whose trace is $O(1+\log n)$ by
+summing $\min(n,|h|)/(\pi h)^2$ over nonzero $h$.
+Integrating $b_n$ over intervals and using monotonicity now gives
+$b_n(u)\to\log(r/(r-1))$ at every interior point.
+Also $v_u^*Bv_0\to0$ there. Its derivative is $O_r(n)$, so a value
+bounded away from zero would force a fixed positive increase of
+$b_n$ in a neighborhood of width $O(1/n)$, contradicting convergence
+at two fixed points bracketing $u$.
+
+The linear span of the constants and $(r-s)^{-1}$ for $r>1$ is
+dense in $C[0,1]$. Its uniform closure is an algebra by partial
+fractions and passage to coincident poles. Thus in the two endpoint
+vectors the compression of $g(P_n(u))$ converges to
+$I\int_0^1g(s)\dd s$ for each continuous $g$. Here the off-diagonal
+entry for the constant function tends to zero by the geometric sum.
+At $u=\pi$ these vectors correspond after modulation to the columns
+of $V$. Taking $g(s)=(1+i(2s-1))^{-1}$ gives $M\to(\pi/4)I$.
+
+The same argument for $\log\det(I+zC)$, with
+$z\notin(-\infty,-1]$ and the logarithm continued from zero, replaces
+the single-interval response by $\int_0^1 z/(1+zs)\dd s=\log(1+z)$.
+For $n\to\infty$ the connected coefficient is therefore
+$-\log^4(1+z)P/(4\pi^4)$. For integer $\alpha\ge2$ factor the
+R\'enyi polynomial into the terms $1+(\exp(i\theta_j)-1)s$,
+where $\theta_j=\pi(2j+1-\alpha)/\alpha$, $0\le j<\alpha$.
+Summing the fourth powers gives
+\[
+ \lim \epsilon^{-4}[S_{h_\alpha}]_4=
+ \frac{(\alpha+1)(3\alpha^2-7)}{60\alpha^3}P(a,b,c).
+\]
+No continuation in the R\'enyi order is used.
+
+\subsection{Rigidity of the occupation}
+
+Suppose $P$ vanishes for all positive gaps. Continuity at zero gives
+$\phi>0$ for small arguments. In $P(x,y,x)$, if $f(x)$ and $f(x+y)$
+are nonzero, then $f(2x+y)$ is nonzero. Starting with $x,2x$ and
+proceeding along integer multiples shows $\phi(t)\ne0$ for every
+$t>0$, by taking $x=t/N$ with $N$ sufficiently large. Hence
+$\phi(t)>0$. Dividing by all six factors gives the relation
+\[
+ s(a+b)s(b+c)=s(a)s(c)+s(b)s(a+b+c),\qquad s(t)=t/\phi(t).
+\]
+Put $C(x)=s(2x)/(2s(x))$. Taking $b=c=x$ yields
+$s(y+2x)=2C(x)s(y+x)-s(y)$ for $y>0$. In particular
+$C(2x)=2C(x)^2-1$. Positivity for all $x>0$ implies $C(x)\ge1$,
+since otherwise the positive deficit from one would at least double
+at each iteration.
+
+Define $s_k(t)=\sinh(kt)/k$ for $k>0$ and $s_0(t)=t$.
+Choose $k\ge0$ by $\cosh k=C(1)$. On the multiples of any fixed
+spacing $x$, the recurrence shows $s$ is proportional to $s_v$,
+where $\cosh(vx)=C(x)$ and $v\ge0$. Taking $x=1/N$ gives
+$\cosh v=C(1)$, hence $v=k$. Thus $s(t)/s_k(t)$ is constant on
+the positive rationals and by continuity on the positive reals.
+The ratio tends to one at zero. Conversely, $s_k$ satisfies the
+relation by hyperbolic addition. The beta integral in
+Appendix~\ref{ap:contact} identifies $t/s_k(t)$ with the
+characteristic function of a logistic variable scaled by $k/\pi$.
+Uniqueness of characteristic functions proves Theorem~\ref{thm:four}.
+\hfill$\square$
+
+\subsection{Numerical checks}
+
+For $U$ uniform on $[-1,1]$ take $a=b=c=\pi/2$.
+Then $\phi(2a)=0$ and $P=16/(9\pi^4)$. With two sites per interval
+and consecutive starts separated by $2^j$, set $L=2^{j+1}/\pi$.
+Integration of the Fourier coefficient uses only
+$\int\cos(ht)\cos t\,\dd t$ after the arcsine substitution.
+At $j=45$ two direct evaluations using 90 decimal digits, one from
+entropy determinants and one from traces of the variance polynomial,
+gave $0.01825063511943881811405$ after division by the respective
+prefactors in \eqref{eq:four}, with absolute errors below $3\cdot10^{-29}$
+before rounding to the digits shown.
+
+For a second check let $U$ be $0.75$ times the real cube root of a
+standard logistic variable and take $a=b=c=1$. The following values
+are $\pi^4[S_{h_2}]_4/(8d_n^2\epsilon^4)$ for $n=64$. The small
+difference of log determinants was evaluated after removing the
+two diagonal pairs by a Schur complement.
+\begin{center}
+\begin{tabular}{r rrrrr r}
+\toprule
+$L/n$&8&12&16&24&32&$P(1,1,1)$\\
+\midrule
+&0.0587735&0.0585227&0.0584350&0.0583724&0.0583507&0.0583225\\
+\bottomrule
+\end{tabular}
+\end{center}

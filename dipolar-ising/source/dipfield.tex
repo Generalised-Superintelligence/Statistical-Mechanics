@@ -1,0 +1,58 @@
+\sectionpage{10. Stability and the applied field}{10 \quad Stability and the applied field}
+At $J=s_h$, $h\ge2$, write $x=m\max(|\theta|,|\phi|)$, $y=m\min(|\theta|,|\phi|)$, and set
+\[
+ W_x=\W(\cos(x/m)),\quad W_y=\W(\cos(y/m)),\qquad
+ S_h=\sum_{r=0}^{h-1}e^{ir(\theta+\phi)} .
+\]
+Restrict \eqref{R} to $0<t<1/m$ and the density $2t$. There $\W(\cosh t)=(\cosh(mt)+\cosh(t/2))^2<7$, $\cosh t-\cos(x/m)\le(1+x^2/2)/m^2$, and $\sinh t\ge t$. Consequently
+\[
+ d(x)\ge\frac{W_x}{21(1+x^2/2)},\qquad
+ Z\ \ge\ \frac{W_xW_y|S_h|^2}{1600\,m^3}.
+\]
+Here are the details of the second bound. Both $W$ factors are at most four and $|S_h|\le m$, so any lower bound $mZ\ge0.01$ suffices. By Section 9 we need only compare $d(x)$ with $W_xW_y|S_h|^2/(1600m^2)$ when $y\le3.5$. Up to $x=6$, $84(1+x^2/2)\le1596$. For larger $x$, the circular distance of $\theta+\phi$ from zero is at least $(x-y)/m$, including when the sum wraps past $\pi$. The geometric sum gives
+\[
+ \frac{|S_h|}{m}\le\begin{cases}
+ 2/[0.865(x-3.5)]&6\le x\le8,\\
+ \pi/(x-3.5)&x\ge8.
+ \end{cases}
+\]
+The first bound uses $\sin t\ge0.865t$ at $t=(x-3.5)/(2m)\le0.9$, and monotonicity through $\pi/2$. Multiply the squared bounds by $84(1+x^2/2)$. Each product decreases on its interval and starts below $1400$.
+
+\subh{From a quadratic bound to a linear cost of magnetization}
+Apply the integer filter
+\[
+ V=(1+T_x^h)(1+T_x^{h+1})(1+T_y^h)(1+T_y^{h+1})
+   \sum_{r=0}^{h-1}(T_xT_y)^r s
+\]
+at the origin. Its squared multiplier is $16W_x W_y|S_h|^2$. Its output is even, so $\E V^2\ge2|\E V|=32h|\E s_0|$. The excess energy is thus at least $h|\E s_0|/(800m^3)$. This coefficient decreases with $h$. Affinity in $J$ fills the interval from $s_{h-1}$ to $s_h$, using the stronger bound from Section 5 on the left at $h=2$.
+
+For the reverse bound, repeat runs of lengths $h+1,h-1$. They have mean $1/h$ and unchanged wall density. The mismatch probability becomes $\min(d_h(n),h-1)/h$, decreasing by $1/h$ exactly at odd multiples of $h$. Hence the cost divided by the mean is $2\sum_{j\ge0}K^+_{(2j+1)h}$. Equation \eqref{mu} gives the stated asymptotic. This proves Theorem 2. \hfill$\square$
+
+\sectionpage{Consequences for periodic and infinite systems}{Consequences for periodic and infinite systems}
+\subh{The conjecture on compatible tori}
+Use the full periodically summed potential of Fermi and Giuliani \cite{FG}, Eqs.\ (1.2)--(1.3). Their subtraction of the homogeneous energy is spin independent. A periodic minimizer on a square admitting an optimal period must have minimum energy density, because an optimal stripe fits. Its translation orbit is a stationary minimizing law. Conversely, each listed stripe fitting the square is minimizing.
+
+For example, take $J\ge2$ and a torus of side $L$. Each optimal
+ordinary width $h$ with $2h\mid L$ contributes exactly $4h$
+patterns, counting translations and orientations. At a tie use
+each of the two adjacent optimal widths that divides $L$ in
+this sense. Whenever at least one optimal period fits, this
+list exhausts the minimizers. In particular it covers the
+compatible sizes in Conjecture 1.1 of \cite{FG}. If no optimal
+period fits, the copying argument in Section 2 identifies the
+limit of the minimum energy per site as $L$ grows.
+
+\subh{A width-independent penalty for corners}
+Let $D=(1-T_x)(1-T_y)$. For every $J\ge s_2$, at zero field,
+\[
+ \boxed{\quad e_{J,0}-e_*(J)\ge \frac1{2000}\E[(Ds)_0^2].\quad}
+\]
+At a crossing it is enough to show $Z\ge0.002\,\Delta_1(\theta)\Delta_1(\phi)$, because the squared multiplier of $D$ is four times that product. For $y\le3.5$, the product is at most $y^2/m^2$. Section 9 gives $mZ\ge0.01y^2/3.5^2$ and $m\ge2.5$, which suffice.
+
+For $y\ge3.5$, put $\lambda=y/m$. The diagonal value in \eqref{Mbound} gives $\M\ge[\pi(2-\sqrt2)-0.022\pi^3]\lambda\ge1.15\lambda$. Thus $mZ\ge\max(0.4,1.15y-5.695)\ge0.07y$. The product is at most $2\lambda$ since $1-\cos\lambda\le\lambda$. This proves the bound. Affine interpolation again fills the bands.
+
+\subh{Finite changes and interfaces}
+Repeat a nonempty finite change to a minimizing periodic stripe far apart in a compatible period cell. At least four squares contain exactly one changed site. Indeed maximize each of $\pm x\pm y$ on the set of changed sites and take its outward square. These squares are distinct. Since $Ds$ was zero beforehand, each contributes four. Multiply the last inequality by the cell area and send the period to infinity. Interactions between changes in distinct cells vanish by summability. For $J\ge s_2$ the finite change therefore costs at least $0.008$ in total energy.
+
+The same replication argument without a uniform penalty shows local stability of all minimizing periodic patterns. A single interface can have zero spatial density. The orbit classification concerns minimizing stationary laws and does not force every configuration at minimum energy density to be periodic.
+\par

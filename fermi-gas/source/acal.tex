@@ -1,0 +1,149 @@
+\section{Calibration on a parallel slab}
+\label{area-calibration}
+
+Fix a unit vector \(n\), let \(D_n\) be the orthogonal projection of \(\Gamma\) onto \(n^\perp\), and write \(m_n(\eta)\) for the length of the chord of \(\Gamma\) over \(\eta\in D_n\) parallel to \(n\). Put \(a_n(p)=|\nu_p\cdot n|\). The coefficient per spatial surface is
+\begin{equation}
+\begin{split}
+ c_\Gamma(n)=\frac{(2\pi)^{1-d}}{2}\bigg[
+   b_\alpha\int_{D_n}\log m_n(\eta)\,\mathrm d\eta
+   +(c_\alpha-b_\alpha)|D_n|
+   +\frac{b_\alpha}{2}\int_{\partial\Gamma}
+          a_n(p)\log a_n(p)\,\mathrm dS_p
+ \bigg].
+\end{split}
+\label{area-cal-coefficient}
+\end{equation}
+Here \(c_\alpha\) is the one-interval constant and \(0\log 0=0\). We derive the calibration by taking the limit of the same translated-box functional used for bounded spatial regions.
+
+\subsection{The large-box limit per tangential area}
+
+Let \(\Omega_W=\{x:0<x\cdot n<W\}\). Divide the translated-box quantities for this slab by tangential area by integrating its window anchor only over \(z=tn\), \(t\in\mathbb R\). Thus
+\[
+ W_B^{\,\mathrm{slab}}(W;\boldsymbol r)
+ =\int_{\mathbb R} B(U_t)\,\mathrm dt,
+ \qquad U_t=\Omega_W\cap(tn+Q_{\boldsymbol r}).
+\]
+The corresponding subtracted quantity is \(H_B^{\,\mathrm{slab}}(W;r)
+=G_B^{\,\mathrm{slab}}(W;r)-Wg_B(r)\). For each fixed \(W>0\) we show that
+\begin{equation}
+ \frac{W_B^{\,\mathrm{slab}}(W;\boldsymbol r)}{|Q_{\boldsymbol r}|}
+ \longrightarrow B_{\mathrm{slab}}(W)
+ \qquad\text{as }\min_j r_j\longrightarrow\infty .
+ \label{area-cal-window}
+\end{equation}
+For \(S\), the right side is the entropy trace per unit tangential area. For \(R\), it is the corresponding ray integral with the anchor \(x\) integrated in its normal coordinate \(0<x\cdot n<W\).
+
+We first control the small eigenvalues uniformly enough to pass from polynomial traces to the entropy. Write \(C_E=1_E P_\Gamma 1_E\). For \(0<q<1\) and bounded \(E\), one has
+\begin{equation}
+ \operatorname{Tr} C_E^q\ \le\
+ C_{\Gamma,q}\,\#\{\text{unit lattice cubes meeting }E\}.
+ \label{area-cal-unit}
+\end{equation}
+Indeed, for \(E\) in a single unit cube the rectangular Fourier operator from \(L^2(\Gamma)\) to \(L^2(E)\) has kernel \((2\pi)^{-d/2}e^{ix\cdot p}\). Translate the cube to the origin, absorbing its center into a unitary phase. Taylor approximation of the exponential has rank \(O((j+1)^d)\) and Hilbert--Schmidt error at most \(C C_1^j/j!\) at degree \(j-1\), uniformly in its spatial mask. The positive eigenvalues of \(C_E\) are the squared singular values, which gives a uniform bound for the \(q\)-sum. For a finite disjoint partition \(E=\bigcup E_i\) into cube pieces, use the same positive spectrum on the momentum side, where
+\[
+ P_\Gamma 1_E P_\Gamma=\sum_i P_\Gamma 1_{E_i}P_\Gamma .
+\]
+For \(0<q<1\), \(\operatorname{Tr}(A+D)^q\le\operatorname{Tr}A^q+\operatorname{Tr}D^q\) for positive operators. In finite dimension this follows by integrating the trace derivative along \(A+sD\) and using the operator decrease of \(x^{q-1}\), with a positive regularization if needed. Compression and monotone limits of eigenvalues give the trace inequality for compact operators. This proves \eqref{area-cal-unit}.
+
+The union of the unit cubes meeting \(U_t\) is contained in the intersection of a fixed-width enlargement of the slab with \(tn+Q_{\boldsymbol r}^+\), where \(Q_{\boldsymbol r}^+\) is the box with each side enlarged by a fixed constant. Writing \(x=y+sn\) with \(y\in n^\perp\), integration in \(t\) gives
+\begin{equation}
+ \int_{\mathbb R}\operatorname{Tr} C_{U_t}^q\,\mathrm dt
+       \le C_{\Gamma,q}(W+1)|Q_{\boldsymbol r}|,
+ \qquad \min_j r_j\ge1.
+ \label{area-cal-integrated}
+\end{equation}
+Here we used that for any integrable normal density \(\varphi(s)\),
+\begin{equation}
+ \int_{\mathbb R}\int_{\Omega_W}
+   1_Q(x-tn)\,\varphi(x\cdot n)\,\mathrm dx\,\mathrm dt
+       = |Q|\int_0^W \varphi(s)\,\mathrm ds .
+ \label{area-cal-fubini}
+\end{equation}
+The same identity applies to an enlarged slab or to a boundary strip of the box in place of \(Q\).
+
+Let \(k\) be the convolution kernel of \(P_\Gamma\). It is bounded and belongs to \(L^2(\mathbb R^d)\) by Plancherel. For integers \(j\ge2\),
+\[
+ \operatorname{Tr} C_{U_t}^j
+  = \int_{U_t}
+       \langle v_{x,U_t}, C_{U_t}^{\,j-2}v_{x,U_t}\rangle\,\mathrm dx,
+ \qquad v_{x,E}=1_E\, k(\,\cdot-x).
+\]
+This is the Hilbert--Schmidt factorization of the trace with one factor \(C_{U_t}\) on each side. For \(j=1\) the diagonal density is \(k(0)\). If \(x\in U_t\) lies at distance at least \(R\) from the boundary of \(tn+Q_{\boldsymbol r}\), all the displayed diagonal densities tend to their slab counterparts uniformly as \(R\to\infty\). To see this, translate the tangential component of \(x\) to zero, so \(x=sn\) with \(0\le s\le W\). In these coordinates the masks of \(U_t\) and \(\Omega_W\) agree on the ball of radius \(R-W\). The functions \(v_{sn,\Omega_W}\) form a compact set in \(L^2\) by continuity of translations. For \(E\subset\Omega_W\),
+\[
+ \|(C_E-C_{\Omega_W})v\|_2
+ \le \|(1_E-1_{\Omega_W})v\|_2
+     +\|(1_E-1_{\Omega_W})P_\Gamma 1_{\Omega_W}v\|_2 .
+\]
+Both tails tend uniformly to zero on compact sets of \(v\) when the agreement ball grows. Telescoping the finite powers on \(v_{sn,\Omega_W}\) proves the claimed uniformity. All diagonal densities are bounded by a constant independent of the window.
+
+The part of the integral within a fixed distance \(R\) of the box boundary is negligible after division by \(|Q_{\boldsymbol r}|\), by \eqref{area-cal-fubini} and the volume of that boundary strip. On the remainder, compare to the slab diagonal densities, then let \(R\to\infty\). This proves \eqref{area-cal-window} for polynomial entropy tests vanishing at zero. Fourier transformation in \(n^\perp\) writes \(C_{\Omega_W}\) as the direct integral of the one-dimensional compressions \(C_{W,\eta}\) on \((0,W)\), with momentum band the chord over \(\eta\). The integral of each slab diagonal density in \(0<s<W\) equals
+\[
+ (2\pi)^{1-d}\int_{D_n}\operatorname{Tr}(C_{W,\eta}^j)\,\mathrm d\eta .
+\]
+For \(j\ge2\) this follows by Plancherel applied to the same Hilbert--Schmidt factorization, and for \(j=1\) it is the direct density identity. The one-dimensional version of \eqref{area-cal-unit} gives an integrable uniform bound for the \(q\)-sum of these fibers, since their bands lie in a common bounded interval and \(W\) is fixed.
+
+Choose \(0<q<q'<\min(1,\alpha)\). We have \(h_\alpha(u)=O(u^{q'})\) at zero. Cutting it off near zero and approximating the remaining function divided by \(u\) by polynomials gives polynomials \(f\) vanishing at zero with \(|h_\alpha(u)-f(u)|\le\varepsilon u^q\) on \([0,1]\). The estimates just proved let \(\varepsilon\downarrow0\) on both sides of \eqref{area-cal-window}. This establishes the limit for the entropy, including \(0<\alpha<1\).
+
+For \(R\), use \(x\in U_t\) as the first integration point and write the second point as \(x+u\nu_p\), \(|u|\ge1\). Replacing the complement of \(U_t\) by the complement of the slab changes the integrand only when the second point exits the box while remaining in the slab. At an anchor a distance at least \(R\) from the box boundary this costs \(O(1/R)\) after integration in \(u\). The integral over the boundary strip is bounded uniformly per anchor by integrability of \(1_{\{|u|\ge1\}}/u^2\). Applying \eqref{area-cal-fubini} to the two parts proves \eqref{area-cal-window} for \(R\).
+
+For the product of width differences defining \(G_B^{\,\mathrm{slab}}\), the leading volume in \eqref{area-cal-window} has product difference exactly one after division by \(r^d\). The volume term \(Wg_B(r)\) tends to zero. Consequently, for \(B=S-R\),
+\begin{equation}
+ H_B^{\,\mathrm{slab}}(W;r)\longrightarrow
+ B_{\mathrm{slab}}(W)=S_{\mathrm{slab}}(W)-R_{\mathrm{slab}}(W)
+ \qquad(r\to\infty).
+ \label{area-cal-slablimit}
+\end{equation}
+
+\subsection{Evaluating the slab constants}
+
+Let \(E_\alpha(v)\) be the one-dimensional continuum interval entropy with length--bandwidth product \(v\) in angular-frequency units. Appendix~\ref{a:one} proves the required single-interval asymptotic
+\begin{equation}
+ E_\alpha(v)=b_\alpha\log v+c_\alpha+o(1)\qquad(v\to\infty).
+ \label{area-cal-oned}
+\end{equation}
+The unit-interval bound also gives \(\sup_{0<v\le v_0} E_\alpha(v)<\infty\) for each fixed \(v_0\).
+
+The position of the band within a fiber changes only its phase. Thus \eqref{area-cal-window} for \(S\) gives
+\[
+ S_{\mathrm{slab}}(W)
+   =(2\pi)^{1-d}\int_{D_n}E_\alpha(Wm_n(\eta))\,\mathrm d\eta .
+\]
+The logarithm of \(m_n\) is integrable on \(D_n\). In fact \(m_n\) is concave by convexity of \(\Gamma\). Comparing an interior chord through the center of an inscribed ball with chords on radial segments gives \(m_n(\eta)\ge c\,\operatorname{dist}(\eta,\partial D_n)\). The boundary strip of width \(s\) has measure \(O(s)\), by contracting the convex projection about its inscribed ball. These estimates also hold uniformly in \(n\). Where \(Wm_n\le1\) and \(W\ge1\), the residual in \eqref{area-cal-oned} is bounded by \(C(1+|\log m_n|)\). It is bounded on \(Wm_n\ge1\) as well. Dominated convergence now gives
+\begin{equation}
+ S_{\mathrm{slab}}(W)
+   =(2\pi)^{1-d}
+      \left[b_\alpha |D_n|\log W+
+       \int_{D_n}(b_\alpha\log m_n(\eta)+c_\alpha)\,\mathrm d\eta\right]
+      +o(1).
+ \label{area-cal-ssl}
+\end{equation}
+
+For a ray of direction \(\nu_p\) and a normal coordinate \(s\in(0,W)\), the two endpoint distances along the ray are \(s/a_n(p)\) and \((W-s)/a_n(p)\) in either order. Integrating the outside-ray kernel with the unit cutoff yields, for \(W\ge1\),
+\[
+ \frac12\int_0^W\left[
+   \frac1{\max(1,s/a_n(p))}
+    +\frac1{\max(1,(W-s)/a_n(p))}\right]\mathrm ds
+     = a_n(p)\left[1+\log\frac{W}{a_n(p)}\right].
+\]
+For \(a_n(p)=0\) the ray remains in the slab and the integral is zero. In the normalization of \(R\), \(\mathcal U(h_\alpha)/(2\pi^2)=b_\alpha/2\), so
+\begin{equation}
+ R_{\mathrm{slab}}(W)
+  =\frac{b_\alpha}{2}(2\pi)^{1-d}
+     \int_{\partial\Gamma} a_n(p)
+           \left[1+\log\frac{W}{a_n(p)}\right]\,\mathrm dS_p.
+ \label{area-cal-rsl}
+\end{equation}
+Orthogonal projection of \(\partial\Gamma\) onto \(n^\perp\) has Jacobian \(a_n(p)\) and two sheets almost everywhere on \(D_n\). Hence \(\int_{\partial\Gamma}a_n(p)\,\mathrm dS_p=2|D_n|\), and the two \(\log W\) terms cancel.
+
+\subsection{From two slab faces to one surface}
+
+The uniform dyadic increment estimate for \(H_B\) applies to the same slab integrals. The translation shifts in its finite-difference identity act by translations in \(t\), since tangential anchor shifts preserve the slab. Its two normal boundary strips have total length \(O(r)\) at width scale \(r\), uniformly in \(W\). Thus
+\[
+ \big|H_B^{\,\mathrm{slab}}(W;2r)-H_B^{\,\mathrm{slab}}(W;r)\big|
+       \le C r^{-\delta},\qquad r\ge1.
+\]
+When \(W>4\sqrt d\,r\), the two normal boundary strips at width scale \(r\) are disjoint and each has exactly its half-space geometry. The subtraction by \(Wg_B(r)\) is the same interior subtraction as for the half-spaces. It follows that
+\[
+ H_B^{\,\mathrm{slab}}(W;r)=c_r(n)+c_r(-n)=2c_r(n).
+\]
+Sum the dyadic increments from \(r\) to infinity and apply \eqref{area-cal-slablimit}. This bounds \(B_{\mathrm{slab}}(W)-2c_r(n)\) by \(O(r^{-\delta})\) uniformly for \(W>4\sqrt d\,r\). Let \(W\to\infty\) using \eqref{area-cal-ssl} and \eqref{area-cal-rsl}, then let \(r\to\infty\). The limiting value of \(c_r(n)\) is one half of the slab difference, which gives \eqref{area-cal-coefficient}.

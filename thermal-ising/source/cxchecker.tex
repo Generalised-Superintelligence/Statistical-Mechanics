@@ -1,0 +1,187 @@
+\sectionpage{7. The first checkerboard tie}{7 \quad A direct local bound at the first tie}
+We supply a short energy proof for the application in Theorem 2. Fix $p=3$, $J=c_1$, and the patterns
+\[
+ q_{\rm N}(x,y)=(-1)^{x+y},\qquad q_2(x,y)=(-1)^{\lfloor x/2\rfloor+y}.
+\]
+Denote $K_n^-$ by $K_n$ and put $v=\sum_{n\ge1}(-1)^n/n^3$. With normalized torus measure, the symbol of the pair coefficient divided by two is
+\[
+ f(k,l)=\tfrac12\sum_{r\ne0}|r|^{-3}\cos(r_1 k+r_2 l)-J(\cos k+\cos l).
+\]
+Along the edge $l=\pi$,
+\[
+ f(k,\pi)=v+J+\sum_{n\ge1}p_n\cos(nk),\qquad p_n=K_n-J\one_{n=1}.
+\]
+The carriers are $(\pi,\pi)$ for $q_{\rm N}$ and $(\pm\pi/2,\pi)$ for $q_2$. Thus their common energy $\lambda$ and the tie satisfy
+\begin{equation}
+ c_1=\sum_{n\ge1}K_n[\cos(\pi n/2)-(-1)^n],\qquad
+ \lambda=v+2c_1+\sum_{n\ge1}(-1)^nK_n . \label{c1}
+\end{equation}
+By \cite[Sec.~2]{Thermal}, $K_n=\int_\pi^\infty e^{-nt}\dd\mu(t)$ with
+\[
+ \dd\mu(t)=4\sum_{j\ge0}\sqrt{\big(t^2-(2j+1)^2\pi^2\big)_+}\,\dd t.
+\]
+In particular $0<K_{n+1}\le e^{-\pi}K_n$.
+
+\subh{A line comparison retaining the strict terms}
+Consider a periodic nonconstant line with successive run lengths $h_i$, wall density $\rho$ and average $\av{\cdot}_w$ over runs. For $\xi=e^{-t}$ put $a_i=\xi^{h_i}$ and $z_i=1-a_i+a_ia_{i+1}-\cdots=1-a_i z_{i+1}$. The line energy for the geometric kernel $\xi^n$ relative to a constant is
+\[
+ -2\rho\frac{\xi}{(1-\xi)^2}\av{2z_i-1}_w .
+\]
+Indeed the odd-wall indicator on a segment is its wall count plus twice the sum of $(-1)^{j-i}$ over ordered indices $i<j$ of walls inside. A pair at distance $l$ occurs in $(n-l)_+$ segments of length $n$ per occurrence of the pair. Summing first in $n$ gives the formula.
+
+\hd{From line runs to a two-dimensional cost}
+For $\psi(z)=z-z^2/2$, direct substitution gives
+\[
+ \frac{1}{1+a_i}-z_i=\frac{1-a_i}{2(1+a_i)}(z_{i+1}-z_i)^2+
+                  \psi(z_{i+1})-\psi(z_i).
+\]
+The difference averages to zero. Integrating and adding the exchange term $2J\rho$ gives a lower bound by the run-length-weighted mean of the equal-run line energies $F_h$, where
+\[
+ F_h-F_\infty=\frac{2(J-D_h^-)}h,\qquad
+ D_h^-=\int\frac{\xi}{(1-\xi)^2}\frac{1-\xi^h}{1+\xi^h}\dd\mu(t).
+\]
+The last ratio is $\tanh(ht/2)$, so $D_h^-$ is strictly concave and bounded. Its successive crossings $(h+1)D_h^- -hD_{h+1}^-$ strictly increase. Consequently at $c_1$, the minimum $F_1=F_2$ has a uniform positive gap to $F_h$ for $h\ge3$ and $F_\infty$.
+
+\subh{The square term}
+Define $\Theta_t(k)=\sum_{j\in\Z}e^{-tj^2}\cos(jk)$, $b(t)=\Theta_t(\pi)$ and $\dd\omega(t)=t^{1/2}\dd t/\Gamma(3/2)$. The exact identity
+\begin{align}
+ f(k,l)-\lambda={}& f(k,\pi)-\lambda+f(\pi,l)-\lambda\notag\\
+ &+\tfrac12\int_0^\infty
+    (\Theta_t(k)-b(t))(\Theta_t(l)-b(t))\dd\omega(t) \label{anchor}
+\end{align}
+follows by subtracting the edges in the Gaussian representation. The first two terms give nonnegative line excesses when averaged against the normalized squared Fourier coefficients of any periodic sign pattern. Jacobi's product yields
+$\Theta_t(k)-b(t)\ge b'(t)(1+\cos k)$ because the coefficient of $1+\cos k$ is the angular second derivative at $\pi$, equal to $b'(t)>0$. Thus the last term contributes at least $\gamma$ times the mean square of the sum of the spins on a unit plaquette, with
+\begin{equation}
+ \gamma=\tfrac18\int_0^\infty b'(t)^2\dd\omega(t). \label{gamma}
+\end{equation}
+Here the squared multiplier for the plaquette sum is $4(1+\cos k)(1+\cos l)$. The square term controls two-dimensional departures even though a single axis by itself cannot do so.
+
+\hd{Forbidden events and the cost of a flip}
+The line excess controls the fraction of sites in runs of length at least three, constants included, by the gap just proved. It also controls the frequency of a wall followed by two different lengths in $\{1,2\}$. Indeed for $4\le t\le5$ the recurrence $1-z_i=\xi^{h_i} z_{i+1}$ with $1-\xi\le z_i\le1$ gives $|z_{i+1}-z_i|\ge(1-2\xi)\xi^2$ at such a wall. Its square has a strictly positive integrated coefficient including the wall density.
+
+Together with nonzero plaquette sums these give a finite list of forbidden events of frequency bounded by a constant times the excess. If all plaquette sums vanish, the signs multiplied by $(-1)^{x+y}$ have zero mixed first difference and thus equal $a(x)+b(y)$. At most one summand varies since the result has at most two values. The line tests in the remaining direction force a repeated run length one or two. The patterns are exactly the two orbits.
+
+A fixed window failing to match either orbit forces a forbidden event in a finite enlargement, by compactness of the space of sign arrays. Summing over sites proves the window bound on periodic arrays. Repeat any finite change of either pattern in period boxes of growing side divisible by four. The excess per period converges to the isolated cost by summability. The number of bad windows in one period agrees with the isolated count for all large periods. This proves \eqref{input} at $c_1$ independently of the larger ground-state calculations.
+
+\subh{Localized identity}
+Write $F$ for a nonempty finite set of flipped spins, $\phi=q\one_F$, and $\Delta_q(F)=H_{c_1}(q-2\phi)-H_{c_1}(q)$. The background $q$ is a pointwise eigenfunction of convolution by half the pair coefficient with eigenvalue $\lambda$. Since $\sum_xq_x\phi_x=\sum_x\phi_x^2=|F|$, expansion gives
+\begin{equation}
+ \Delta_q(F)=4\int_{\T^2}(f(k,l)-\lambda)|\widehat\phi(k,l)|^2\,\dd k\,\dd l . \label{flip}
+\end{equation}
+We take normalized Haar measures. Also the preceding periodic estimates and the same limiting argument give
+\begin{equation}
+ \Delta_q(F)\ge\gamma\sum_x P_x^2, \label{plaquette}
+\end{equation}
+where $P_x$ is the plaquette sum of the changed array at $x$. Every background plaquette sum vanishes.
+
+\sectionpage{8. The lowest excitation}{8 \quad Four spins cost less than one}
+From \eqref{flip}, one flipped spin costs $S=-4\lambda$ since the symbol has integral zero. On a unit plaquette with alternating signs, flipping all four costs
+\begin{equation}
+ A=4S-16(1-c_1)+2\sqrt2 . \label{energyA}
+\end{equation}
+Indeed one must add $4W_{c_1}(y-x)q_xq_y$ for each unordered internal pair to the sum of single-spin costs. The four side pairs have opposite signs and the two diagonals have equal signs.
+
+\begin{center}
+\begin{tikzpicture}[x=.29cm,y=.29cm]
+\foreach \r in {0,1,2}{
+\foreach \i in {0,...,9}{\foreach \j in {0,...,7}{
+\pgfmathtruncatemacro{\mark}{ifthenelse(\r==0,0,ifthenelse(\r==1,ifthenelse(\i==4 && \j==3,1,0),ifthenelse(\i>=4 && \i<=5 && \j>=3 && \j<=4,1,0)))}
+\pgfmathtruncatemacro{\bit}{mod(\i+\j+\mark,2)}
+\ifodd\bit\fill[ink](\i+15*\r,\j)rectangle+(.93,.93);
+\else\fill[mist](\i+15*\r,\j)rectangle+(.93,.93);\fi
+\ifodd\mark\draw[clay,line width=1.25pt](\i+15*\r,\j)rectangle+(.93,.93);\fi}}}
+\node[font=\sffamily\small,text=grayblue] at (5,-1.4){Reference};
+\node[font=\sffamily\small,text=grayblue] at (20,-1.4){$S=1.97015\ldots$};
+\node[font=\sffamily\small,text=grayblue] at (35,-1.4){$A=1.35227\ldots$};
+\end{tikzpicture}
+\end{center}
+{\small\color{grayblue}Orange outlines mark the spins changed in an infinite N\'eel background. The energies include every pair interaction extending outside the drawing.}
+
+\subh{A reduction to rectangles}
+Put $w(x,y)=(-1)^{x+y}\phi(x,y)$, a finitely supported integer array, and $D=\nabla_1\nabla_2w$ with forward differences. Then $P_x=-2(-1)^{x_1+x_2}D_x$. We will verify
+\[
+ 1.352<A<1.353,\qquad 24\gamma>A+.0003.
+\]
+By \eqref{plaquette} any flip costing at most $A+.0003$ satisfies $\sum_x D_x^2<6$.
+
+Every row and column of $D$ sums to zero by telescoping. Every nonempty row and column has at least two nonzero entries. There are at most five entries in total, hence at most two nonempty rows and two nonempty columns. Also $D$ is nonzero since summing it over quadrants reconstructs $w$. Its four entries must form a rectangle with alternating signs and common magnitude one. Summing back shows $w$ is a single signed rectangle indicator.
+
+Thus $F$ is an axis-aligned rectangle on which the original spins are N\'eel-alternating. In the $2\times1$ phase such a rectangle can have length at most two across the double-width direction. We still need to compare all possible lengths, including arbitrarily long strips.
+
+\hd{Comparing rectangles of unbounded length}
+Let $U_m(k)=\sum_{j=0}^{m-1}(-1)^j e^{-ijk}$. For an alternating rectangle of sides $a,b$ the squared transform in \eqref{flip} is $|U_a(k)|^2|U_b(l)|^2$ independent of position and of which background admitted it. Define
+\begin{align*}
+ L_m&=4\int_\T(f(k,\pi)-\lambda)|U_m(k)|^2\dd k
+       =-4\sum_{n\ge1}p_n(-1)^n\min(m,n),\\
+ A_m(t)&=\int_\T(\Theta_t(k)-b(t))|U_m(k)|^2\dd k
+       =-2\sum_{n\ge1}(-1)^n\min(m,n)e^{-n^2t}.
+\end{align*}
+These equalities follow from the cosine moments $(-1)^n(m-n)_+$. Equations \eqref{anchor} and \eqref{flip} become
+\[
+ \Delta_q(F)=bL_a+aL_b+2\int_0^\infty A_a(t)A_b(t)\dd\omega(t).
+\]
+Successive differences for $m\ge1$ satisfy
+\[
+ L_{m+1}-L_m=4(-1)^m\int\frac{\xi^{m+1}}{1+\xi}\dd\mu(t).
+\]
+The even subsequence increases. Every odd term exceeds the next even one. Thus $L_m\ge L_2$ for $m\ge1$.
+
+\subh{An exact comparison at every Gaussian scale}
+In fact $0\le A_2(t)\le A_m(t)$ for every $m\ge1$ and $t>0$. Put $q=e^{-t}$ and form the finite Jacobi product
+\[
+ F_N(k)=\prod_{j=1}^N(1+2q^{2j-1}\cos k+q^{4j-2})
+       =\sum_l c_N(l)e^{ilk}.
+\]
+Its coefficients are nonnegative and even. For $0\le l\le N$ they satisfy
+\[
+ (1-q^{2N+2l+2})c_N(l+1)=(q^{2l+1}-q^{2N+1})c_N(l).
+\]
+This follows by shifting $z=e^{ik}$ to $q^2z$ in the Laurent product and comparing coefficients after cancellation. Hence $c_N(l)$ decreases for $l\ge0$, and $c_N(l)/c_N(0)$ tends to $q^{l^2}$ with that same upper bound.
+
+Write $R_N(m)=\int_\T(F_N(k)-F_N(\pi))|U_m(k)|^2\dd k$. At $N=0$ these numbers vanish. Since $(1+\cos k)|U_m(k)|^2=1-(-1)^m\cos(mk)$, adding the factor with $r=q^{2N+1}$ gives
+\[
+ R_{N+1}(m)=(1-r)^2R_N(m)+2r\big(c_N(0)-(-1)^m c_N(m)\big).
+\]
+The last difference is nonnegative and smallest at $m=2$ among positive $m$. Induction gives $0\le R_N(2)\le R_N(m)$. Divide by $c_N(0)$ and pass to the limit by the summable bound $q^{l^2}$.
+
+The cost above the $2\times2$ square is therefore at least $bL_a+aL_b-4L_2$. If both sides are at least two and one is larger, this is at least $L_2$. If a side is one, the bound is $L_1-4L_2$. Both exceed $.0003$ by the estimates below.
+
+\hd{Numerical inequalities and the selected phase}
+From the tie condition,
+\[
+ L_1/4=\sum_{j\ge0}(K_{4j+2}-K_{4j+4}),\qquad
+ L_2/4=\sum_{j\ge0}K_{2j+3}-2\sum_{j\ge1}K_{4j}.
+\]
+For $r=11/250>e^{-\pi}$ use $K_{n+1}\le r K_n$. Thus $L_1\ge4(K_2-K_3)$ and
+\[
+ 4K_3\big(1-2r/(1-r^4)\big)\le L_2\le4K_3/(1-r^2).
+\]
+The table gives the intervals certified by \code{check\_first\_checker.py}.
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Quantity & Lower & Upper\\
+\midrule
+$c_1$ & .41520305587 & .41520305588\\
+$S$ & 1.97014861760 & 1.97014861762\\
+$A$ & 1.35227048917 & 1.35227048922\\
+$L_2$ & .00052285004 & .00057441277\\
+\bottomrule
+\end{tabular}
+\end{center}
+They also give $L_1>.024$, $K_2>.0062$, $K_3<.00015$. To reproduce the table, bound the alternating sums for $v$ and $K_1,\ldots,K_{12}$ by the first $32768$ terms and the next term. Bound the rest by $rK_{12}/(1-r)$. Enclose every inverse three-halves power with consecutive integers at scale $10^{28}$ by squaring. Use \eqref{c1} and \eqref{energyA}.
+
+\subh{An algebraic lower bound on the square term}
+The following estimate avoids numerical integration. Write $q=e^{-t}$ and
+\[
+ H(q)=q-4q^4+7q^9-20q^{16},\qquad
+ P(q)=q(1-\tfrac{14}{5}q^3+\tfrac{15}{8}q^6)^2.
+\]
+We have $b'(t)\ge2H(q)$. For $q\le11/16$ use $b'(t)=2\sum_{j\ge1}(-1)^{j-1}j^2q^{j^2}$. From $j=4$ onwards the ratio of consecutive absolute values is at most $(5/4)^2(11/16)^9<1/5$. For $q\ge11/16$ the coefficients of $H(11/16+x)$ are nonpositive, and $b'(t)>0$. Since $P\ge0$, the tangent inequality gives $b'(t)^2\ge4(2HP-P^2)$. Termwise integration gives
+\[
+ 8\gamma\ge4\sum_{j=2}^{29}[q^j](2HP-P^2)\,j^{-3/2}>\frac{91}{200}.
+\]
+For the last comparison use $j^{-3/2}=\sqrt j/j^2$ and round each square root down or up to eight decimal places according to the sign of its coefficient. This proves $24\gamma>1.365$. The formal proof of Theorem 2 ends at \code{Dipolar.FirstExcitation.selection}. It needs only strict positivity of the gap. The sharper decimal intervals above are separate from that proof.
+
+There is one least flip per site in the N\'eel phase and one per two sites in the other phase. The counting proposition with $E_{\rm cut}=A$ gives \eqref{asymptotic} since $\dv=1$. At fixed $J=c_1<J_{\rm coex}(T)$, \eqref{support} and convexity imply that any translation-invariant Gibbs state's signal is at most $-2+O(e^{-a\beta})$. Its excess over $-2$ is twice the sum of the two probabilities of equal neighbors. Any zero-temperature limit therefore alternates on every bond and is translation invariant. This proves Theorem 2. \hfill$\square$
+\par

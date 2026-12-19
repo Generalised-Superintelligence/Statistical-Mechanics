@@ -1,0 +1,164 @@
+\sectionpage{10. Later checkerboards}{10 \quad The direction reverses after the first tie}
+Fix $p=3$. Return to the notation $K_n=K_n^-$, $\mu,v,L_m,A_m$ of Sections 7 and 8. For $w\ge2$ put
+\begin{equation}
+ A_\infty^*=12\zeta(3)-16+2\sqrt2,\qquad
+ A_w^*=A_\infty^*+16\int_\pi^\infty\frac{e^{-wt}}{1+e^{-wt}}\dd\mu(t).
+ \label{Aw}
+\end{equation}
+A star distinguishes these flip energies from the Gaussian factors $A_m(t)$. The first value $A_2^*$ equals $A$ in Theorem 2.
+
+\tagline{Theorem 4 \quad All later checkerboard crossings.}
+Fix $h\ge2$ and $J_0=c_h$. In either background $q_w(x,y)=u_w(x)(-1)^y$, $w=h,h+1$, the least costly nonempty finite flip is the alternating $2\times2$ square across a wall of $u_w$. These squares have cost $A_w^*$ and density $1/w$. Every other nonempty flip in that background costs more than $A_w^*+.046$.
+
+The first-order boundary at that fixed crossing satisfies
+\begin{equation}
+ \boxed{\quad J_{\rm coex}(T)=c_h-\frac h2\,T e^{-A_{h+1}^*/T}
+              \big(1+O_h(e^{-a_h/T})\big),\qquad a_h>0.\quad}
+ \label{later}
+\end{equation}
+At fixed $J=c_h$, translation-invariant Gibbs states match width $h+1$ on every fixed window except with exponentially small probability as $T\downarrow0$.
+
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Width $w$ & Wall square cost $A_w^*$ & Density & Role of heating\\
+\midrule
+1 at $c_1$ & $1.35227049$ & $1$ & Selected over width 2\\
+2 & $1.35227049$ & $1/2$ & Loses at both ties\\
+3 & $1.25540310$ & $1/3$ & Selected over width 2\\
+4 & $1.25317374$ & $1/4$ & Selected over width 3\\
+5 & $1.25311192$ & $1/5$ & Selected over width 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\color{grayblue}Energies are rounded. Width one uses the N\'eel cost at $c_1$ only. The preference in the table refers to each fixed zero-temperature tie at sufficiently small positive temperature.}
+
+At the first tie the two costs agree and the number of squares decides. At all subsequent ties the wider phase has fewer squares, each strictly cheaper. Any fixed positive cost difference dominates the multiplicity ratio at sufficiently small temperature.
+
+\hd{Keeping one more term in the product}
+Here $J=c_h$, $h\ge2$. The line comparison of Section 7 gives minima precisely at lengths $h,h+1$. Put $g=F_1-F_h>0$, with $F_j$ the equal-run line energy. For each $j$, $F_1-F_j$ is nondecreasing in $J$. The crossings tend to $J_*=\sum_{n\ge1}nK_n$, by geometric decay. At $J_*$ the constant line minimizes. Therefore
+\[
+ 0<g\le2(J_*-D_1^-)<.026.
+\]
+Take a periodic spin array. A site is active along an axis when at least one immediate neighbor along the axis has the same sign. By the line bound each axis contributes an excess over the N\'eel value of at least $-g$ times the active fraction. On a unit square with spin sum $P$, exactly $P^2/4$ corners have both incident bonds joining equal spins, by the three possible sign splits. Any site active in both directions is such a corner on some square. Thus the sum of the two active fractions is at most $1+\E P^2/4$. Here expectations are period averages.
+
+\subh{A cost for changes in the mixed difference}
+In \eqref{anchor} replace the level $\lambda$ by the N\'eel energy and use the same subtractions. Relative to $q_w$ the line contribution is now at least $-g\E P^2/4$ since the N\'eel energy is $g$ higher. For the residual retain an extra Jacobi coefficient. Writing $X=1+\cos k$ in this calculation,
+\[
+ \Theta_t(k)-b(t)\ge b'(t)X+C(t)X^2,\quad
+ C(t)=\tfrac16(b''(t)+b'(t)),\quad
+ \eta_2=\tfrac14\int b'(t) C(t)\dd\omega(t).
+\]
+The formula follows by comparing the second and fourth angular derivatives at $\pi$. All higher product coefficients are nonnegative.
+
+For a finite flip $F$ set $D=\nabla_x\nabla_y[(-1)^{x+y}q_w\one_F]$. As in Section 8, $P_z=-2(-1)^{z_1+z_2}D_z$. The Fourier residual annihilates $q_w$ since one frequency is $\pi$. In the staggered variables each extra factor $1+\cos k$ multiplies the mixed-difference norm by the squared difference multiplier divided by two. Keeping the two cross terms and periodizing gives
+\begin{equation}
+ E_{q_w}(F)\ge4(\gamma-g/4)\|D\|_2^2+
+       \eta_2(\|\nabla_xD\|_2^2+\|\nabla_y D\|_2^2). \label{extra}
+\end{equation}
+In particular no eigenfunction identity for the full convolution on $q_w$ was used.
+
+\hd{Reducing every flip to two possible widths}
+Each nonzero row of $D$ sums to zero, so it takes both signs. Its variation, including endpoints, is at least four. Squared differences dominate absolute differences on integers. There are at least two nonzero rows and two nonzero columns, whence
+\[
+ \|\nabla_x D\|_2^2+\|\nabla_y D\|_2^2\ge16 .
+\]
+Using $\gamma>.05779$, $g<.026$ and $\eta_2>.01319$ below, every flip with $\|D\|_2^2\ge6$ costs more than $1.44$. Otherwise the integer rectangle argument of Section 8 applies. The rectangle must have alternating spins throughout. Since $w\ge2$ it has width one or two horizontally, straddling a wall in the latter case.
+
+\subh{The direct window estimate}
+The preceding line argument also gives \eqref{input} at these ties. Retain $g$ times the probability of both axes being inactive in the sum of active fractions. The line bounds retain the positive costs for runs outside $\{1,h,h+1\}$, including a constant line, and for adjacent unequal lengths in that set. These costs follow from strict concavity and the square remainder in Section 7, using $|z_{i+1}-z_i|\ge (1-2\xi)\xi^{h+1}$ at an unequal pair on $4\le t\le5$. Also keep $(\gamma-g/4)\E P^2$. If all these local tests pass, vanishing plaquette sums make the array staggered along one axis. On the other, simultaneous inactivity is forbidden and the runs must all have the same length $h$ or $h+1$. The finite-window and periodization argument of Section 7 now proves \eqref{input} for each fixed $h$.
+
+\subh{Exact energy of the rectangle}
+For a horizontal interval $I$ of length $a=1,2$ denote by $M_{w,I}$ its flip cost in the effective line kernel $p_n=K_n-J\one_{n=1}$ on $u_w$. This is nonnegative by the line comparison applied to widely spaced copies. For a rectangle $I\times[1,b]$ the exact cost is
+\begin{equation}
+ bM_{w,I}+a L_b+2\int A_a(t)A_b(t)\dd\omega(t). \label{rectcost}
+\end{equation}
+The horizontal and vertical line sums follow by applying the anchored identity row by row and column by column, with $L_b$ now evaluated at $J=c_h$. The residual has no linear term in the flipped spins and the rectangle is alternating, giving the same product of Gaussian factors as in Section 8. The one-step and two-step comparisons still give $L_b\ge L_2$ for every $b\ge1$, since $J$ contributes the same amount to every $L_b$.
+
+\hd{Comparing all heights}
+For a single horizontal site at a wall, say $x=0$, the line cost is
+\begin{align}
+ \ell_w&=-2\sum_{n\ge1}p_n\big(u_w(n)+u_w(-n)\big)\notag\\
+       &=4\sum_{m\ge1}(-1)^{m-1} K_{mw}
+         =4\int_\pi^\infty\frac{e^{-wt}}{1+e^{-wt}}\dd\mu(t). \label{linewall}
+\end{align}
+The two terms cancel unless $w$ divides $n$. In particular the exchange correction cancels. The full cost of one spin there is $-4(v+J)+\ell_w$ by summing the column at horizontal distance zero separately. This is the same at the other side of the wall by reflection followed by sign reversal.
+
+For the $2\times2$ square across the wall, sum the four one-spin costs and add $-16(1-J)+2\sqrt2$ for the internal pairs, as in \eqref{energyA}. This proves \eqref{Aw}, with $A_w^*\le A_2^*<1.353$ and strict decrease. Their density is the horizontal wall density $1/w$.
+
+\subh{One column}
+Discard $bM_{w,I}$ in \eqref{rectcost}. By the exact comparison of Section 8, $A_b(t)\ge A_2(t)$ at every scale and $L_b\ge L_2$. The cost is at least
+\[
+ L_2+2\int A_1 A_2\dd\omega=-8v-4-4J>1.44 .
+\]
+For the equality, a vertical pair without the horizontal line cost has two contributions $-4(v+J)$ and internal correction $-4(1-J)$.
+
+\subh{Two columns}
+At height one the cost is the same as for that vertical pair at a wall, including its horizontal line cost. For height $b\ge3$ the excess over height two is at least
+\[
+ (b-2)M_{w,I},\qquad
+ M_{w,I}=2\ell_w+4(J-K_1)\ge4(c_2-K_1)>.047 .
+\]
+Both the vertical term and the corner term are minimal at height two. This proves the claimed uniform gap above the wall square in each phase.
+
+\hd{Selecting the wider phase}
+\subh{Bounds for the uniform constants}
+The script \code{check\_next\_checkers.py} uses the line enclosures of Section 8. Bound the tail of $\sum nK_n$ by $K_{12}r(13-12r)/(1-r)^2$ for $r=11/250$, and use the alternating form of \eqref{linewall}. This gives
+\begin{align*}
+ .43941990286&<c_2<.43941990287,\qquad 4(c_2-K_1)>.047,\\
+ .44031223598&<J_*<.44031223600,\qquad 2(J_*-D_1^-)<.02542,\\
+ 1.25310996266&< A_\infty^*<1.25310996267.
+\end{align*}
+For lower bounds on $\gamma,\eta_2$ use the positive parts of
+\[
+ 2e^{-t}-8e^{-4t}+18e^{-9t}-32e^{-16t},\qquad
+ 4e^{-4t}-24e^{-9t}
+\]
+for $b'$ and $C$ respectively. These follow from the alternating series for $t\ge1/2$ and positivity. Keep only $[1/2,8]$ at mesh $1/2000$ for $\gamma$ and $[1/2,5]$ at mesh $1/1000$ for $\eta_2$. On each panel bound each exponential term by its less favorable endpoint, and $\sqrt t$ by its left value rounded down. For mesh $\delta$ use the Taylor sums of degrees $19,20$ for $e^{-\delta}$ and outward integer multiplication at scale $10^{28}$. Using $\sqrt\pi<1.773$ gives $\gamma>.05779$ and $\eta_2>.01319$.
+
+\subh{Pressure and the large-width limit}
+At energy $A_{h+1}^*$ the density difference is $-1/(h+1)$. Applying \eqref{count} with this cutoff, then dividing by $\dv=2/[h(h+1)]$, proves \eqref{later}. At fixed $c_h$ the exchange is above the new curve. The lemma at the end of Section 9 proves selection. \hfill$\square$
+
+The gap $.046$ is within a single background. Across the two backgrounds the difference satisfies
+\[
+ A_h^*-A_{h+1}^*\sim32\pi\sqrt2(1-e^{-\pi})h^{-3/2} e^{-\pi h}.
+\]
+Indeed $\dd\mu/\dd t=4\sqrt{2\pi}\sqrt{t-\pi}(1+O(t-\pi))$ near $\pi$. Rescale $t-\pi$ by $1/h$ in \eqref{Aw} and use the exponentially smaller tail away from $\pi$. Therefore even the first two competing excitations approach degeneracy exponentially fast. The fixed-$h$ formula does not justify a uniform conclusion at $J_*$.
+
+\hd{Resolving the next terms}
+At $h\ge3$ we have $A_h^*-A_{h+1}^*\le A_3^*-A_\infty^*<.046$. Thus the spectrum through $A_h^*$ consists only of wall squares in both phases. The case $h=2$ has a different second term.
+
+\subh{A six-spin change}
+For any participating width $w\ge3$ let $B_w^*$ be the cost of the alternating wall rectangle of width two and height three. Each of its six spins has single cost $S_w=-4(v+J)+\ell_w$. There are seven nearest-neighbor pairs, four diagonal pairs, two pairs at distance two and two at distance $\sqrt5$. Hence
+\[
+ B_w^*=6S_w-28(1-J)+4\sqrt2+1-8/5^{3/2}.
+\]
+The identity $B_w^*-A_w^*=6\zeta(3)-11+2\sqrt2-8/5^{3/2}+4J+2\ell_w$ makes it possible to separate the next level without resolving two close decimal values. Write $r=e^{-t}\le1/20$. From \eqref{linewall} we have $3.99K_n\le\ell_n\le4K_n$ for $n\ge2$. In $c_2-K_1=3D_2^--2D_3^--K_1$, the integrand divided by $r^2$ is
+\[
+  \frac{2-3r-2r^2-r^4}{(1+r^2)(1+r^3)}\in[2-13r/4,2].
+\]
+Integration gives $2K_2-13K_3/4\le c_2-K_1\le2K_2$.
+
+Here are the margins needed for the comparison. The alternating line sums give $K_1<.4278$, $.00616<K_2<.006316$ and $K_3<.00022$. Hence $\ell_w<.00088$ and $A_2^*-A_w^* >.094$ for $w\ge3$. The constant term in $B_w^*-A_w^*$ is less than $-1.6744$. Since $J<.444$ and $4(J-K_1)>.046$,
+\[
+ A_w^*+.046<B_w^*,\qquad
+ B_w^*+.007<\min\{A_2^*+.046,\ A_w^*+2M_{w,I}\}.
+\]
+The first inequality follows from the height comparison. The second excludes the one-column, height-one and nonrectangular alternatives and all heights at least four. Thus $B_w^*$ is the second energy, of density $1/w$.
+
+At $J=c_2$, the upper bound on $c_2-K_1$ gives $B_3^*-A_3^*<.090$, so $B_3^*<A_2^*$. For the opposite comparison with height four, the $K_2$ terms cancel in the lower bound.
+\[
+ A_3^*+2M_{3,I}-A_2^*
+ =8\ell_3-4\ell_2+8(c_2-K_1)
+ \ge 8\ell_3-26K_3>5K_3>0.
+\]
+This separates the entire spectrum through $A_2^*$ from the higher rectangles.
+
+\subh{A two-term law and one exception}
+Write $e(x)=e^{-x/T}$ and $j_h=(J_{\rm coex}(T)-c_h)/T$ at the indicated crossing. Use \eqref{twoseries} with $E_{\rm cut}=A_h^*<2 A_{h+1}^*$. For positive $a_h$ this gives
+\begin{align*}
+ j_2&=-e(A_3^*)-e(B_3^*)+\tfrac32 e(A_2^*)+O(e(A_2^*+a_2)),\\
+ j_h&=-\tfrac h2 e(A_{h+1}^*)+\tfrac{h+1}2 e(A_h^*)+O_h(e(A_h^*+a_h)),\qquad h\ge3.
+\end{align*}
+Thus even the second term at the second crossing would be missed by comparing just the lowest flip in each phase. All coefficients are for the infinite-volume pressure construction at fixed width.
+\par

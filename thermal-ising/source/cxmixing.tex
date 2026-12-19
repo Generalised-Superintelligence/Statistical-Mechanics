@@ -1,0 +1,127 @@
+\sectionpage{F. Purity at a crossing}{F \quad Purity from spatial deletion}
+We strengthen the conclusion of Appendix E. The argument uses the
+same smallness condition as the surface estimate. Its main point is to
+keep track of the position of a deleted site, even for an observable
+that depends on the entire assembly.
+
+\tagline{Proposition.}
+The laws in Appendix E can be chosen extremal. Their spin means have
+the symmetries of the corresponding pattern. There is a nonnegative
+matrix $W$, common to all the patterns at the crossing, with row and
+column sums at most $3\eta$, such that for bounded local tests $f,g$
+supported on disjoint sets $S,T$,
+\begin{equation}
+ |\cov(f,g)|\le 6\|f\|_\infty\|g\|_\infty
+       \sum_{i\in S}\sum_{j\in T}W_{ij}. \label{spatialdeletion}
+\end{equation}
+In particular the connected spin correlations are absolutely summable.
+The exchange is unique among those admitting all these phases at the
+stated accuracy.
+
+\hd{Two spatial costs}
+Use the objects of Appendix B at any positive cutoff in Appendix E.
+Write $p_\gamma=\pr_h(\gamma\in A)$. Uniformly over all allowed
+exterior fields,
+\[
+ \sum_{\gamma:\,i\in F_\gamma,\,k\in N_\gamma}p_\gamma
+ \le H_{ik}:=\sum_{m\ge1}(Ke^{-\tau})^m
+             {\bf1}_{\{|k-i|_\infty\le 2m+1\}}.
+\]
+Indeed, each projection of the filled body is contained in the
+corresponding projection of its support. A walk of length $2m$ visits
+the support. Count its records through $i$ by $K^m$, and apply the
+suppression estimate to the sum over fillings of each record. Since
+$(4m+3)^2\le64^m$ for $m\ge1$, the row and column sums of $H$ are
+bounded by $\eta=\sum_{m\ge1}(64Ke^{-\tau})^m$.
+
+The second cost comes from the interaction. Take the nonnegative
+matrix $M$ of Appendix E with entries
+$M_{ij}=(v+r)(i-j)$ and row and column sums $B$.
+For disjoint bodies,
+$|J_{\gamma\delta}|\le\sum_{i\in F_\gamma,j\in F_\delta}M_{ij}$.
+We seek nonnegative matrices with
+\[
+ W\ge HY,\qquad Y\ge I+W+2MW.
+\]
+Start both at zero, truncate the intermediate sums to a finite set
+and iterate the two right sides simultaneously. Each entry increases
+with the number of steps and with the truncation set. Row and column
+sums stay below $3\eta$ for $W$ and $3$ for $Y$, since
+$1+3\eta(1+2B)\le3$ by \eqref{dilute}.
+Take the increasing limit. It suffices below that the inequalities
+hold for every finite choice of intermediate sites.
+
+\hd{Conditioning on a covering object}
+Suppose inserting $\gamma$ changes $g$ by at most
+$\sum_{j\in N_\gamma}u_j$, with $u$ nonnegative and finitely supported.
+Set $d=Yu$, $b=Wu$. Write $E$ for expectation on $D$, $E_i$ for
+expectation on $D\setminus\{i\}$ and $E_\gamma$ for conditioning on
+the presence of $\gamma$. We claim that
+\begin{align}
+ |Eg-E_i g|&\le b_i,\label{delspace}\\
+ \sum_{\gamma:\,i\in F_\gamma}p_\gamma |E_\gamma g-Eg|&\le2b_i.
+ \label{pinspace}
+\end{align}
+For the induction on $|D|$, take $\gamma$ covering $i$. Starting
+from the vacant law at $i$, delete the rest of $N_\gamma$ at cost
+at most $\sum_{k\in N_\gamma}b_k$. On the remaining sites interpolate
+the source by $tJ_{\gamma\cdot}$, $0\le t\le1$. The derivative of the
+mean of $g$ there is
+\[
+ \sum_\delta J_{\gamma\delta}p_\delta(t)
+    \big(E_{\delta,t}g-E_tg\big).
+\]
+Both expectations refer to the smaller region. Thus \eqref{pinspace}
+bounds the absolute derivative by
+$2\sum_{k\in F_\gamma,j\in D\setminus N_\gamma} M_{kj} b_j$.
+Finally insert $\gamma$. The total change is at most
+$\sum_{k\in N_\gamma}d_k$. Weight by $p_\gamma$ and sum over the
+choices covering $i$. The result is at most $(Hd)_i\le b_i$.
+Vacancy has conditional law $E_i$, so this proves \eqref{delspace}.
+Centering the same absolute deviations at $Eg$ instead of $E_i g$
+costs at most another $b_i$, proving \eqref{pinspace}.
+
+\subh{Reveal the sites of one test}
+For spin tests, extend the spin reading to arbitrary assemblies by
+taking the union of the sets of disagreements with the background.
+This agrees with the physical array for every legal assembly. Take
+$u=2\|g\|_\infty{\bf1}_T$. Reveal whether a site of $S$ is vacant
+and, if occupied, which object covers it. Each conditional law is
+again an admissible gas. With a revealed object held fixed, the same
+insertion bound holds for $g$ and $f$ reads one fewer site.
+By \eqref{delspace} and \eqref{pinspace} the mean absolute change
+of the conditional expectation of $g$ is at most $3b_i$.
+The covariance of the two conditional means therefore costs at most
+$3\|f\|_\infty b_i$. Repeat on the remaining conditional covariance.
+Once all the sites of $S$ have been read, $f$ is fixed. Summation
+gives \eqref{spatialdeletion}.
+
+\hd{Passage to the spin law}
+Take a growing square of centers at full cutoff. The flip identity
+holds eventually at each fixed site. Any weak limit is a Gibbs law
+and retains the local bounds. For a fixed cylinder test $f$, the
+right side of \eqref{spatialdeletion} tends uniformly to zero for
+tests $g$ of norm at most one supported outside a growing box. By
+uniform approximation this also holds for continuous exterior tests.
+If $\mu=a\nu+(1-a)\rho$ were a nontrivial mixture of Gibbs laws,
+choose $f$ with $\nu f\ne\rho f$. Its conditional expectation given
+the exterior is a continuous exterior test by summability of the
+interaction. Its covariance with $f$ is at least
+$a(1-a)(\nu f-\rho f)^2$, a contradiction.
+
+Any lattice isometry preserves the eight-neighbor relation and
+therefore the centered squares obtained by iterating it. At full
+cutoff the table consists of all spin configurations whose windows
+outside the square agree with the reference. An isometry fixing the
+pattern maps this table to the table at the image center, preserving
+the physical energy difference. Compare the two means by deleting
+down to the intersection of the squares. For the spin at $j$,
+\eqref{delspace} bounds their difference by twice the sum of
+$W_{ij}$ over the symmetric difference. This vanishes by column
+summability. Thus the limiting means have the stated symmetries.
+
+Finally, at two proposed exchanges $J<K$, use the supporting pressure
+inequalities for the wider pattern at $J$ and the narrower pattern
+at $K$. Adding them gives
+$0\ge \beta(K-J)(\dv-16e^{-a\beta})$, which is impossible at the
+temperatures in Appendix E.

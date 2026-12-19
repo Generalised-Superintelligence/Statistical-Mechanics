@@ -1,0 +1,63 @@
+\sectionpage{4. Checkerboards}{4 \quad The entire checkerboard sequence}
+We anchor at $(\pi,\pi)$. Write $b(t)=\theta_t(\pi)$ with $\theta_t(k)=\sum_{n\in\Z}e^{-tn^2}\cos(nk)$ and $\dd\omega(t)=t^{1/2}\dd t/\Gamma(3/2)$. The dipolar part of \eqref{fourier} is
+\[
+ \tfrac12\int_0^\infty(\theta_t(\theta)\theta_t(\phi)-1)\,\dd\omega(t).
+\]
+Jacobi's product \cite{DLMF} gives
+\[
+ \theta_t(k)=b(t)\prod_{j\ge1}\left[1+
+ \frac{2e^{-(2j-1)t}}{(1-e^{-(2j-1)t})^2}(1+\cos k)\right],
+ \qquad b(t)>0.
+\]
+Thus $\theta_t(k)-b(t)\ge b'(t)(1+\cos k)$, since the linear coefficient is the angular second derivative at $\pi$, equal to $b'(t)$. Set
+\[
+ \gamma=\tfrac18\int b'(t)^2\dd\omega(t),\qquad
+ P=s_{00}+s_{10}+s_{01}+s_{11}.
+\]
+Subtract the two restrictions with one argument $\pi$ and restore the value at $(\pi,\pi)$. The remaining product has the lower bound just given, and $\E P^2$ has multiplier $4(1+\cos\theta)(1+\cos\phi)$. In terms of the two $K^-$ line energies and the N\'eel energy $e_{\Ne}$ this gives
+\[
+ e_{J,0}\ \ge\ e_{\Ne}+\sum_{i=1}^2(\mathcal F_i^- -F_1^-)+\gamma\E P^2.
+\]
+
+\subh{One site cannot take both line gains for free}
+Write $g=F_1^--\min_hF_h^-$, including the constant. At a site call a direction active if the site has a same-sign neighbour in that direction, either way. Inactivity means $H=1$. The line lemma bounds the expected gain on that axis by $g$ times its activity probability. On a square the number of corners where both incident edges connect equal spins is $P^2/4$, as the three sign splits show. A site active in both directions has at least one such corner, so its probability is at most $\E P^2/4$ by stationarity. Also $8|\E s_0|\le\E P^2$ since $P$ is even and $\E P=4\E s_0$. Hence
+\[
+ e_{J,B}\ge e_{\Ne}-g+(\gamma-g/4-|B|/8)\E P^2 .
+\]
+For $J\le\Jst$ the gain increases to $\eps=2(\Jst-D_1^-)$. This comparison already gives a field interval, since Appendix B gives $8\gamma-2\eps>0.4177$. We next improve it by retaining the higher powers in the product.
+
+\subh{Separating the magnetization from the plaquette cost}
+Put $C=\E P^2/4$, $M=2|\E s_0|$ and $U_i=1+\cos k_i$. Thus $C=\int U_1U_2\,\dd\sigma\ge M$. The same lower bound holds for every nonconstant monomial in the $U_i$. Indeed, for $a,b\ge0$ with $a+b>0$, write $Z=(1+T_1)^a(1+T_2)^b s_0$ with $T_i$ the unit translations. This is a sum of $2^{a+b}$ signs, counted with multiplicities. Since $Z$ is even,
+\[
+ \int U_1^aU_2^b\,\dd\sigma=2^{-a-b}\E Z^2
+ \ \ge\ 2^{1-a-b}|\E Z|=M .
+\]
+Let $\Delta_t(k)=\theta_t(k)-b(t)$ and $S=\int\Delta_t(\pi/2)^2\,\dd\omega(t)$. In the product $\Delta_t(k_1)\Delta_t(k_2)$ keep the term $b'(t)^2 U_1U_2$ exactly and apply the monomial inequality to the rest. Their coefficient sum is $\Delta_t(\pi/2)^2-b'(t)^2$ by evaluation at $U_1=U_2=1$. Positivity permits monotone convergence. The mixed part of the energy is therefore at least $4\gamma(C-M)+SM/2$. The two line gains together cost at most $g(1+C)$, so
+\begin{equation}
+ e_{J,B}-(e_{\Ne}-g)\ge (4\gamma-g)(C-M)
+              +\tfrac12(S-2g-|B|)M . \label{split-field}
+\end{equation}
+
+\subh{Rational estimates}
+We give elementary bounds sufficient for \eqref{split-field}. For $t\ge1$ and $r=e^{-t}\le3/8$ the alternating series for $b'$ gives $b'(t)\ge2r-8r^4\ge5r/4$. The density of $\omega$ is at least one there. Thus $4\gamma\ge25e^{-2}/64>25/512$.
+For $K^-$, \eqref{mu} gives $\xi=e^{-t}<1/20$ on the support. The formula for $D_1^-$ in Section 3 gives
+\[
+ \Jst-D_1^-=\int \frac{2\xi^2}{(1-\xi)^2(1+\xi)}\,\dd\mu_-(t)
+ \ \le\ \frac{800}{379}K_2^-<\frac1{75}.
+\]
+Indeed $K_2^-\le 1/8+2\sum_{j=1}^{20}(-1)^j(4+j^2)^{-3/2}<0.006316$ by the alternating series bound.
+
+To estimate $S$, set
+\[
+ p(r)=2(r-2r^4+r^9+r^{25}-2r^{36}),\qquad
+ a(r)=2r(1-r^3)^2(1-r^6).
+\]
+Then $\Delta_t(\pi/2)\ge p(r)$. Starting at frequency seven the multipliers $\cos(n\pi/2)-(-1)^n$ repeat in blocks $1,0,1,-2$ with decreasing weights $r^{n^2}$. Since $a(r)\ge0$, the tangent inequality for the square gives
+\[
+ S\ge\int a(r)(2p(r)-a(r))\,\dd\omega(t)
+   =\sum_{j=1}^{49}\frac{[r^j]\,a(r)(2p(r)-a(r))}{j^{3/2}}>0.654 .
+\]
+For the last two finite sums, bracket $j^{-3/2}$ between $d_j/10^9$ and $(d_j+1)/10^9$, where $d_j=\lfloor\sqrt{\lfloor10^{18}/j^3\rfloor}\rfloor$. Rounding according to the signs gives an upper bound $0.006315578$ on the first sum including $1/8$ and a lower bound $0.654014768$ on the second.
+
+For $|B|\le3/5$ both coefficients on the right of \eqref{split-field} exceed $1/3000$. The claimed patterns attain the bound. Equality forces $P=0$ on every square almost surely. Multiplying spins by $(-1)^{x+y}$ now gives a sign array with zero mixed first difference. Such an array is $a(x)+b(y)$, so at most one summand varies, since two nonconstant summands give at least three values. The line equality from Section 3 selects precisely the stated checkerboards or the limiting stripe. Stationarity gives uniform weight within each orbit.
+\par

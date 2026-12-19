@@ -1,0 +1,101 @@
+\sectionpage{3. Tuning the pressures}{3 \quad Restricted pressures and the induction}
+For $q\in\calP_i$ define the zero-source pressure
+\[
+ \PP_{N,i}(z,V,u,\beta)=\lim_{D\uparrow\Z^2}|D|^{-1}\log Z_{q,N}(D,0)
+\]
+on growing squares. It exists at fixed finite parameters, before any probability estimates. To see this, take a square of side $l$ and pack an arbitrarily large square with copies translated by multiples of $n$ with a gap of at least one and at most $n+1$ between them. On the gaps use $q$. Taking all independent legal fillings gives a subset of the large-domain fillings, with the local terms adding exactly and the pure $g$ term on the gaps. Per tile site the absolute error from interactions between tiles is at most
+\[
+ C\beta\sum_r |V(r)|\min(1,|r|_1/l)=o(1)\qquad(l\to\infty).
+\]
+The uncovered fraction in the large-volume limit is $O_n(1/l)$. Taking a subsequence of $l$ achieving the upper limit therefore bounds the lower limit by the upper one from below. This proof also works for varying positions of the squares. The result is constant within the orbit by symmetry. All normalized logs are Lipschitz in $z,u,\beta$ on compact sets and in $V$ in the $\ell^1$ norm, uniformly in the cutoff, by bounded energies per site. The same holds for the limits.
+
+\subh{The induction target}
+For all sufficiently large $\beta$, every $V,u$ and every $N$, construct $z_N=z_N(V,u,\beta)$ where the two pressures agree. Write $\PP_N$ for their common value there. The second part of the induction at that point is the absolute estimate
+\begin{equation}
+ \big|\log Z_{q,N}(D,h)-\PP_N \,\#D\big|\le P(D) \label{absolute}
+\end{equation}
+for every pattern, finite set and admissible exterior. We actually obtain an exponentially small coefficient of $P(D)$.
+
+For $N=0$, $z_0=0$ and $\PP_0=0$ work. At step $N\ge1$ we first prove contour suppression on the whole strip
+\begin{equation}
+ |z-z_{N-1}(V,u,\beta)|\le 1/N. \label{strip}
+\end{equation}
+Then we find a new pressure crossing there and prove \eqref{absolute} at the new one. In particular no equality of the two phases' thermal entropies is assumed.
+
+\hd{Uniform suppression near the previous root}
+Let $\eta$ denote $e^{-a(\beta+u)}$ with $a>0$ depending only on the fixed model. We may decrease the exponent a fixed number of times to absorb polynomial factors. Constants in the induction are independent of $N$. We keep $|z_N|\le 1$ by a summable displacement estimate below, so $|z|\le2$ on \eqref{strip}.
+
+\subh{Erasure}
+Prescribe exterior-disjoint outermost contours. To remove one, $\gamma$ with support $S$, hold all other outermost hulls and their complete contents fixed. Its factor from the isolated finite core, the penalty and all pair and exterior terms involving its own bad centers is at most
+\[
+ \exp[-(\beta\kappa/2+u)|S|/A_0].
+\]
+Indeed the tail and source terms cost at most $\beta\kappa/8$ per such center by Section 2. Keep all interactions among the remaining fields. Removing or restoring the $g$ terms in $F_\gamma\setminus\bigcup_iD_i$ costs at most $C|S|$ in the log by boundedness. On each $D_i$, the $g$ terms are those of the corresponding hole filling, including near its boundary. Every stencil crossing the seam there sees the same pure collar. The same applies after erasure with the exterior label.
+
+Replace each hole label by $q$ in turn, holding all other fillings fixed before summing. The conditional sums are exactly \eqref{partition} with the actual other values of $X$ appended to the exterior marks and zero at the removed centers. The bound $N-1$ is automatic since $|D_i|<N$. At $z_{N-1}$ the log ratio costs at most $2P(D_i)$ by \eqref{absolute}. At the actual $z$ it costs at most
+\[
+ 2P(D_i)+2G_0 |D_i|/N .
+\]
+The sum of the second terms is at most $2G_0$, since the holes are disjoint in $F_\gamma$. The first terms sum to at most $2C_0|S|$. Once the labels match, the resulting fillings are legal competitors after erasure, as in \cite[Sec.~6]{Thermal}. Different retained exterior configurations give disjoint competitors.
+
+Absorbing these costs and repeating gives, for some fixed $\tau>0$,
+\begin{equation}
+ \pr(\gamma_1,\ldots,\gamma_j\text{ all outermost})
+       \le e^{-\tau(\beta+u)\sum_k |S_k|} . \label{supp}
+\end{equation}
+The estimate remains true when a list of other particular contours of area exactly $N$ is forbidden. Such contours are necessarily outermost, and erasure cannot introduce one, since every new hull lies in a hole of area less than $N$.
+
+\hd{What the two-copy comparison gives}
+We need only the two-copy argument of \cite[Sec.~7]{Thermal}. Its input is \eqref{supp} for independent samples with the same absolute exterior label. The extra $g$ term is invariant in the sum over the two copies under exchanges of entire components of the union of filled hulls, as checked in Section 2. The proof is therefore unchanged. In particular for identical parameters and bounded local spin functions $F,G$ the covariance is at most
+\[
+ C\|F\|_\infty\|G\|_\infty\sum_{x\in\supp F,\ y\in\supp G}\Psi(x-y)
+\]
+in absolute value. At zero source, the difference of the means of $F$ in domains $D,D'$ is at most
+\begin{equation}
+ C\|F\|_\infty\sum_{x\in\supp F,\ y\in D\sym D'}\Psi(x-y).
+ \label{pins}
+\end{equation}
+Here $D\sym D'$ is the symmetric difference. A test of $X$, $g$ or a bad indicator may use the center as its support, since those quantities move with the whole hull and have their reference values elsewhere. The same proof covers a product of two such tests with their two centers. The covariance bound holds for identical admissible exterior fields as well, using \eqref{supp} for those fields.
+
+\subh{Spatial moments}
+For $0<\alpha\le1$ define $M_\alpha(K)=\sum_r |r|_1^\alpha |K(r)|$. The path proof gives
+\begin{equation}
+ \|\Psi\|_1\le C\eta,\qquad M_\alpha(\Psi)\le C\eta[1+ M_\alpha(V)] .
+ \label{moments}
+\end{equation}
+Indeed the hull kernel $H$ summing the suppression weights of outer hulls containing two specified sites has an exponentially weighted mass at most $C\eta$. The link kernel is $L(r)=\one_{\{|r|_\infty\le1\}}+C\beta|V(r)|$. One can take $\Psi=\sum_{j\ge0}(H*L)^{*j}*H$. For $\beta$ large the ratio in mass is less than $1/2$. Use $|x+y|_1^\alpha\le |x|_1^\alpha+|y|_1^\alpha$ and sum the differentiated geometric series to obtain \eqref{moments}.
+
+For all cutoffs a common summable majorant is obtained by replacing $|V|$ by $|V_*|$. It has finite half moment for $p>5/2$. For kernels active only through radius $2R$, the first moment is bounded by $C\eta\,d(R)$, where
+\[
+ d(R)=
+ \begin{cases}
+  R^{3-p}&5/2<p<3,\\
+  1+\log(2R)&p=3,\\
+  1&p>3 .
+ \end{cases}
+\]
+
+\hd{Derivatives and the new pressure root}
+At zero source, \eqref{pins} gives a unique auxiliary infinite-volume limit at the current cutoff. These limits need not yet be Gibbs measures of the original model. The local convergence is uniform on compact subsets of the open strip, by the common summable majorant. More explicitly, the local errors in a square are small at all sites a large fixed distance from its boundary by the tail sum of the majorant. The remaining sites have vanishing fraction. The limits are periodic and covariant under symmetries.
+
+Thus the derivatives of the finite normalized log sums converge locally uniformly to the period averages of the corresponding infinite expectations. For terms involving a whole kernel, first restrict to finitely many displacements and then use the uniform $\ell^1$ tail. This proves continuous differentiability of $\PP_{N,i}$ in $z,u,\beta$ in the strip interior, and along each shell in $t$, with one-sided versions at endpoints. In particular,
+\begin{align}
+ \partial_z\PP_{N,i}&=i+O(\eta),&
+ \partial_u\PP_{N,i}&=O(\eta),&
+ \partial_t\PP_{N,i}&=O(\beta\eta\|W_R\|_1).
+ \label{derivatives}
+\end{align}
+The observables are $g_x$, minus the bad indicator and $-\tfrac{\beta}{2}\sum_yW_R(x-y)X_xX_y$. Their deviations from the pure values have these bounds by \eqref{supp} and the count of hulls covering a site.
+
+\subh{One area layer at a time}
+At $z=z_{N-1}$ forbid individually each area-$N$ contour allowed in the finite domain. By the last observation after \eqref{supp}, each exclusion costs in the log at most $2e^{-\tau(\beta+u)|S|}$ even after earlier exclusions, using $-\log(1-v)\le2v$ for $v\le1/2$. The final partition function is that at cutoff $N-1$. Since $|S|\ge\sqrt N/2$ for a nonempty hull of area $N$, the count per site gives
+\[
+ 0\le\PP_{N,i}(z_{N-1})-\PP_{N-1,i}(z_{N-1})
+       \le C e^{-a(\beta+u)\sqrt N}.
+\]
+Now $\partial_z(\PP_{N,1}-\PP_{N,0})=1+O(\eta)\ge1/2$. The last bound is much smaller than $1/N$, uniformly for large $\beta$. There is a unique root within the strip, with
+\begin{equation}
+ |z_N-z_{N-1}|\le C e^{-a(\beta+u)\sqrt N}. \label{increment}
+\end{equation}
+The sum over $N$ is less than one for large $\beta$, justifying the bound used for the next step. This construction uses only the previous area layer's surface estimate.
+\par

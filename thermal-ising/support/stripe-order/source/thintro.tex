@@ -1,0 +1,63 @@
+\maketitle
+\begin{abstract}
+We give a proof of low-temperature stripe order for scalar Ising spins on $\Z^2$ with a nearest-neighbor ferromagnetic interaction and a competing inverse-cube tail. In particular, for $4/5\le J\le 1$ we obtain four distinct extremal Gibbs states close to the alternating horizontal and vertical stripe patterns. This case requires no computer-assisted ground-state result. We also give a short independent proof for a width-two interval. The argument also works for every fixed exchange strictly inside an ordinary stripe band, using the local energy bound from the ground-state estimate in \cite{D}.
+
+\end{abstract}
+\begin{center}
+\begin{tikzpicture}[x=.204cm,y=.204cm]
+\foreach \r in {0,...,3}{
+\foreach \i in {0,...,13}{\foreach \j in {0,...,9}{
+\pgfmathtruncatemacro{\q}{mod(ifthenelse(\r<2,\i,\j)+\r,2)}
+\pgfmathtruncatemacro{\e}{ifthenelse(mod(53*\i+29*\j+41*\r,67)==21,1,0)}
+\pgfmathtruncatemacro{\bit}{mod(\q+\e,2)}
+\ifodd\bit\fill[ink](\i+18*\r,\j)rectangle+(.927,.927);
+\else\fill[mist](\i+18*\r,\j)rectangle+(.927,.927);\fi
+\ifodd\e\draw[clay,very thick](\i+18*\r,\j)rectangle+(.927,.927);\fi}}}
+\node[font=\sffamily\small,text=grayblue] at (16,-1.9){Vertical, two translates};
+\node[font=\sffamily\small,text=grayblue] at (52,-1.9){Horizontal, two translates};
+\end{tikzpicture}
+\end{center}
+{\small\color{grayblue}Schematic of the four ordered phases. Outlined sites illustrate local fluctuations. The figure depicts no sampled data.}
+
+\subh{Periodic Gibbs states}
+Giuliani, Lebowitz and Lieb \cite[Sec.~V.2]{GLL} asked for a rigorous account of low-temperature striped Gibbs states. Biskup, Chayes and Kivelson \cite[Problem 3]{BCK} explicitly asked for their existence. The vanishing of the uniform magnetization proved in \cite{BCK} permits a nonzero alternating profile.
+
+\subh{Long-range boundary terms}
+An isolated island can cost energy proportional to its perimeter. At positive temperature its interior contains other defects. The absolute interaction across a square of side $L$ grows as $L\log L$ for a dipolar tail. Paying that entire amount can overwhelm an estimate proportional to $L$.
+
+We filter the spins so that a perfect phase gives zero output. Interactions beyond a fixed distance then act only between defects. We compare four copies to control the effect of a boundary on correlations. A compensating field cancels the long-range product of the two mean profiles in the pressure difference. We obtain a general criterion for powers $p>2$.
+
+\sectionpage{1. Statements}{1 \quad The result and its general form}
+Let $s_x\in\{-1,1\}$ on $\Z^2$. For $p>2$, use the formal Hamiltonian
+\begin{equation}
+ H(s)=\frac12\sum_{x\in\Z^2}\sum_{r\ne0}
+    \big(|r|^{-p}-J\one_{|r|=1}\big)s_xs_{x+r}-B\sum_xs_x .
+ \label{ham}
+\end{equation}
+Here $|r|$ is Euclidean length. Only differences under finite changes are used. Every unordered pair is counted once. A Gibbs state at inverse temperature $\beta$ has conditional weights in every finite set proportional to $e^{-\beta H}$ with the outside fixed. A pure state means an extremal Gibbs state.
+
+\tagline{Theorem 1 \quad Four stripe states.}
+For $p=3$, $B=0$ and $4/5\le J\le1$, at all sufficiently large $\beta$ there is a pure Gibbs state $\mu_q$ for each of
+\[
+ \boxed{\quad q_x=(-1)^{x_1},\quad -(-1)^{x_1},\quad
+                  (-1)^{x_2},\quad -(-1)^{x_2}.\quad}
+\]
+Each state has the spatial symmetries of its pattern and satisfies
+\begin{equation}
+ \sup_x\mu_q(s_x\ne q_x)\le C e^{-c\beta}. \label{concentrate}
+\end{equation}
+Constants can be taken uniformly on this interval. These states are distinct. Their one-site means are nonconstant and periodic.
+
+\subh{A criterion for other patterns}
+Allow the short-range part of \eqref{ham} to be any translation-invariant finite-range interaction invariant under the lattice symmetries under consideration. Let $\calP$ be a finite orbit of periodic patterns under translations and a subgroup of the square symmetries preserving $H$. In particular the patterns have a common mean. A site $x$ is bad if the spins on $x+[-b,b]^2$ agree with no member of $\calP$. Denote the bad sites by $\calB(s)$.
+
+\tagline{Theorem 2 \quad Periodic phases.}
+Suppose $p>2$ and for some $b$ and $\kappa>0$,
+\begin{equation}
+ H(s)-H(q)\ge\kappa\,|\calB(s)|\qquad
+ (q\in\calP,\ s=q\text{ off a finite set}).\label{peierls}
+\end{equation}
+The radius must be large enough to distinguish the patterns on overlaps of neighboring good squares. Then at all sufficiently large $\beta$ each $q$ gives a pure Gibbs state with \eqref{concentrate}. The family is covariant under the stated symmetries. Correlations within each state have the summable bound of Section 10.
+
+\textbf{Dependence.} Section 2 proves \eqref{peierls} directly for Theorem 1. Sections 3--10 prove Theorem 2. Section 11 gives further direct applications. Section 12 uses the companion papers.
+\par

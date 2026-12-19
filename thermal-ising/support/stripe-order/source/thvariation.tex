@@ -1,0 +1,78 @@
+\sectionpage{8. Varying fields}{8 \quad Local variation of the mean field}
+We need two consequences of Section 7 with different costs. The first controls how rapidly a mean profile varies. It must be uniform in the range of the interaction. The second compares a finite domain with a uniform background, and can afford a factor $1+R$.
+
+\subh{Period translations on an entire domain}
+Let $m_D(x)=\E_D X_x$ and $v_D(x)=\E_D s_x$, extended by $0$ and $q_x$, respectively. With $a=ne_i$, compare the ensemble in $D$ to its translate by $a$. The reference pattern is unchanged. By \eqref{pin}, \eqref{mass} and \eqref{boundary},
+\begin{align*}
+ \sum_x |v_D(x+a)-v_D(x)|
+ &\le C\eta\big[|D\sym(D+a)|+
+        \beta\|\nabla(h\one_D)\|_1 |a|_1\big]\\
+ &\le C\eta P(D).
+\end{align*}
+Here and below fixed powers of $\beta$ are absorbed as in Section 5. Both sources are admissible on their own domains. The symmetric difference in this estimate is essential. Charging every point outside $D$ could require a divergent first moment. By the period difference representation in Section 3 we obtain
+\begin{equation}
+ \sum_{x,i}|\nabla_i m_D(x)|\le C\eta P(D). \label{globalTV}
+\end{equation}
+
+\subh{Restriction to any test set}
+We claim the stronger local estimate
+\begin{equation}
+ \TV_U(m_D)\le C\eta P(U)\qquad(U\subseteq D). \label{localTV}
+\end{equation}
+Reveal all outermost hulls not contained in $U$, with their full decorations including every descendant. Call their union $F$. Let $D_0=U\setminus N_1(F)$. Conditionally on this information the remaining family is exactly the ensemble on $D_0$ with exterior $q$, the same $N,V,u$, restricted $f$, and exterior values extended by the revealed fields. To check this, a remaining outermost hull must lie in $U$ and be separated from every revealed hull. Conversely any family in $D_0$ has that property. It cannot surround a revealed hull, since its entire filled hull is in $D_0$. It is admissible in $D$ and leaves the revealed list unchanged. The weights have the asserted form by \eqref{additive} and the disjoint support of the fields in \eqref{Z}.
+
+The revealed hulls can be very large, even covering all of $U$. The next estimate charges their influence using their probability of occurrence.
+
+\hd{Boundary costs and auxiliary limits}
+If a revealed hull has its one-cell neighborhood meeting $U$, that neighborhood is four-connected and meets both $U$ and $U^c$. It contains a boundary edge of $U$. For an edge fixed in advance, \eqref{A} and Section 4 bound the expected sum of the areas of such neighborhoods containing it by $C\eta$. Indeed both the possible anchor count and the neighborhood area contribute only polynomial factors in $|S|$. Thus
+\[
+ \E |U\setminus D_0|\le C\eta P(U),\qquad
+ \E P(D_0)\le P(U)+4\E |U\setminus D_0|.
+\]
+Conditionally the profile on $D_0$ is $m_{D_0}$ and on $U\setminus D_0$ it is bounded by $M$. Apply \eqref{globalTV} on $D_0$, bound the other edges by $2M$ each, and average using convexity. This proves \eqref{localTV}. In particular we can and do take $\beta$ large enough that the coefficient on its right is at most one.
+
+\subh{Effect of applying one shell}
+Let $g$ equal the average of any two such profiles on $D$ and have arbitrary values bounded by $M$ outside. Then
+\begin{equation}
+ \|W_R*g\|_\infty\le M\|W_R\|_1,\qquad
+ \TV_U(W_R*g)\le L d_R P(U)\quad(U\subseteq D). \label{transport}
+\end{equation}
+Split $g$ into its restrictions to $U$ and $U^c$, extended by zero. For the first, put the difference on $g\one_U$ and use \eqref{localTV} and \eqref{boundary} to pay at most $(1+M)\|W_R\|_1P(U)$. For the second, difference the kernel and use the crossing count in \eqref{boundary} to pay at most $M P(U)\sum_{r,i}|r|_1|\nabla_i W_R(r)|$. This proves \eqref{transport}. Using $U$ itself for this split allows the same field budget after any number of restrictions.
+
+\subh{Uniform backgrounds}
+For a constant free field $\lambda$, $|\lambda|\le M a_V$, take $h=\lambda$ in growing squares, with zero exterior values $b$. Section 7 gives a unique infinite auxiliary limit for this fixed $N,V,u$ and $q$. Indeed any two domains exhausting the plane differ only by distant pins, whose contribution tends to zero by \eqref{mass}. For a fixed cylinder function, the two-copy argument for \eqref{pin} simply sums the bound over its finite support. These limits are covariant under translations and the specified square symmetries because the kernels, cutoffs and contour rules respect them. In particular they are $n$-periodic.
+
+\hd{Comparing a varying field with a constant}
+Write $C_q^\lambda(x,y)$ for the infinite auxiliary covariance at constant free field $\lambda$. For a shell at $R$, with $V$ active through a fraction of that shell, put
+\[
+ S_q(\lambda,x)=\sum_y W_R(x-y)C_q^\lambda(x,y),\qquad
+ S_{D,q}(x)=\sum_{y\in D} W_R(x-y) C_D(x,y).
+\]
+The covariance bound and \eqref{tripod} applied to two constant fields, first in boxes and then in the limit, give
+\begin{align}
+ |S_q(\lambda,x)|&\le C\eta\|W_R\|_\infty,\notag\\
+ |S_q(\lambda,x)-S_q(\lambda',x)|&\le C\eta\|W_R\|_\infty|\lambda-\lambda'|. \label{lip}
+\end{align}
+In the second bound sum the three-point kernel in $y,z$. Its mass is uniform even at infinite range.
+
+\subh{Finite to infinite estimate}
+Use the infinite reference with the constant $\lambda=f(x)$ chosen separately at each $x\in D$. We claim
+\begin{equation}
+ \sum_{x\in D}|S_{D,q}(x)-S_q(f(x),x)|
+       \le C\eta \|W_R\|_\infty(1+R) P(D). \label{toinf}
+\end{equation}
+For each such $x$ compare with a box containing $D$ and pass to the limit in \eqref{tripod}. The finite covariance is zero if $y\notin D$. With $G(x-z)=\sum_y T(x,y,z)$, the left side divided by the shell supremum, when nonzero, is bounded by a constant times
+\[
+ \sum_{x\in D,z}G(x-z)
+ \left[(1+C\beta)\one_{D^c}(z)+
+ \beta\one_D(z)\left(|f(z)-f(x)|+
+              M\sum_{w\notin D}|V(z-w)|\right)\right].
+\]
+The three terms have the following bounds. For $z\notin D$ use \eqref{boundary} and the first moment of $G$. For the field difference extend $f$ by zero, telescope on coordinate paths, and use $\|\nabla(f\one_D)\|_1\le C P(D)$ together with the same moment. For the exterior field sum $G$ in $x$ and use the crossing count on $V$, whose first moment is at most $2R$ times a fixed multiple of $\|V\|_1$. Section 7 gives \eqref{toinf}.
+
+When $V=0$, the identical argument with \eqref{pin} for the bad-site indicator gives
+\begin{equation}
+ \sum_{x\in D}\big|\pr_D(x\in\calB)-b_q(f(x),x)\big|\le C\eta P(D), \label{badbulk}
+\end{equation}
+where $b_q(\lambda,x)$ is the corresponding infinite probability. Its supremum and Lipschitz constant in $\lambda$ are $C\eta$ by \eqref{A} and \eqref{pin}.
+\par

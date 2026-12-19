@@ -1,0 +1,144 @@
+\section{One cut for a class of Fermi seas}\label{sec:common}
+
+The example in Section~\ref{sec:bad} uses the first horizontal Fourier
+coefficient. We construct a different cut with a positive excess
+at every nonzero horizontal displacement on the same sequence. In angular coordinates set
+\begin{equation}
+ m(x)=\frac{1}{2\pi}\int_{-\pi}^{\pi}\1_\Gamma(x,y)\,\dd y,\qquad
+ \rho=\frac{|\Gamma|}{(2\pi)^2},\qquad
+ G(\Gamma)=\frac15\int_{-\pi}^{\pi}(m(x)-\rho)^2\,\frac{\dd x}{2\pi}.
+ \label{eq:row-gap}
+\end{equation}
+Here $m$ is the occupied fraction of a vertical section. If the
+horizontal projection lies in an arc occupying a fraction $w<1$ of
+the period, Cauchy--Schwarz gives $G(\Gamma)\ge\rho^2(1-w)/(5w)$.
+
+\begin{theorem}[A common pair of sequences]\label{thm:common}
+There exist a bounded connected open $C^\infty$ domain $D$ in the plane
+and two strictly increasing sequences of positive integers $N_j,M_j$
+with the following properties, always at shift zero.
+\begin{enumerate}
+\item For every nonempty open Fermi sea with one-sided $C^2$ boundary
+and closure strictly inside a period cell, and for each of the stated tests,
+\[
+ L^{-1}S_f(LD\cap\ZZ^2,0)-\cL_f(L,0)
+ \longrightarrow
+ \begin{cases}
+ 0 & L=N_j,\\
+ b_f^* \ge G(\Gamma)>0 & L=M_j .
+ \end{cases}
+\]
+In particular, for every $a,b\in\RR$ and $\eps<G(\Gamma)/2$, the
+error in approximating $S_f/L$ by $a\log L+b$ exceeds $\eps$ in
+absolute value at arbitrarily large integer sizes.
+\item For any smooth dispersion with regular Fermi level, the same
+two limits hold for $R_f$ from Theorem~\ref{thm:criterion} along
+every cooling schedule. The second limit depends on the filled sea
+and the test, independently of the cooling rate and the choice of
+observable. For a sea crossing a period cell boundary the bound
+$b_f^*\ge G(\Gamma)$ still holds, allowing $G(\Gamma)=0$.
+\item For any measurable sea, the corresponding limits $0$ and
+$b_f^*\ge G(\Gamma)$ hold at zero temperature after replacing
+$\cL_f(L,0)$ by $L^{-1}\E_\theta S_f(\Lambda_{L,\theta},0)$.
+\end{enumerate}
+For the disk of angular radius one,
+\[
+ G(\Gamma)=\frac{32-3\pi}{240\pi^3}>\frac3{1000}.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{A finite row.}
+Call a triple of bits a reversal if it is $010$ or $101$. For an
+integer $n\ge1$ concatenate all binary words of length $W=32n$ in
+any order. The row has length $M=W2^W$. For each $1\le k\le n$
+look at the triples starting at $i$ with step $k$, using only the
+first $30n$ starting positions within each word. For any one such
+position exactly one quarter of the words give a reversal, since the
+three indices are distinct. This gives $15M/64$ reversals for each
+$k$. Even if $M/96$ sites are discarded, at most three triples per
+lost site are affected at any given spacing. The remaining count
+is at least
+\[
+ \left(\frac{15}{64}-\frac3{96}\right) M \ \ge\ \frac M5
+ \qquad (1\le k\le n).
+\]
+
+\emph{Realizing the rows.}
+Use the horizontal segment of Section~\ref{sec:bad}. At a finite
+stage protect a compact set of abscissae of total length less than
+$1/100$ containing the supports chosen earlier. For the row of length
+$M$ consider $(i+\theta)/M$, $0\le i<M$. On averaging $0<\theta<1$
+the number of protected hits is less than $M/100$, so a shift with
+at most $M/96$ hits exists. At each remaining abscissa put a small
+positive or negative bump according to its bit. Choose disjoint
+supports in $(0,1)$ away from the protected set, with summable
+lengths of total less than $1/100$ over all stages. Choose the
+amplitudes so that the $C^n$ norm at stage $n$ is at most $2^{-n-2}$.
+Protect these supports as well. The limiting graph is smooth and the
+domain remains connected. On the row $y=0$ the prescribed signs are
+strict, so the reversal count persists on a neighborhood of the
+sampling phase $(\theta,0)$.
+
+Here is why one translation of the domain suffices. At arbitrarily
+large integer sizes the reversal requirement up to any fixed spacing
+holds on a nonempty open set of shifts. The same is true for the
+requirement $|e_L(h)|<1/j$ for $|h|\le j$. Indeed, for each fixed
+$h$ the negative part tends to zero uniformly by Section~\ref{sec:layers},
+while the signed mean tends to zero by first variation. Thus the mean
+absolute error tends to zero for each of the finitely many $h$.
+The inequalities hold on a set of positive measure for all large $L$.
+After removing phases that hit the boundary, they persist locally.
+For each requirement and each minimum size, the translations $c$
+realizing one of its open sets at phase $Lc$ modulo one form an open
+dense set. Indeed the preimages for a single admissible $L$ repeat
+with mesh $1/L$. Take a point in the countable intersection and
+translate the domain by $-c$. We obtain increasing sequences $N_j$
+with $e_{N_j}(h)\to0$ for each fixed $h$ and $M_j$ with the stated
+reversal density for each fixed spacing eventually.
+
+\emph{From reversals to an area term.}
+Pass to a subsequence of the $M_j$ with a limiting distribution of
+rooted patterns as in Section~\ref{sec:layers}. Let $h=(k,0)$ with
+$k>0$. The number of reversals of step $h$ on the entire lattice is
+$2N_L(h)-N_L(2h)$, by expanding the three indicators at each starting
+site. Thus $2e(h)-e(2h)\ge1/5$, since $V(2h)=2V(h)$. Iterating at
+$2h,4h,\ldots$ and using nonnegativity gives
+\[
+ e(h)\ge\frac{1-2^{-j}}5+2^{-j}e(2^jh)\ge\frac{1-2^{-j}}5 .
+\]
+Hence $e((k,0))\ge1/5$ for every nonzero integer $k$, by symmetry.
+Equation~\eqref{eq:layer} gives limits on this same subsequence for
+all regular dispersions and cooling schedules. By
+\eqref{eq:variance}, \eqref{eq:positiveR} and Parseval, the limit
+for every test is at least
+\[
+ \sum_h |p_h|^2e(h)\ \ge\ \frac15\sum_{k\ne0}|p_{(k,0)}|^2
+   = G(\Gamma).
+\]
+The limits along $N_j$ vanish by Theorem~\ref{thm:criterion}.
+
+For the comparison with the shift mean, approximate a measurable sea
+in measure by seas with smooth regular boundary. The projections
+converge strongly. The insertion costs converge uniformly in the
+pattern, first for polynomials by the rank-two argument of
+Section~\ref{sec:layers}, then by approximation of the derivative
+in $L^1$. Indeed any sequence of patterns has a convergent subsequence
+and the same argument gives joint continuity along that subsequence.
+A change of shift edits at most $CL$ sites, independently of the sea.
+Telescoping those edits bounds the difference of the two normalized
+shift discrepancies by $C$ times the uniform error in the insertion
+costs. Thus both limits pass to measurable seas without a further
+choice of sequences. The bound passes as well since the section
+fractions converge in $L^2$. For a one-sided $C^2$ sea inside the
+cell, its shift mean has the expansion \eqref{eq:cold} at $T=0$,
+as used in Corollary~\ref{cor:dilations}. A wrong fitted slope gives
+unbounded error along $N_j$. At the correct slope the two limiting
+constants are at least $G(\Gamma)$ apart.
+
+For the disk, $m(x)=\sqrt{(1-x^2)_+}/\pi$ on $[-\pi,\pi]$. Its
+mean square is $2/(3\pi^3)$ and its mean is $1/(4\pi)$. Substitution
+in \eqref{eq:row-gap} gives the stated bound. Thus every fit for
+this disk has absolute error greater than $3/2000$ at arbitrarily
+large integer sizes.
+\end{proof}

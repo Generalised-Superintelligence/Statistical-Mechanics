@@ -1,0 +1,68 @@
+\sectionpage{18. From the mesh to continuous frequencies}{18 \quad From the mesh to continuous frequencies}
+The decisive comparison is a lower bound on a rectangle in the scaled variables. We state the functions being bounded, the interpolation errors and the arithmetic so the interval computation can be reproduced without a numerical optimizer.
+
+\subh{Lower comparison functions}
+In a test row use the following substitutions, writing $\underline A,\overline P,d_*,m_*$ for the four columns. The far version of each $P$ uses two in place of each $\Delta$ factor.
+\begin{center}
+\small\begin{tabular}{@{}lllll@{}}
+\toprule
+Width & $\underline A$ & $\overline P$ & $d_*$ & $m_*$\\
+\midrule
+$2\le h\le255$ & $A_m^\circ-10^{-6}$ & $P_m^\circ+10^{-5}$ & $d^\circ(0)-0.00002$ & $m$\\
+$h\ge256$ & $A_{m_0}^\circ-0.0003$ & $P_{m_0}^{0}+0.009$ & $8/3-0.00004$ & $m_0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row uses the actual integer split and the principal measure. The second uses the unrounded split from Section 17 and its nominal weights. By Sections 14--17 the following smooth functions are lower bounds on $d$ and $\bb$, respectively:
+\begin{align*}
+ D_*(x)&=d_*-\pi x+x^2\underline A(x),\\
+ B_*(x,y)&=\underline A(y)-\overline P(x,y)
+         -\frac{\pi}{x+\sqrt{x^2+y^2}}-\frac{0.022\,x^2}{m_*^3}.
+\end{align*}
+The expressions extend as needed to full cells that meet the edge of the required region. We use the comparisons to the physical energies only inside that region.
+
+\subh{A curvature bound at any point in a cell}
+Let $\ell\ge1/2$ be the lower $x$ endpoint of a cell. Then
+\[
+ |D_*''|\le3,\qquad
+ |\partial_{xx} B_*|+|\partial_{yy} B_*|
+ \le 6+2\lceil4/\ell^3\rceil .
+\]
+Indeed \eqref{U} and the small quadratic subtraction bound $|D_*''|$. Write $G_v(y)=v^2\int_0^1(1-u)\cos(uvy)\dd u$ to get $|\partial_{yy}G_v|\le v^4/12$. This bounds $|\underline A''|$ by $2.5\cdot4/12$. In $P$, the three scaled sides are at most $1,1,2$. The pure $x$ and $y$ derivatives of order two cost at most $0.335(4+1+4)/2$ and $0.335(16+1+1)/6$, respectively. The quadratic costs below $0.003$. Finally
+\[
+ \frac{\pi}{x+\sqrt{x^2+y^2}}=\frac{\pi}{2}\int_0^1
+           \frac{\dd t}{\sqrt{x^2+ty^2}},
+\]
+so either pure second derivative costs at most $\pi/\ell^3$. Each estimate holds uniformly on the cell. For the far bracket at fixed $x=8$ the $y$ curvature is at most six.
+
+\sectionpage{19. Integer certificate and margins}{19 \quad Integer certificate and margins}
+For mesh size $1/q$, $q=32$, a linear interpolant has error at most the supremum of the absolute second derivative divided by $8q^2$. Applying this in each variable bounds the bilinear error by the sum of the two pure-derivative bounds divided by $8q^2$. Thus for every cell use
+\[
+ e_D=3/(8q^2),\qquad e_B=(6+2\lceil4/\ell^3\rceil)/(8q^2).
+\]
+Write $Y$ for its upper $y$ endpoint and take both minima over the four vertices. The certified cell score is a lower enclosure of
+\[
+ \max\left\{\min(B_*-e_B),\
+  \min\big[D_*-e_D+Y^2(B_*-e_B)\big]\right\}.
+\]
+A score above $0.01$ proves at least one alternative of Section 9 \emph{throughout} the cell. For $x\ge8$ test just the far bracket at $x=8$ and subtract $6/(8q^2)$ from the nodal minimum. This case is empty for $h=2$.
+
+\subh{Directed arithmetic in \code{check\_dipolar.py}}
+Use Arb for the coefficient enclosures, the radial term and the reference tables. The integer scale is $S=10^8$. For the two functions $1-\cos t$ and $(1-\cos t)/t^2$, with the continuous value at zero, tabulate on $[0,16]$ at step $1/2048$. Each curvature is at most one. The linear interpolation error is below $4/S$. Table enclosure and integer division need at most three further units. Rounding by eight units in the required direction, then clipping negative lower endpoints to zero, suffices.
+
+For the principal axis sum, take downward-rounded dot products of $U_n$ and the second table at $nx/m$. For the triangle sum, attach $v^2$ to the mass in each pair with second scaled length $v$, multiply by the second table at $vy$ and then by the first at the other argument. Round all factors and divisions upward. The sum of the scaled weights is below $3S$ and the table maxima below $3S$ and $S$ respectively. Before each rescaling all matrix products have absolute sums below $10S^2<2^{62}$. The remaining operations use grid indices at most 256 and fit signed 64-bit integers. The code rounds lower enclosures down and costs up.
+
+\begin{center}
+\small\begin{tabular}{@{}lrr@{}}
+\toprule
+Tests & Minimum cell score & Minimum far nodal bound\\
+\midrule
+$h=2,\ldots,255$ & $0.01200785$ & $0.03779123$\\
+Single row for all $h\ge256$ & $0.01456683$ & $0.05144557$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The minima occur at $h=2$ and $h=4$, respectively. Subtracting
+less than $0.00074$ for interpolation in the last column completes
+Section~9. Appendix A gives a second check on a different mesh.
+\par

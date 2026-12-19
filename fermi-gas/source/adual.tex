@@ -1,0 +1,31 @@
+\section{Fourier duality and the general coefficient}\label{a:dual}
+The mixed estimate and the translated-box argument yield a local
+coefficient without assuming convexity of the Fermi sea. We identify
+it by exchanging position and momentum in an auxiliary problem with
+an ellipsoidal spatial window.
+
+\begin{proof}[Proof of Theorem~\ref{a:both}]
+The mixed estimate, translated-box localization and quantitative tangent comparison applied without convexity. In particular the definition of the continuous even $c_\Gamma$ by a dyadic limit, including its uniform tail, used only the slab increment estimate. Thus for arbitrary $\Gamma$ we already have
+\begin{align*}
+ \frac{S_\alpha(LA)}{L^{d-1}}
+ &=\frac{K_d b_\alpha}4\log L\int_{\partial A}\!\int_{\partial\Gamma} a\,\ds_p\,\ds_x\\
+ &\quad +\frac{K_d b_\alpha}2\int_{\partial\Gamma}T_A(\nu_p)\,\ds_p
+       +\int_{\partial A} c_\Gamma(n_x)\,\ds_x+O(L^{-\epsilon}).
+\end{align*}
+In the quantitative estimate use only dyadic $r$, so there is no reliance on an unevaluated limit along other sequences.
+
+Define the even continuous function on the sphere
+\[
+ C_\Gamma(n)=\frac{K_d b_\alpha}2 T_\Gamma(n)
+ +\frac{K_d}4\int_{\partial\Gamma}|n\cdot\nu_p|
+       [c_\alpha-2b_\alpha+b_\alpha\log |n\cdot\nu_p|]\,\ds_p.
+\]
+For a convex $\Gamma$ as in Theorem~\ref{a:area}, $T_\Gamma(n)=\int_{\pi_n\Gamma}(1+\log m_n(\eta))\dd\eta$. Hence $c_\Gamma=C_\Gamma$ by \eqref{a:local}. Substituting $C_\Gamma$ for $c_\Gamma$ makes the entire expression symmetric under exchange of $A,\Gamma$.
+
+Now fix arbitrary $\Gamma$ and take $A$ to be an ellipsoid. The rectangular Fourier operator between $LA$ and $\Gamma$ has the same singular values as that between $L\Gamma$ and $A$. Indeed, after scaling to the two unexpanded sets, the kernel is $(L/(2\pi))^{d/2}e^{-iLx\cdot p}$ and exchange transposes it. The transpose is the adjoint conjugated on both sides by pointwise complex conjugation. By the already calibrated result in the exchanged problem the symmetric expression is correct for this pair. Comparing coefficients gives
+\[
+             \int_{\partial A}(c_\Gamma-C_\Gamma)(n_x)\,\ds_x=0
+             \qquad\text{for every ellipsoid } A .
+\]
+Take the image of the unit ball under the map with axis length $h$ along $n$ and all other axes of length one. At a unit-sphere point $v$ the transformed area vector per original area is $(v\cdot n)n+h(v-(v\cdot n)n)$. Its length is at most one for $h\le1$, and its direction tends to $\pm n$ except on the equator. Dominated convergence and evenness give $(c_\Gamma-C_\Gamma)(n)\int_{S^{d-1}}|v\cdot n|\,\ds_v=0$. This proves the identity for each direction. The two limits are taken in succession, first $L\to\infty$ for each fixed ellipsoid and only then $h\to0$. No uniform remainder for flattening ellipsoids was used.
+\end{proof}

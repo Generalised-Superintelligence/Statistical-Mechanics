@@ -1,0 +1,277 @@
+\section{How many translations must be tested?}\label{sec:tests}
+
+Fix a nonempty bounded open cut $D$ with one-sided $C^2$ boundary.
+Throughout this section $L\to\infty$ and the shifts $\theta_L$ are
+arbitrary. We first reduce the list of displacements in
+Theorem~\ref{thm:criterion}. We then characterize agreement for all
+regular dispersions by a test on one Fermi sea.
+
+\subsection{Rational normals}
+
+For $b\in\ZZ^d\setminus\{0\}$ put
+\[
+ A_b=\int_{\partial D}\1_{\{n_x\parallel b\}}\,\ds_x,\qquad
+ H_b=\{h\in\ZZ^d:b\cdot h=0\},\qquad
+ \mathcal P=\{H_b:A_b>0\}.
+\]
+Parallel normals of either sign give one element of $\mathcal P$.
+The condition $\mathcal P=\varnothing$ also occurs in the averaging
+of oscillatory boundary data \cite{kls}. Here the relevant object is
+a binary pattern on the tangent lattice.
+
+\begin{corollary}[Rational normals]\label{cor:rational}
+It suffices to check $e_L(h)\to0$ on
+\[
+ S=\{h\ne0:p_h\ne0\}\cap\bigcup_{H\in\mathcal P} H .
+\]
+In particular, if $\mathcal P$ is empty, the geometric formula holds
+for every choice of shifts and every cooling schedule.
+\end{corollary}
+\begin{proof}
+Consider the measures $\mu,\sigma$ in Section~\ref{sec:layers} along
+any extracted subsequence. Order by normal height implies that at most
+one height can carry both values of the pattern. For a point of
+$\sigma$ that height is zero.
+
+Suppose the group $n_x\cdot\ZZ^d$ is dense. Given $N\ge1$, choose a
+lattice step $v=v(x)$ with $0<n_x\cdot v<1/(4N)$, taking the first in
+a fixed enumeration. On each piece where $v$ is fixed, translate the
+root by $jv$ for $0\le j<N$. The $N$ images are disjoint because the
+partly occupied heights differ. Each image has the original mass under
+$\mu$ by translation invariance. They all have both values at heights
+of absolute value less than $1/4$. The tube bound preceding
+\eqref{eq:e} gives this last set finite $\mu$-mass, independent of $N$.
+Pieces for different choices of $v$ remain disjoint in the boundary
+coordinate. Summing shows that the $\sigma$-mass over dense height
+groups is at most $C/N$.
+
+Every nondense nonzero additive subgroup of $\RR$ is cyclic. Thus at
+$\sigma$-almost every point the coordinates of $n_x$ are integer
+multiples of a common scalar. The projection of $\sigma$ is absolutely
+continuous with respect to surface area, so countability discards all
+axes with $A_b=0$. By \eqref{eq:e}, each omitted nonzero Fourier mode
+has zero limiting discrepancy on every extracted subsequence.
+\end{proof}
+
+In three dimensions the axial direction of a circular cylinder is
+tangent everywhere along its lateral surface. Each individual normal
+there occurs only on a line. This part of the boundary therefore adds
+no test. Conversely, positive area for one normal need not create a
+correction. On a flat patch an entire layer can be occupied or vacant.
+
+\subsection{A finite set of integer generators}
+
+\begin{corollary}[Finite tests]\label{cor:finite}
+Suppose $\#\mathcal P=m<\infty$. For a fixed Fermi sea there is a finite
+$F\subset S$ for which the condition in Theorem~\ref{thm:criterion}
+is equivalent to $e_L(h)\to0$ for all $h\in F$. If arbitrary lattice
+displacements are allowed as tests, one can take $\# F\le m(d-1)$.
+The lists may be chosen before the scales, shifts, temperatures,
+observable and R\'enyi order.
+\end{corollary}
+\begin{proof}
+On a stratum with tangent lattice $H$, stationarity gives equal mass
+to the two possible orientations of an occupied--vacant pair.
+Consequently $e(h)=0$ in \eqref{eq:e} means that on every stratum
+with $h\in H$, translation by $h$ preserves the pattern on $H$ almost
+surely. Indeed the equality at the origin extends to all sites of $H$
+by stationarity and countability. Periods form an additive subgroup.
+
+It follows that two lists $S,F$ give equivalent zero tests if
+\begin{equation}
+ \operatorname{span}_{\ZZ}(F\cap H)=\operatorname{span}_{\ZZ}(S\cap H)
+     \qquad(H\in\mathcal P).
+ \label{eq:integer-span}
+\end{equation}
+Apply the period argument in both directions on every extracted limit.
+If convergence failed for one displacement, a subsequence witnessing
+that failure would have such a limit. For each $H$ the subgroup
+$W_H=\operatorname{span}_{\ZZ}(S\cap H)$ is finitely generated. Express
+its generators as finite integer combinations of elements of $S\cap H$
+and collect all the elements used. The union over $H$ gives the first
+list.
+
+For the bound, start with an integer basis of $W_H$, of rank at most
+$d-1$. Choose it so that a basis vector lies in $K\in\mathcal P$ only
+if $W_H\subset K$. To do so, process the finitely many $K$ in turn.
+When $W_H\not\subset K$, keep one basis vector $v$ outside $K$ fixed
+and add $nv$ to every basis vector lying in $K$. This integer shear
+preserves the basis. For any previously avoided plane and any changed
+vector, at most one value of $n$ can spoil avoidance. Choose a nonzero
+integer outside the finite set of exceptions.
+
+Take $F$ to be the union of these bases. It generates $W_K$ on $K$
+because it contains the basis chosen for $K$. Any additional vector
+there comes from a $W_H$ contained in $K$, so $S\cap H\subset S\cap K$
+and $W_H\subset W_K$. This proves \eqref{eq:integer-span}.
+\end{proof}
+
+For example, suppose in dimension two that the only rational normal
+of positive area, up to sign, is vertical. Set
+\[
+ J=\{j\in\ZZ:j\ge1,\ p_{(j,0)}\ne0\}.
+\]
+If $J$ is empty no test is needed. Otherwise it suffices to check
+$e_L((q,0))\to0$ for $q=\gcd J$, even when $p_{(q,0)}=0$. This
+follows from \eqref{eq:integer-span} on the horizontal lattice.
+The integer span is essential. A row with alternating occupied and
+vacant sites has period two but does not have period one.
+
+\subsection{One reference sea for all dispersions}
+
+Use the fixed cubical sea $B=(0,2\pi a]^d$ on the torus with
+$a=\sqrt{2}-1$. Write $V_B(\Lambda)$ for its zero-temperature
+particle-number variance. Compare the prescribed shift with the mean
+at the same size,
+\[
+ \Delta_B(L)=L^{1-d}\bigl[V_B(\Lambda_{L,\theta_L})
+                   -\E_\phi V_B(\Lambda_{L,\phi})\bigr].
+\]
+This test uses the actual variance of the cube. It requires no
+smooth-boundary expansion for $B$.
+
+\begin{corollary}[One variance test]\label{cor:probe}
+For any number of rational normal directions, the following are
+equivalent along the given sampling sequence.
+\begin{enumerate}
+\item $\Delta_B(L)\to0$.
+\item $e_L(h)\to0$ for every lattice displacement $h$.
+\item For every smooth dispersion with nonempty regular Fermi level,
+$R_f\to0$ for every test in Theorem~\ref{thm:criterion}, either
+observable and every cooling schedule.
+\end{enumerate}
+If the variance test fails, a single dispersion $e(k)=-\cos(h\cdot k)$
+at chemical potential zero violates the geometric prediction for all
+these tests and schedules. When $\#\mathcal P=m<\infty$, one list
+of at most $m(d-1)$ displacements depending only on $D$ suffices
+for condition~2.
+\end{corollary}
+\begin{proof}
+Write $q_h=\widehat{\1_B}(h)$. Its modulus is the product over the
+coordinates of $a$ for a zero index and
+$|\sin(\pi a j)|/(\pi|j|)$ for index $j\ne0$. Irrationality makes
+every factor positive. Expanding the variance of a compression of
+a projection gives
+\[
+ \Delta_B(L)=\sum_{h\in\ZZ^d}|q_h|^2
+       \bigl[e_L(h)-\E_\phi e_{L,\phi}(h)\bigr],
+\]
+where $e_{L,\phi}$ denotes \eqref{eq:discrepancy} at shift $\phi$.
+The difference in brackets is bounded independently of $L$ and $h$ by
+the changed-site bound in Section~\ref{sec:layers}. For fixed $h$
+its mean term tends to zero by first variation. Parseval gives
+$\sum_h|q_h|^2=a^d$. On any extracted subsequence of rooted patterns,
+dominated convergence therefore gives the limit $\sum_h|q_h|^2e(h)$.
+Each $e(h)$ is nonnegative. Thus the limit vanishes precisely when
+every $e(h)$ vanishes. Extracting again on any subsequence proves
+the equivalence of the first two conditions.
+
+The second implies the third by Theorem~\ref{thm:criterion}. If the
+second fails, choose $h\ne0$ witnessing failure. The cosine dispersion
+in the statement has gradient $h\sin(h\cdot k)$, nonzero at every
+point of its nonempty zero level. The real part of its occupied
+Fourier coefficient at $h$ is the mean of the positive part of
+$\cos(h\cdot k)$, which is strictly positive. Apply
+Theorem~\ref{thm:criterion} to this dispersion. Finally, applying
+the basis construction to $S=\ZZ^d$ proves the last assertion.
+\end{proof}
+
+\subsection{One entropy without shift averaging}
+
+Call condition~3 of Corollary~\ref{cor:probe} \emph{universal agreement}.
+It concerns one sequence of spatial samples throughout. For a bounded
+nonempty open set $G\subset\RR^d$ with one-sided $C^2$ boundary, call
+$r>0$ admissible if $\overline{rG}$ lies in the interior of a period
+cell. Take $\Gamma=rG$ modulo periods. For one fixed $\alpha>0$ the
+test is
+\begin{equation}
+ L^{1-d}S_{h_\alpha}(\Lambda,0)-\cL_{h_\alpha}(L,0)\longrightarrow0 .
+ \label{eq:one-entropy}
+\end{equation}
+Both the logarithmic coefficient and the constant are prescribed by
+\eqref{eq:cold}, with $\Sigma=\partial\Gamma$ and $\Psi_D=0$.
+
+\begin{corollary}[Dilations of a fixed sea]\label{cor:dilations}
+Outside a countable set of admissible $r$ depending only on $G$,
+\eqref{eq:one-entropy} is equivalent to universal agreement.
+For any fixed sampling sequence, either the test holds at all
+admissible dilations and every order, or only finitely many dilations
+pass at even one order.
+\end{corollary}
+\begin{proof}
+At zero temperature the criterion in Theorem~\ref{thm:criterion}
+applies directly to the occupied set. The localization and layer
+arguments use only its one-sided $C^2$ boundary in this case.
+For each $h\in\ZZ^d$,
+\[
+ p_h(r)=(r/2\pi)^d F_h(r),\qquad
+ F_h(z)=\int_G e^{iz h\cdot k}\,\dd k.
+\]
+Boundedness makes $F_h$ entire and $F_h(0)=|G|>0$. The admissible
+scales are bounded since $G$ has positive width. Thus each $F_h$ has
+only finitely many zeros in their closure. Outside the union of those
+zero sets every displacement is tested. Apply
+Corollary~\ref{cor:probe}. If universal agreement fails, fix one $h$
+for which $e_L(h)$ fails to tend to zero. Every passing dilation must
+be a zero of this one $F_h$, even if the order varies with the
+dilation. Conversely, universal agreement gives the test for every
+dilation, including all sufficiently small positive $r$.
+\end{proof}
+
+\begin{corollary}[Every ellipsoid]\label{cor:ellipsoid}
+Let $d\ge2$ and let $\Gamma=c+M B(0,1)$ be an open ellipsoid with
+$M$ invertible and closure inside a period cell. For this one sea,
+\eqref{eq:one-entropy} is equivalent to universal agreement, with no
+exceptional sizes or orientations. The same holds with particle-number
+variance in place of entropy. For a smooth regular dispersion with
+this sea one can instead test $R_f\to0$ for one of the stated tests,
+either observable and any one cooling schedule.
+\end{corollary}
+\begin{proof}
+Fix $h\ne0$. We claim
+\begin{equation}
+ \operatorname{span}_{\ZZ}\{j\in\ZZ:p_{jh}\ne0\}=\ZZ .
+ \label{eq:ellipsoid-line}
+\end{equation}
+This allows $p_h$ itself to vanish. For any tangent lattice $H$
+containing $h$, the same $H$ contains all $jh$. Hence the claim gives
+\eqref{eq:integer-span} for the visible displacements and the whole
+lattice. The period argument applies to each $H$ even if there are
+infinitely many. The result then follows from
+Theorem~\ref{thm:criterion} and Corollary~\ref{cor:probe}.
+
+To prove \eqref{eq:ellipsoid-line}, set $n=d-1$ and
+$R=|M^\top h|/(2\pi)>0$. Change variables to the unit ball and
+slice perpendicular to $M^\top h$. Up to a nonzero constant and
+a phase $e^{ijh\cdot c}$, $p_{jh}$ is
+\[
+ \int_\RR e^{2\pi ijt}g(t)\,\dd t,\qquad
+ g(t)=\bigl((R^2-t^2)_+\bigr)^{n/2}.
+\]
+These integrals are the Fourier coefficients, up to sign, of the
+continuous function $P(x)=\sum_{m\in\ZZ}g(x+m)$. If the subgroup in
+\eqref{eq:ellipsoid-line} were proper, some $0<s<1$ would satisfy
+$js\in\ZZ$ for all its members. All Fourier coefficients of
+$P(\cdot+s)-P$ would vanish, so $s$ would be a period.
+
+Consider $P(R+t)-P(R+s+t)$ near $t=0$. Both sums are locally finite.
+Terms away from the endpoints $\pm R$ are real analytic. The right
+endpoint occurs once in the first sum and cannot occur in the second,
+since $s\notin\ZZ$. The two possible left endpoint contributions have
+combined coefficient $b\in\{-1,0,1\}$. A period would therefore make
+\[
+ A(t)=g(R+t)+b\,g(-R+t)
+\]
+real analytic near zero. For small negative $t$ its square equals
+$(-2Rt-t^2)^n$. Analytic continuation across zero would give, for
+small positive $t$,
+\[
+ (2Rt+t^2)^n=|A(t)^2|\le (2Rt-t^2)^n ,
+\]
+a contradiction since $n>0$. This proves \eqref{eq:ellipsoid-line}.
+\end{proof}
+
+In particular the very disk used in Theorem~\ref{thm:bad} tests
+universal agreement for every planar cut in this section. The test
+concerns the limit along the prescribed samples. It requires neither
+a second shift nor a fit to the observed entropy.

@@ -1,0 +1,49 @@
+\sectionpage{D. A penalty valid at all exchanges}{D \quad Defects at any exchange strength}
+Call a unit square \emph{odd} if its four spins multiply to $-1$. This is a three-to-one split. Let $\rho$ denote the probability of an odd square in a stationary law, and set $\varepsilon_0=1/2000$. At zero field, for every real $J$,
+\begin{equation}
+ e_{J,0}-e_*(J)\ \ge\ 4\varepsilon_0\rho=\rho/500 . \label{odd}
+\end{equation}
+Indeed, both $P^2$ of Section 4 and $(Ds)^2$ of Section 5 equal four on an odd square. Through $\Jst$, Section 4 bounds the excess by at least $\varepsilon_0\E P^2$, since $8\gamma-2\eps>0.4177$. For negative $J$ use the additional nonnegative nearest-neighbour excess over the N\'eel energy.
+
+At $s_1$ drop the $0.038$ term of \eqref{hermite}. Its remaining $0.001u$ can now be raised to $0.016u$. On the right use $A-5\alpha/4>0.016$. On the left both coefficients of $-q$ and $XY$ exceed $0.016$, and $u=XY-q$. After clipping as before the energy excess is at least $0.016\int u\,\dd\sigma=0.001\E(Ds)^2$. Consequently the corner bound following Section 10 holds from $s_1$ onward by affinity. Between $\Jst$ and $s_1$ the common stripe gives an affine minimum, so \eqref{odd} follows there too.
+
+\subh{Any finite alteration costs at least 0.008}
+Every periodic minimizer has even squares only. Each nonempty
+finite alteration makes at least four squares odd, by the four
+extremal sites argument following Section 10. Periodic replication
+gives the lower bound on the cost at every $J$, including both
+kinds of transitions. The estimate concerns finite changes.
+
+\subh{Local ground states in arbitrary boxes}
+Take an infinite configuration stable against every finite alteration. For an $L\times L$ square $\Lambda$ let $C_L=\sum_{x\in\Lambda,y\notin\Lambda}|W(y-x)|$, with $W$ the pair coefficient of Section 1. The energy inside the square is at most $L^2e_*+5C_L/2$. Indeed choose a translate of an optimal pattern with internal energy at most its translation average, bounded by $L^2e_*+C_L/2$. Replacing the interior changes boundary terms by at most $2C_L$.
+
+Copy the original square periodically. The added terms cost at most $C_L/2$ per cell. By \eqref{odd} the number of internal odd squares is at most $1500C_L$. Counting bonds by maximum-norm shell $r$ bounds $C_L$ by $O_J(L\log(2L))$, since each displacement affects at most $\min(L^2,2Lr)$ sites. Thus the odd-square density vanishes uniformly over the box location. The same argument gives the mixtures of Theorem 1 as the only possible subsequential spatial laws. Appendix G improves the box bound to perimeter order.
+
+\hd{Counting low-temperature defects}
+There is a consequence at positive temperature without any assumption on the existence of stripe order. Keep the same zero-field Hamiltonian and measure temperature in energy units. Use the fully periodized interaction on the $L\times L$ torus, $L\ge3$. Let $H_L$ be its total energy in the normalization of Section 1, $N=L^2$, and
+\[
+ f_L=-\frac{T}{N}\log\sum_s e^{-H_L(s)/T},
+ \qquad p_L=\E_T\frac{\#\{\text{odd squares}\}}{N},\qquad
+ a=\frac1{500},\qquad b=2\sum_{r\ne0}|W(r)|.
+\]
+Here $\E_T$ uses the finite Boltzmann law. Then
+\begin{align*}
+ T\log(1+e^{-b/T})&\ \le\ \liminf_{L\to\infty}(e_*-f_L)
+ \le \limsup_{L\to\infty}(e_*-f_L)\ \le\ T\log(1+e^{-a/T}),\\
+ \frac1{1+e^{b/T}}&\ \le\ \liminf_{L\to\infty}p_L
+ \le \limsup_{L\to\infty}p_L\ \le\ \min(1,e^{1-a/T}).
+\end{align*}
+
+\subh{Encoding the entire array}
+The first row, first column and $(L-1)^2$ interior square products determine every spin. From a known top edge and lower left corner, multiplying those three spins by the square product recovers the lower right spin. The Lean lemma \code{PlaquetteChecks.decode} proves injectivity on arbitrary rectangles.
+
+If $n$ squares are odd, \eqref{odd} applied to the orbit gives $H_L\ge Ne_*+an$. Dropping boundary squares in that count and summing over the binary encoding gives
+\[
+ \sum_s e^{-H_L(s)/T}\le
+ e^{-Ne_*/T} 2^{2L-1}(1+e^{-a/T})^{(L-1)^2}.
+\]
+Conversely, flip any subset of sites of a torus minimizer of energy $Ne_{*,L}$. The cost is at most $b$ per site flipped, by absolute summability. Summing over subsets gives a lower bound $e^{-Ne_{*,L}/T}(1+e^{-b/T})^N$. Use $e_{*,L}\to e_*$ from Section 2. A flip of a specified corner exchanges the even and odd events of a square, giving $p_L\ge1/(1+e^{b/T})$.
+
+\subh{Entropy controls the density}
+Write $H_2(p)=-p\log p-(1-p)\log(1-p)$. The entropy of the encoding is at most $(2L-1)\log2+NH_2(p_L)$ by subadditivity and translation invariance. Since $f_L$ equals expected energy per site minus temperature times entropy per site, and $f_L\le e_{*,L}$, any limiting $p$ satisfies $ap\le TH_2(p)$. Use $H_2(p)\le p(1-\log p)$ to finish. For $T\le a$ the limiting upper bound for the mean excess energy is therefore $a e^{1-a/T}$ by monotonicity of $p(1-\log p)$. Appendices F--G give exponentially rare bad windows of fixed size away from $\Jst$ and an $O_R(T)$ upper bound at $\Jst$. This leaves long-range order open.
+\par

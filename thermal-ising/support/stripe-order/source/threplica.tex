@@ -1,0 +1,87 @@
+\sectionpage{7. Comparison by replicas}{7 \quad Comparison by two and four copies}
+Throughout Sections 7--9 assume A$_N$. Two ensembles here have the same $q,N,V,u,\beta$ but may have different allowed sets $D,D'$ and admissible sources $h,h'$. Extend fields by zero outside their sets and configurations by $q$. Write $C_D(x,y)=\cov_D(X_x,X_y)$. Put
+\[
+ \pi(z)=\one_{D\sym D'}(z)+\beta|h(z)-h'(z)|.
+\]
+The notation $D\sym D'$ means symmetric difference. All local tests below are on the extended configurations.
+
+\subh{Comparison lemma}
+There are nonnegative translation-invariant kernels $\Psi(x,y)$ and $T(x,y,z)$, independent of the two domains and sources, with the following bounds. For a bounded one-site test $Y_x$ of $s_x$, $X_x$ or $\one_{\{x\in\calB\}}$, with norm at most one,
+\begin{align}
+ |\E_D Y_x-\E_{D'}Y_x|&\le C\sum_z\Psi(x,z)\pi(z), \label{pin}\\
+ |C_D(x,y)-C_{D'}(x,y)|&\le C\sum_z T(x,y,z)\pi(z). \label{tripod}
+\end{align}
+For bounded spin functions $F,G$ on finite sets $I,J$ in the same ensemble,
+\begin{equation}
+ |\cov_D(F,G)|\le C\|F\|_\infty\|G\|_\infty
+                            \sum_{x\in I,y\in J}\Psi(x,y).
+ \label{cov}
+\end{equation}
+In particular $|C_D(x,y)|\le C\Psi(x,y)$. Uniformly in $x$,
+\begin{equation}
+ \sum_y\Psi(x,y)+\sum_{y,z}T(x,y,z)\le C\eta. \label{mass}
+\end{equation}
+For an active kernel through radius $2R$ the same bound with the summands multiplied by $|x-y|_1$ and $|x-y|_1+|x-z|_1$, respectively, is $C\eta(1+R)$. When $V=0$ it is $C\eta$. The mass bound holds also for $V_*$.
+
+\subh{Why four copies}
+For the pressure calculation it is essential to retain connectedness between the two ends of a covariance \emph{and} a location where the environments differ. Two independent comparisons, one at each end, can lose a full power of distance. Four copies allow a cancellation keeping all three locations in a single connected set.
+
+\hd{Permuting entire filled regions}
+For \eqref{pin} use one independent sample from each ensemble. For \eqref{cov} use two from the same ensemble. For \eqref{tripod} use four independent samples, the first two from the first ensemble and the last two from the second. Call the number of copies $k$. Write $G_0$ for the subgroup preserving the specified types of copies. For two unlike copies it is trivial. For the four-copy comparison it contains the separate interchanges $(12),(34)$.
+
+\subh{The permutation orbits}
+Form a list of all outermost filled hulls in all copies, retaining multiplicity. Join two at maximum distance at most one. A vertex $U$ below is the union of the hulls in one connected component of this list. A vertex is pinned geometrically if some hull in it is forbidden in one of the domains. Such a hull contains a point of $D\sym D'$.
+
+On an unpinned vertex allow an arbitrary permutation of the $k$ copies. On a geometrically pinned vertex allow only $G_0$. The permutation transports the entire configuration in that vertex, including every nested contour. The other vertices are untouched. The resulting configurations are legal by Section 4. Hulls moving to a new copy are allowed there, are separated from its other vertices, and have exterior label $q$. Outside the union of the vertices all copies agree with $q$ and all $X$ vanish. Thus the lists without copy indices, the vertices and their pin status are invariant. The spins, $X$ and bad indicators at any one site within a vertex move with its copy index. For the latter two statements one can use their decomposition into isolated contributions in Section 4.
+
+Partition the product configuration space into the resulting orbits. Fix a representative on each. The orbit is parametrized by the product of the vertex groups, with equal multiplicity for every orbit element by the stabilizer counting formula. The sum of the local energies and penalties over copies is invariant, by \eqref{additive}. So are all internal pair terms in one vertex. The remaining dependence is a product of factors on pairs of vertices and individual factors for unequal sources.
+
+For the pair $U,U'$ the energy is
+\[
+ E_{UU'}=\sum_{x\in U,y\in U'}V(x-y)\sum_{i=1}^k X_x^i X_y^i.
+\]
+It is invariant under a common relabeling of the output copies at its two ends, whenever allowed. Its oscillation over permutations is at most $2kM^2\sum_{x\in U,y\in U'} |V(x-y)|$. The source energy on $U$ has oscillation at most $2kM\sum_{x\in U}|h(x)-h'(x)|$, since the contribution common to all copies is invariant. It is invariant under $G_0$.
+
+\hd{Auxiliary bonds and cancellations}
+For any of these factors $w=e^{-\beta E}$ use the exact decomposition
+\[
+ w=w_{\min}+(w-w_{\min}),
+\]
+where the minimum is over the relevant permutation variables. Select the second term by opening a bond for a pair, or putting a mark on a vertex for a source. Given the permutations these choices are independent, with probability at most $\beta\,\operatorname{osc} E$ since $1-e^{-v}\le v$. Refine each open bond with a witnessing site pair, sampled proportionally to $|V(x-y)|$ over its two vertices. Refine a source mark by a site proportional to $|h-h'|$ there. Zero total weight needs no witness. Thus the probabilities including specified witnesses are bounded by
+\[
+ C\beta |V(x-y)|,\qquad C\beta |h(z)-h'(z)|
+\]
+respectively. These refinements are independent of the copy labels given the vertices and open bonds or marks.
+
+Call a bond component pinned if it contains any geometric pin or source mark. Marks never join two components. Conditional on the bonds and marks, simultaneous output relabeling within any one unpinned bond component by the full permutation group preserves weight. In a pinned one relabeling by $G_0$ still does. This follows directly from invariance of the residual factors and constancy of the unselected factors.
+
+\subh{Cancellations}
+At a site belonging to no vertex all copy differences vanish. For \eqref{pin}, interchanging the two copies in an unpinned component at $x$ kills the expected difference there. For \eqref{cov} the covariance is half the expectation of $(F_1-F_2)(G_1-G_2)$. Interchange the copies on all components touching $I$. Unless one also touches $J$, this negates the first factor while preserving the second. This works regardless of the sizes of $I,J$.
+
+For \eqref{tripod} twice the covariance difference is the expectation of
+\begin{align*}
+ &(X_x^1-X_x^2)(X_y^1-X_y^2)
+  -(X_x^3-X_x^4)(X_y^3-X_y^4).
+\end{align*}
+If $x,y$ lie in distinct components, apply $(12)$ at $x$ to cancel the first product and $(34)$ there to cancel the second, even at a pin. If they lie in the same unpinned component, $(13)(24)$ exchanges the products. The sole remaining event has $x,y$ and a pin in a single bond component. Bounding the observables there by their suprema reduces all three inequalities to connection estimates.
+
+\hd{Counting paths and trees}
+Define $H_i(z_1,\ldots,z_i)$ for $i=2,3$ by summing
+$4\exp[-\tau(\beta+u)|S_\gamma|]$ over all contours with $z_1,\ldots,z_i\in F_\gamma$, including all labels and translates. The factor four sums over possible copies. Section 4 gives mass $C\eta$ in the remaining arguments with the first fixed, even with a fixed small exponential weight in the sum of the displacements. Define the translation-invariant link and path kernels
+\[
+ J_0(r)=\one_{\{|r|_\infty\le1\}}+C\beta|V(r)|,\qquad
+ L_0=\sum_{j\ge0}(H_2*J_0)^{*j},\qquad
+ \Psi=L_0*H_2 .
+\]
+A two-argument translation-invariant kernel is viewed as a function of the displacement. The zeroth convolution power is the unit mass at zero.
+
+An open connection contains a simple path of vertices. Inside each vertex choose a simple chain of touching hulls between the incident sites. A geometric pin can be reached by continuing to a forbidden hull and choosing a point in the symmetric difference. For a source mark continue to its witnessing site. Every hull selected in this way is distinct as a copy-indexed object. Conditional on the original samples, distinct witnessed open bonds and marks cost the product of their upper bounds. Indeed these bounds are uniform over representatives of the samples in the orbit. The probability that all selected hulls occur costs the product of their suppression factors by \eqref{A} separately in each independent copy. Dropping distinctness \emph{after} applying this estimate bounds the positive sum over witnesses by the convolutions above. Overlaps or adjacency use the first part of $J_0$.
+
+For the three terminals take a spanning tree of the required connected vertices, expand each vertex into a tree of touching hulls including the witnessing sites, and attach a leaf to a witnessing hull for each of the three terminals. Prune to those leaves. The unique branch node is a hull, with three paths to the terminal hulls, possibly of zero length. The same distinct-witness argument gives the majorant
+\[
+ T(x,y,z)=\sum_{a,b,c} H_3(a,b,c)L_0(x-a)L_0(y-b)L_0(z-c).
+\]
+A zero arm places its terminal directly in the central hull. A terminal source mark or a geometric pin contributes the factor bounded by $C\pi(z)$ in \eqref{tripod}.
+
+Finally $\|J_0\|_1\le C(1+\beta)$ and $\|H_2*J_0\|_1<1/2$ for large $\beta$. For finite cutoff the first moment of $J_0$ is at most $C(1+\beta)(1+R)$. Subadditivity of distance in convolution sums the first moments by the differentiated geometric series. This proves all the comparison bounds.
+\par

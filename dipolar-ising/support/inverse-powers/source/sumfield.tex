@@ -1,0 +1,69 @@
+\sectionpage{19. Defects and a uniform field}{19 \quad Defects and stability in a field}
+Call a unit square odd when its spin product is $-1$. Write $e_*(J)$ for the minimum at zero field. Let $B_{\rm crit}(J)$ be the supremum of fields $B\ge0$ for which the minimum with the additional per-site term $-B\E s_0$ remains $e_*(J)$.
+
+\tagline{Theorem 2.} At each fixed $p>2$ there are constants $a_p,b_p>0$ independent of $J,h$ such that, for every stationary law,
+\begin{align}
+ e_{J,0}-e_*(J)&\ge a_p\pr(\text{the unit square at the origin is odd}),\label{odd}\\
+ b_p h^{1-p}\le B_{\rm crit}(J)&\le 2\sum_{j\ge0}K_{(2j+1)h}^+=O_p(h^{1-p})
+ \quad(s_{h-1}\le J\le s_h,\ h\ge2). \label{critical}
+\end{align}
+Below the lower field bound in absolute value, the minimizing laws are unchanged. Every nonempty finite change to a minimizing periodic pattern at zero field costs at least $4a_p$ in total energy.
+
+\subh{Odd squares}
+On an odd square both $P^2$ from Section 4 and $(Ds)^2$ from Section 5 equal four. Through $J_*$ use the margin from Section 4. At each $s_h$, including the first, use the width-independent bounds already proved. Apply affinity on the intervening intervals including $[J_*,s_1]$. At finite $J_c$ pass to the limit and above it add the nonnegative cost of disagreement with a uniform state on nearest-neighbour bonds. For $J<0$ use the analogous N\'eel comparison. This proves \eqref{odd}.
+
+Every minimizing periodic pattern has only even squares. For a finite set of flipped sites maximize each of $\pm x\pm y$ on that set. At each chosen site take the outward unit square, with the two indicated signs specifying the steps. It contains only that one flipped site. These four squares are distinct. Replicate the change periodically far apart, multiply \eqref{odd} by the period area and let the period tend to infinity through compatible sizes. Absolute summability makes the interaction between copies tend to zero, proving the claim.
+
+\subh{An upper bound via unbalanced stripes}
+Repeat runs of lengths $h+1,h-1$ along one axis. The mean is $1/h$ and the wall density is unchanged. The mismatch probability at distance $n$ becomes $\min(d_h(n),h-1)/h$, decreasing by $1/h$ precisely at odd multiples of $h$. Thus the energy cost divided by the mean equals the upper bound in \eqref{critical}. Its order follows from \eqref{scaleK}.
+
+\hd{A lower bound on the field}
+At $s_h$, $h\ge2$, set $x=m\max(|\theta|,|\phi|)$, $y=m\min(|\theta|,|\phi|)$. Restricting \eqref{d} to $0\le z\le1$, where $V(z)<7$, gives
+\[
+ d(v)\ge \frac{2^{3-p}}{7p}\frac{U(v)}{1+v^2}.
+\]
+We use the following lower bounds on the scaled excess $N_p(e_{J,0}-e_*)$, each meant up to a strictly positive factor depending only on $p$.
+\begin{equation}
+ N_p(e_{J,0}-e_*)\ \ge\ C_p
+ \int\left[\one_{y>5}+\one_{y\le5}\frac{\min(U(x),U(y))}{1+x^2}\right]\dd\sigma .
+ \label{filterlower}
+\end{equation}
+Through $p=6$ this follows from the two-large tests (both apply to $y\ge5$) and \eqref{reserve}, since $U\le4$.
+
+\subh{For $p\ge6$ combine the spin and Fourier estimates}
+From Section 10 the same scaled excess is bounded below by $c_p\int N_p\Delta_1(\theta)\Delta_1(\phi)\dd\sigma$ for some $c_p>0$. This pays in particular for the first indicator because
+\[
+ N_p\Delta_1(\theta)\Delta_1(\phi)
+ \ge 4m^{p-6}x^2y^2/(\kap 2^{p-3}\pi^4).
+\]
+For the other term, $0\le d(v)\le d(0)$ and $d(0)$ is bounded below away from zero by the estimate above. We have $d(0)-d(v)\le C'_p v^2$ for all $v$. Indeed \eqref{C} gives the Section 14 bound with $1/z^2+\tau^2/3$ on all $z>0$. Integrating
+$w_p(z)(1+z/(\pi m))(2.08+4/z^2)(1/z^2+\tau^2/3)/V(z)$
+costs a bounded amount, since $p>4$. For $0\le a,b\le d_0$,
+\[
+ a+b-d_0+\frac{2(d_0-a)(d_0-b)}{d_0}
+ =\frac{ab+(d_0-a)(d_0-b)}{d_0}\ge\tfrac12\min(a,b).
+\]
+Compare the larger of $a,b$ with $d_0/2$. Use $a=d(x),b=d(y),d_0=d(0)$. The added term is $O_p(x^2y^2)$. The triangle term $y^2T$ also costs $O_p(x^2y^2)$, since \eqref{wtri} gives bounded scaled mass by $u_j\le1$, $\rho(z)\le1+z/(\pi m)$ and $V(z)\ge e^{2z}/4$. Thus $N_p Z\ge\tfrac12\min(d(x),d(y))-O_p(x^2y^2)$. Integrate and combine with the first lower bound, giving the latter enough weight to absorb the cost. This proves \eqref{filterlower}.
+
+\hd{Converting a spectral estimate to magnetization}
+The following filter is integer valued on the spins:
+\[
+ W=(1+T_1^h)(1+T_1^{h+1})(1+T_2^h)(1+T_2^{h+1})
+     \sum_{r=0}^{h-1}(T_1T_2)^r s.
+\]
+Its multiplier has squared modulus $16U(x)U(y)|S_h|^2$ for $S_h=\sum_{r=0}^{h-1}e^{ir(\theta+\phi)}$. This is bounded by a fixed constant times $m^2$ times the bracket in \eqref{filterlower}. Indeed $|S_h|\le h<m$, so the only case to check is $x>10$, $y\le5$. Then the circular distance of $\theta+\phi$ from zero is at least $(x-y)/m\ge x/(2m)$, even after wrapping past $\pi$. The geometric sum gives $|S_h|\le2\pi m/x$.
+
+The output of $W$ is even. Thus $\E W_0^2\ge2|\E W_0|=32h|\E s_0|$. Substitution in \eqref{filterlower} proves
+\[
+ e_{J,0}-e_*(J)\ \ge\ c'_p h^{1-p}|\E s_0|\qquad(J=s_h,\ h\ge2),
+\]
+for some $c'_p>0$, since $N_p m^2$ is proportional to $m^p$. At $s_1$ use $w=Q(Q-1/2)s$ with the nearest-neighbour average of Section 5. Its values lie in $\frac18\Z$ because the numerator of $Q^2s$ over 16 is even. Thus
+\[
+ |\E s_0|=2|\E w_0|\le16\E w_0^2
+       =16\int q^2(q-1/2)^2\dd\sigma .
+\]
+Section 5 gives the required positive constant there. Affinity for the energy difference from stripe $h$ now proves the same bound with a common smaller coefficient on the whole interval $[s_{h-1},s_h]$. Every listed minimizing stripe has zero mean. Subtract the field term to obtain \eqref{critical} and the equality assertion. This proves Theorem 2. \hfill$\square$
+
+\subh{At the earlier phases}
+For completeness, Section 4 gives a positive field interval across the entire checkerboard sequence, since $8|\E s_0|\le\E P^2$ by evenness and $\E P=4\E s_0$. Affinity connects the limit to $s_1$. In contrast the minimum changes immediately under a nonzero field at $J\ge J_c$ if $J_c$ is finite, by choosing a uniform configuration. The bounds above concern the first loss of optimality of the balanced pattern. They give no classification of the later phases in a field.
+\par

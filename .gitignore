@@ -1,0 +1,25 @@
+# Lean
+.lake/
+*.olean
+*.ilean
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+
+# Typesetting
+*.aux
+*.out
+*.toc
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+**/source/*.pdf
+
+# Generated files
+/replay/
+.DS_Store

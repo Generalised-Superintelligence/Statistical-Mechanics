@@ -1,0 +1,491 @@
+\sectionpage{12. All ordinary crossings}{12 \quad An excitation that grows with the stripe}
+We now compare the straight runs of Section 11 with \emph{arbitrary} nonempty finite changes. Fix $p=3$ and use a vertical stripe pattern. Define
+\[
+ \mathcal L_w=\arg\min_{L\in\N,\,L\ge1} U_w(L),\qquad
+ E_w=\min_{L\ge1} U_w(L),\qquad m_w=|\mathcal L_w|.
+\]
+Use the exchange $J$ under consideration in $U_w$. The set of lengths is independent of $J$. Write $L_0$ for the first integer $L\ge1$ with $\sum_{n>L}n^{-3}\le L_w^+$. Then $\mathcal L_w=\{L_0\}$, with $L_0+1$ added in case of equality.
+
+\tagline{Theorem 6 \quad The lowest finite changes.}
+At $J=s_h$, $h\ge3$, in the stripe of either width $w=h,h+1$, \emph{every} nonempty flip costing at most $E_h$ is a single straight run on one of the two edge columns of a band. Each length $L$ satisfying $U_w(L)\le E_h$ occurs with density $2/w$. In particular $E_{h+1}<E_h<2E_{h+1}$.
+
+\begin{center}
+\begin{tikzpicture}[x=.178cm,y=.178cm]
+\foreach \w/\a/\off in {3/2/0,6/3/25,11/6/52}{
+ \foreach \x in {0,...,19}{\foreach \y in {0,...,10}{
+ \pgfmathtruncatemacro{\s}{mod(floor((\x+2*\w-9)/\w),2)}
+ \ifodd\s\fill[ink] (\off+\x,\y) rectangle +(.93,.93);
+ \else\fill[mist] (\off+\x,\y) rectangle +(.93,.93);\fi}}
+ \foreach \u in {1,...,\a}{\fill[clay] (\off+9,\u+1) rectangle +(.93,.93);}
+ \node[font=\sffamily\small,text=grayblue] at (\off+10,-2.1) {Width \w, length \a};
+}
+\end{tikzpicture}
+
+{\small\color{grayblue}The highlighted sites flip together. In a wide band the run occupies about $55\%$ of the width in the direction along the wall.}
+\end{center}
+
+\tagline{Thermal consequence.}
+At \emph{every fixed} $h\ge2$ there is some $a_h>0$ such that
+\begin{equation}
+ \boxed{J_{\rm coex}(T)=s_h-hm_{h+1}T e^{-E_{h+1}/T}
+                   \left(1+O_h(e^{-a_h/T})\right).}
+ \label{allshift}
+\end{equation}
+At $J=s_h$, every translation-invariant Gibbs law matches the wider family on any fixed window with exponentially high probability as $T\downarrow0$. For $h=2$ these latter conclusions use Theorem 5. Together with Sections 9 and 10, this determines the sign and leading displacement at every fixed crossing in both sequences.
+
+\hd{Making the energy count two columns}
+Let $F$ be a finite flip, $f=q_w\one_F$ and
+\[
+ X_{i,r}=\|\nabla_i^x\nabla_r^y f\|_2^2,\qquad
+ D_r(c)=\sum_y|f(c,y+r)-f(c,y)|^2,\qquad D=X_{1,1}.
+\]
+Here $\nabla_i^x$ is a forward difference of step $i$ in the horizontal direction. All sums in the norms use counting measure. Use $Z,H_n,v_j$, the residual, triangle weights and axial weights of \cite[Secs.~6--8]{D}. Suppose that nonnegative numbers $b_{ir}$ satisfy
+\begin{equation}
+ Z(\theta,\phi)\ \ge\ \sum_{i\ge1,\,1\le r\le h} b_{ir}\Delta_i(\theta)\Delta_r(\phi).
+ \label{witness}
+\end{equation}
+Recall $\Delta_i(t)=1-\cos(it)$. Write $b_{11}=\rho+\widetilde b_{11}$ with both parts nonnegative and $\widetilde b=b$ on all other entries. Choose numbers $W_r$ satisfying
+\begin{align}
+ 0\le W_r &\le 2\sum_i\widetilde b_{ir}-\sup_i\widetilde b_{ir},\qquad
+ \sum_{r=j}^h W_r\le2v_j\quad(2\le j\le h). \label{weights}
+\end{align}
+
+\tagline{Two-column lemma.}
+If $F$ occupies at least two different columns, and $M_n$ counts monochromatic triples of type $n$ with the four orientations as in Section 11, then
+\begin{equation}
+ E_{q_w}(F)\ \ge\ \rho D + 4\sum_{r=1}^h r W_r
+             +\sum_{n=h+1}^{2h}H_n M_n. \label{twocol}
+\end{equation}
+
+\subh{The spectral and local terms}
+Repeat the change in a torus of increasing side divisible by both periods. Multiply the excess per site by its area. The residual kills the background and leaves $4\int Z|\widehat f|^2$ in the limit, with normalized Fourier measure. This is at least $\sum b_{ir}X_{i,r}$ by Parseval. The finite sums suffice first, then monotone convergence. The triple contributions are exactly the stated counts by the four-reflection argument in Section 9. All local inequalities of the perfect background vanish. The vertical terms of type $j$ in column $c$ sum to
+\[
+  2v_j[D_1(c)+D_{j-1}(c)-D_j(c)]\ \ge\ 0 .
+\]
+Indeed the background is constant in that column, so $1-s_y s_{y+r}=2|f(c,y+r)-f(c,y)|^2$ for the modified spins. We may discard the horizontal terms.
+
+\hd{Where the factor of distance comes from}
+Fix two occupied columns $c,d$ and a vertical distance $r$. On row $y$ put $g(x)=f(x,y+r)-f(x,y)$. Its entries lie in $\{0,\pm1\}$ because $q_w$ is constant along each column.
+
+\subh{One exceptional horizontal step}
+Let $S$ be the finite support of $g$. For any $i>0$,
+\[
+ \sum_x |g(x)-g(x-i)|^2\ge 2|S\setminus(S+i)|.
+\]
+Indeed the two differences of sets have equal size and every point in either contributes one. For $S\ne\varnothing$ its first point belongs to $S\setminus(S+i)$. If it has a second point, that point also belongs to this difference except possibly when $i$ is the distance between the two leftmost points. Thus at most one coefficient can lose two units.
+
+If neither or only one of $c,d$ belongs to $S$, the bound of two for a nonempty support suffices. If both belong to $S$, use the bound of four with one exception. In all cases
+\[
+ \sum_i\widetilde b_{ir}\sum_x |g(x)-g(x-i)|^2
+    \ge W_r(|g(c)|^2+|g(d)|^2).
+\]
+Sum in $y$. This gives $\sum_i\widetilde b_{ir}X_{i,r}\ge W_r[D_r(c)+D_r(d)]$.
+
+\subh{Paying for short intervals}
+In each of the two columns replace the factor $2v_j$ by $\sum_{r\ge j}W_r$. The bracket it multiplies is nonnegative by the three-spin inequality. For each $r$ the mixed and vertical contributions in column $c$ now include
+\[
+ W_r\left[D_r(c)+\sum_{j=2}^r\big(D_1(c)+D_{j-1}(c)-D_j(c)\big)\right]
+  =rW_rD_1(c).
+\]
+The same identity holds at $d$. Both unit differences have squared norm at least two, since each occupied column starts and ends. This proves \eqref{twocol}. \hfill$\square$
+
+The finite-change statement, including the passage from the spectral and local inequalities to \eqref{twocol}, is \code{Dipolar.MixedEstimate.two\_columns} in Lean. We use two refinements. For a change on few columns we subtract a family of one-dimensional ground-state inequalities. For a change on many columns we count each column up to a prescribed rank.
+
+\hd{A lower bound independent of the column heights}
+Write $C$ for the set of occupied columns, $k=|C|$, $Y_j$ for the heights occupied in column $j$ and $\nu_j$ for the number of intervals in $Y_j$. Put $q_j=q_w(j,0)$, $V(d,r)=(d^2+r^2)^{-3/2}$ for $(d,r)\ne(0,0)$ and $o_{ij}(r)=|Y_i\cap(Y_j-r)|$. Let $P(B)$ be the energy change per row if the columns of $B$ are flipped at every height. Absolute convergence gives, at $J=s_h$,
+\begin{align*}
+ E_{q_w}(F)&=\sum_y P(\{j:y\in Y_j\})+4J\sum_{j\in C}\nu_j\\
+ &\quad-2\sum_{i,j\in C}q_iq_j\sum_{r\ge1} V(j-i,r)
+         \big[2o_{ij}(0)-o_{ij}(r)-o_{ij}(-r)\big].
+\end{align*}
+Indeed the first term uses $o_{ij}(0)$ at every vertical displacement. The remaining terms restore the true overlaps, with the nearest vertical bond separated out.
+
+The absolute value of the bracket is at most $2r\nu_j$ by translating one interval at a time. For $d=0$, $\sum_{r\ge1}rV(0,r)=\zeta(2)<1.645$. For $d\ne0$ the bound is $1/|d|$, by telescoping
+\[
+ rV(d,r)\le\frac1{\sqrt{d^2+r^2-r}}-\frac1{\sqrt{d^2+r^2+r}} .
+\]
+This inequality follows by rationalizing the difference and applying the arithmetic--geometric mean inequality. Repeating a row $B$ over $n$ consecutive heights thus gives $nP(B)+O_B(1)\ge0$ by ground-state stability. Letting $n\to\infty$ proves $P(B)\ge0$.
+
+Write $p_n=\sum_{i=1}^n 1/i$. For $k\ge2$ put $B_k=.645+2p_{k-1}$. The sum of the moment bounds for each $j$ is at most $B_k$. To see this, charge $1/(k-1)$ for each of the $k-1$ other columns and add the positive excess at most twice at each distance. Consequently
+\begin{equation}
+ E_{q_w}(F)\ge 4(s_h-B_k)\sum_{j\in C}\nu_j .\label{heightcost}
+\end{equation}
+
+\subh{How few columns suffice}
+For $h\ge20$, $m=h+1/2$ and $1\le i\le h$, the weight bounds of \cite[Appendix B]{D} give
+\[
+ \frac2{i^2}-\frac{1.51}{m^2}\le H_i\le\frac2{i^2}+\frac{400^{1-i}}{40},
+ \qquad H_{2m-i}\le\frac{1.01i}{m^3}.
+\]
+Using $s_h=\sum_{i\le h}iH_i-\sum_{h<i\le 2h}iH_i$ and $i(2m-i)\le m^2$, we get
+\[
+ 2p_h-1.77\le s_h\le 2p_h+.05,\qquad E_h<4s_h-4.07\le8p_h-3.87 .
+\]
+The strict bound uses the one-site test of Section 11. If $6k\le h+1$, pairing the reciprocals on $[k,2k)$, $[2k,4k)$ and $[4k,6k)$ gives $p_h-p_{k-1}\ge26/15$. Thus $s_h-B_k>1$. For $k\ge5$ we have $B_k\le k$ by induction, so $k(s_h-B_k)>s_h-1$. For $k=2,3,4$ the same strict comparison follows directly from $p_{20}>3.597$. By \eqref{heightcost}, this excludes every such change through $E_h$.
+
+\hd{Counting a prescribed number of columns}
+Take $Q\le k$ occupied columns and assume that $b_{ir}$ decreases weakly with $i$ at fixed $r$. In the row argument above,
+\[
+ \sum_{i\ge1} b_{ir}|S\setminus(S+i)|\ge
+ \sum_{i\ge1} b_{ir}\min(i,|S|).
+\]
+Indeed insert the points of $S$ from left to right. At step $j$ the new point can miss at most $j-1$ contributions at distinct distances, so it adds at least $\sum_{i\ge j}b_{ir}$. Since $\min(i,s)\ge \min(i,Q)\min(s,Q)/Q$, the redistribution gives
+\begin{equation}
+ W_r=\frac2Q\sum_i\min(i,Q)b_{ir},\qquad
+ E_{q_w}(F)\ge 2Q\sum_r rW_r ,\label{rankestimate}
+\end{equation}
+provided the tail inequalities in \eqref{weights} hold. This step needs no assumption on the relative heights of the selected columns.
+
+\hd{Retaining part of the Gaussian interaction}
+Suppose $h\ge60$. Split the integral defining the mixed kernel $\M$ of \cite[Sec.~11]{D} at $t_0=25/m^2$. Write $\M_>$ for its part on $[t_0,\infty)$. The Jacobi product implies that the complementary part is nondecreasing in both arguments on $[0,\pi]^2$. We claim
+\begin{equation}
+ Z(\theta,\phi)\ge\M_>(\theta,\phi),\qquad
+ \M_>=\sum_{i,r\ge1}\Delta_i(\theta)\Delta_r(\phi)
+ \frac4{\sqrt\pi}\int_{t_0}^\infty\sqrt{t}\,e^{-t(i^2+r^2)}\dd t .
+ \label{heatclaim}
+\end{equation}
+
+\subh{The Gaussian moment}
+Put $\Theta(t)=\sum_{i\in\Z}e^{-ti^2}$. Poisson summation makes $\Theta(t)-\sqrt{\pi/t}$ increasing on $0<t\le2$, since each nonzero term of the dual sum increases there. For $0<s<1$, bound $\Theta(s^2 t)-\Theta(t)$ from below by summing $(1-s^2)t i^2e^{-ti^2}$ over any finite set of indices. Divide by $(1-s^2)t$ and let $s\uparrow1$. For $t\ge2$ each $t^{3/2}i^2e^{-ti^2}$ decreases. Thus
+\[
+ \sum_{i\ge1}i^2e^{-ti^2}\le\frac{\sqrt\pi}{4t^{3/2}},
+ \qquad m\M_>(u,v)\le\frac{\sqrt\pi}{3000}(mu)^2(mv)^2 ,
+\]
+using $\Delta_i(u)\le i^2u^2/2$ and integrating $t^{-5/2}$.
+
+\subh{Three angular comparisons}
+By symmetry take $0\le\phi\le\theta\le\pi$. Put $\alpha=\pi/(h+1)$. Use $G,P,A,C$ from the three contact-frequency estimates of \cite[Appendix B]{D}. For $\phi\le\alpha$, take $(u,v)=(\theta,\phi)$ if $\theta\le3\alpha$, and $(3\alpha,\phi)$ otherwise. For $\phi>\alpha$, take $(u,v)=(\alpha,\alpha)$. The respective upper bounds $P_*$ on $P(\theta,\phi)$ are $P(u,v),A(v),C$. Each replaced coordinate is a zero of the axial residual. Applying the monotonicity argument of that appendix to $\M-\M_>$ gives
+\[
+ Z(\theta,\phi)-\M_>(\theta,\phi)\ge G(u,v)-P_*-\M_>(u,v).
+\]
+Here $G=L(u)+L(v)-L(z)$ with $L(t)=\sum_{i=1}^{2h}H_i\Delta_i(t)$ and $1-\cos z=2-\cos u-\cos v$.
+
+For clarity we give the numerical margins in the common units $(mu)^2(mv)^2$. In each row of the table below, $m(G-P_*)$ is at least those units times
+\begin{align*}
+ b&-(c/24+e/8)(60^{-2}+96.5^{-2})
+     -\tfrac12 d(64^{-2}+256^{-2})\\
+ &\hspace{20mm}-f/4096-3.012/(10\cdot60^2)-g .
+\end{align*}
+The first deduction is the comparison with the 96-pair mesh, the next two account for the integer split, and the last two for the radial and weight errors. These are the estimates of Appendix B with $m\ge60$ kept in the mesh and radial errors.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+$P_*$&$b$&$c$&$e$&$d$&$f$&$g$\\
+\midrule
+$P(u,v)$&.00447&16&2&3&4.7&$1/7500+41/100000$\\
+$A(v)$&.00096&11&$1/8$&.05&.13&$1/52500+41/1680000$\\
+$C$&.00200&12&1&0&0&$1/7500+41/100000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three differences exceed $\sqrt\pi/3000$. This proves \eqref{heatclaim}, including on the axes by continuity. The estimates are formalized in \code{HeatMargin}, \code{HeatBalance} and \code{HeatWindow}.
+
+\hd{Closing the infinite range}
+Set $Q=N=\max(11,\lfloor h/8\rfloor)$, so $6(N-1)\le h+1$ and $3N+2\le h$. If $2\le k<N$ use \eqref{heightcost}. For $k\ge N$ take the array supported on $1\le i,r\le N$ given by
+\[
+ b_{ir}=\max\left(0,2V(i,r)-\frac{1510}{(2h+1)^3}\right).
+\]
+It satisfies \eqref{witness} by \eqref{heatclaim}, since the omitted integral for each coefficient is at most $8t_0^{3/2}/(3\sqrt\pi)\le1.51t_0^{3/2}$. By the moment bound with the axes exchanged, $W_r\le4/(Nr)\le4/r^2$ for $1\le r\le N$. For $2\le j\le N$,
+\[
+ v_j\ge\sum_{i=j}^h \frac{2}{i^2}-\frac{(1.51+2.02)h}{m^2}
+      \ge\sum_{i=j}^N \frac{2}{i^2}.
+\]
+Indeed each long weight is deducted at most twice, and the tail from $N+1$ to $h$ dominates $2/(N+1)-2/(h+1)\ge4/(h+1)$. This proves the tail inequalities.
+
+\subh{Two finite sums and a shell estimate}
+The bound in \eqref{rankestimate} is now $4\sum_{i,r\le N}irb_{ir}$. The first eleven rows and columns contribute at least $34.5$ for $h\ge60$ and at least $38$ for $h\ge68$. It suffices to evaluate at $60$ and $68$. The integer verification in \code{HeatBase} rounds $V$ down to a multiple of $10^{-9}$ by integer square root and rounds the deduction up at the same scale. For each additional shell $\max(i,r)=n\le h/8$, we have $b_{ir}\ge(.7-.4)/n^3$ and the sum of $ir$ on that shell is $n^3$. Each shell adds at least $6/5$.
+
+Since $p_{67}\le4.79$ and $p_h\le4.79+(h-67)/68$ for $h\ge67$, these bounds give $4\sum irb_{ir}\ge8p_h-3.87>E_h$. Use the first sum through $67$, the second through $95$ and $h\le8N+7$ thereafter. This proves the exclusion for all $h\ge60$. In particular the number of columns and their heights are both unrestricted.
+
+\hd{Intermediate widths}
+For $32\le h\le59$ we keep the exact Gaussian coefficients, restricted to a square of side $N$, with the lower limit of integration in \eqref{heatclaim} replaced by $\tau$. The third column gives the size of the square and the last column separates $E_h$ from the cost of any change occupying at least $N$ columns.
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$h$ & $\tau$ & $N$ & $E_h< c\le 4\sum_{i,r\le N}irb_{ir}$\\
+\midrule
+$32$--$41$ & $(7/50)^2$ & 10 & $25.3$\\
+$42$--$44$ & $(7/50)^2$ & 12 & $25.9$\\
+$45$--$59$ & $(1/8)^2$ & 12 & $29.2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For fewer than $N$ columns use $s_h\ge s_{32}\ge7.1$ and \eqref{heightcost}. Indeed
+$4k(7.1-B_k)>4\cdot7.1-5$ for $2\le k\le11$. The length-three trial gives $E_h<4s_h-5$ here.
+
+\subh{Retaining both terms of a shifted integral}
+Let $R=i^2+r^2$. Replacing $\sqrt{t+\tau}$ by either $\sqrt t$ or $\sqrt \tau$ loses too much. Instead integrate the vector $(\sqrt t,\sqrt \tau)$ against $e^{-Rt}\dd t$ on the positive half-line and bound the norm of the integral by the integral of the norm. This gives
+\[
+ b_{ir}=\frac4{\sqrt\pi}\int_\tau^\infty\sqrt{t}\,e^{-Rt}\dd t
+ \ \ge\ 2e^{-R\tau}\sqrt{\frac1{R^3}+\frac{4\tau}{\pi R^2}} .
+\]
+For the lower sum replace $4/\pi$ by $1.27$ and $e^{-x}$ by $\max(0,1-x/64)^{64}$. The integer square roots and sums are in \code{MiddleRates}. The upper bound on $E_h$ uses the last width in each row to bound $s_h$ and
+\[
+ E_h <4s_h-5.924+19.77/h^2 \qquad(h\ge5).
+\]
+This estimate follows by testing length three. At $h=3,4$ the corresponding length-two estimate is $4s_h-5.616+13.18/h^2$.
+
+For the angular comparison use $m\ge32,42,45$ in the three rows, respectively. For the first row we apply the margin bound only in the interior. On the two other faces we bound $\M_>(u,v)$ by $27u^2v^2$ from the Gaussian moment and check the one-variable and point inequalities at each $h$ separately. The polynomial comparisons on those faces are in \code{MiddleFaces} and the passage to the entire square is in \code{MiddleWindow}. The other two rows use the three angular estimates directly. The coefficients decrease along each row and satisfy $b_{ir}\le2V(i,r)$, so the same tail estimate applies since $3N+2\le h$.
+
+\hd{A polynomial certificate for $3\le h\le31$}
+For these widths use a symmetric array for each $h$. The entries, the residual coefficient $\rho$ and the vertical weights are integers in units of $10^{-6}$. The arrays and their proofs are in \code{Stencil3} through \code{Stencil31}. We describe how to check them without a sampling assumption.
+
+Set $X=1-\cos\theta$, $Y=1-\cos\phi$, $S=X+Y$ and $1-\cos z=\min(2,S)$, with $0\le z\le\pi$. Write $\mathcal D$ for the full dipolar Fourier symbol, in the normalization of \cite{D}. The angular comparison in Section 11 and its quarter-turn refinement give the following lower bounds for $10^6(\mathcal D(\theta,\phi)-\mathcal D(z,0))$.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Region & Lower bound, with $t=5-4S$\\
+\midrule
+$S\le5/4$ & $(391000+55250t+8375t^2+1280t^3+179t^4)XY$\\
+$S\le3/2$ & $290000XY$\\
+$S\le2$ & $205000XY$\\
+$S\ge2$ & $205000(2-X)(2-Y)-645000(S-2)+107500(S-2)^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $A$ for the bound used on a given box. Let $g$ be a certified lower coefficient for the axial residual in the same units, multiplying $(1+\cos hz)(1+\cos((h+1)z))$. The inequality to check is
+\begin{align*}
+ 0\le {}& A+g(1+\cos hz)(1+\cos((h+1)z))\\
+ &+10^6\left[L(\theta)+L(\phi)-L(z)-P(\theta,\phi)
+              -\sum_{i,r}b_{ir}\Delta_i(\theta)\Delta_r(\phi)\right].
+\end{align*}
+Here $L$ and $P$ are as in the angular comparison. This implies \eqref{witness} by the exact decomposition of the symbol. The lower and upper enclosures of $H_i$ and the allowed values of $g$ follow from the reciprocal polynomial bounds of \cite{D}.
+
+\subh{Checking the boxes}
+On the inner triangle put $(X,Y)=(uv,u(1-v))$. On the outer triangle use the same coordinates for $(2-X,2-Y)$. Symmetry reduces both domains to $0\le u\le2$, $0\le v\le1/2$. Expand the cosines by the Chebyshev recurrence. On each box replace a coordinate in $[\ell,r]$ by $(\ell+rs)/(1+s)$ for $s\ge0$, using independent parameters for the two coordinates. After clearing denominators the test is coefficientwise nonnegativity. Positive and negative contributions are accumulated separately, with explicit bounds on the degree and the size of the coefficients. The upper endpoints follow by continuity. This is the check in \code{StencilChart} and \code{StencilCover}.
+
+For $6\le h\le8$ the two-column inequality already exceeds the cutoff. For $h=9$, $10\le h\le23$ and $24\le h\le31$ use \eqref{rankestimate} with $Q=3,4,5$, respectively. We may decrease $W_r$ from the indicated upper bound to satisfy its tail constraints. For $2\le k<Q$ use \eqref{heightcost} with the respective lower estimates $4.6,4.9,5.5$ for $s_h$. All three comparisons are strict against $E_h$.
+
+\hd{The last three crossings}
+At $h=3,4,5$ the same argument leaves changes with very few corners. We first bound the number of distinct layers, then check the local tests on those layers. All horizontal and vertical lengths in the original problem remain unrestricted.
+
+\begin{center}\small
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$h$ & $s_h$ lower & $s_h$ upper & $E_h$ upper & $10^6\rho$ & $10^6 W_r$ in order\\
+\midrule
+3 & 2.800 & 2.826 & 7.16 &720216& $45390,59358$\\
+4 & 3.260 & 3.318 & 8.50 &771642& $101379,188627,0$\\
+5 & 3.660 & 3.714 & 9.77 &613955& $523283,380353,78508,18559$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Suppose the change uses at least two columns and costs at most $E_h$. Equation \eqref{twocol} gives $D<10,10,6$, respectively. Whenever two successive rows of the flip set differ, their signed difference has finite nonempty support. Its horizontal difference is nonzero at least twice. After counting the transitions into and out of the occupied height range, there are at most two internal changes of row at $h=3,4$ and none at $h=5$. This is the content of \code{SmallMarks}.
+
+\subh{Compressing the height}
+Cut the occupied height range into at most three consecutive intervals of constant rows, adding empty rows above if necessary to use three intervals of positive lengths. Each column becomes a three-bit word. At $h=5$ the last two intervals are empty and of length one. Shorten each interval to length $\min(L,d)$, where $d=4,5,4$ in order of $h$. Every window of vertical span at most $d$ in the compressed picture lifts to an identical window in the original picture. To lift a starting height, add the discarded length of each interval whose lower endpoint is at or below that height. A window starting below a shortened interval cannot cross the entire interval. The map of starting heights is strictly increasing.
+
+We use the following score on the modified spins. Let $A_j$ count triples along both axes at offsets $0,1,j+1$ for which the end spins coincide and the middle spin differs. For $h=3,4$ let $B$ count monochromatic triples with offsets $(0,0),(1,h+1),(h+1,1)$ and their reflections in the horizontal axis. Use units of $10^{-6}$ throughout the table.
+\begin{center}\small
+\begin{tabular}{@{}crrrrrrr@{}}
+\toprule
+$h$ & $D$ & $X_{1,2}+X_{2,1}$ & $X_{2,2}$ & $A_1$ & $A_2$ & $A_3$ & $B$\\
+\midrule
+3&720216&45390&6984&1761552&172196&0&108296\\
+4&771642&101379&43624&2390380&664932&2852&71732\\
+5&735050&121095&121095&2722008&1023640&298560&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last row add $61440(X_{3,1}+X_{1,3})+8534(X_{3,2}+X_{2,3})$. We use this second estimate independently of \eqref{twocol}. Its rectangular terms are a subset of the certified array. The axial counts cost at most four times the corresponding axial weights, and $B$ costs at most $2H_{h+1}$ per occurrence. We can translate the individual tests independently before adding them because each is nonnegative. Lifting the windows therefore gives a lower bound on the original energy. See \code{SmallPayment.coverage} and \code{SmallCost.charge\_bound}.
+
+\hd{Scanning across the bands}
+Read the column words from left to right. Retain the last five words and the position modulo the band width $w$. Charge each occurrence when its rightmost site enters. Five blank words at each end suffice. The search tries all eight possible next columns. A transition between a blank and a nonblank column contributes at least twice the coefficient of $D$, since the nonblank column has two endpoints. This gives a lower bound for the cost still to come.
+
+Five successive blanks reset the finite memory. For each starting residue, the check also proves a strict lower bound of half the cutoff for a nonempty piece. Two pieces separated by such a reset are therefore too expensive. The recursive test in \code{SmallScan} succeeds at depth sixteen only if each branch has already been settled or exceeds the cutoff. The induction in \code{SmallSearch} proves the conclusion for words of arbitrary length. There are $7\cdot4^3+9\cdot5^3+11\cdot4=1617$ combinations of widths, starting residues and compressed heights. The checked list in \code{SmallRange} leaves the following possibilities for a change on multiple columns.
+\begin{itemize}
+\item A rectangle filling one band.
+\item Two adjacent vertical intervals in the same band, one on an edge column.
+\item Two adjacent vertical intervals on opposite sides of a wall, with disjoint height ranges.
+\end{itemize}
+
+\subh{Restoring the full interaction}
+For a column $i$ let $F_i$ be its linear field in the run formula, equal to $4L_w^+$ at a wall. Write $\tau_N=\sum_{r>N}r^{-3}$ and put $N=h-1$. A run of length $t$ has cost at least
+\[
+ C+t(F_i-4\tau_N),\qquad
+ C=4s_h-4\sum_{r=1}^N r^{-2}.
+\]
+Indeed, in the sum of increments subtract the slope at $N$. The maximum of $\sum_{j=0}^{t-1}(\tau_j-\tau_N)$ occurs at $t=N$. This gives the affine bound for every $t$.
+
+At an interior position $i$ use $F_i=4(s_h-\sum_{r\ge1}K_r^+ b_i(r))$, where $b_i(r)=q_i(q_{i+r}+q_{i-r})/2$. For the weighted sum an upper bound is
+\[
+ 3.31494-2\sum_{r=1}^{60}\frac{1-b_i(r)}{r^2}.
+\]
+This follows from $K_r^+\ge2/r^2$ and the bound on $\sum_r K_r^+$ in Section 11. All the resulting slopes are nonnegative. The proof in \code{SmallField} rounds down the savings at every displacement.
+
+\hd{Overlap gives a bound uniform in the heights}
+Two columns of the same sign at distance $d$ have an overlap of length $\ell$ at displacement zero. At displacements $\pm r$ each overlap is at least $\ell-r$. Their joint correction to the sum of the separate costs is at least
+\[
+ 4\ell\left[V(d,0)-s_h\one_{\{d=1\}}+2\sum_{r=1}^N V(d,r)\right]
+     -8\sum_{r=1}^N rV(d,r).
+\]
+For a lower bound we may use $\lfloor 10^9 V(d,r)\rfloor/10^9$ throughout, since the actual counts are nonnegative. For two intervals replace both heights by $\ell$ in the one-column bounds. For a rectangle use its common height. The combined slope is nonnegative in every case. The lower bounds on the constant term are as follows.
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$h$ & Same-band pair & Rectangle, $w=h$ & Rectangle, $w=h+1$ & Across wall\\
+\midrule
+3 & 8.14 & 8.65 & 8.58 & 7.96\\
+4 &10.17 &10.54 & 9.79 &10.75\\
+5 &12.41 &12.95 &11.90 &13.45\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last column use $2C-4(1.11)$ by the separated-interval bound of Section 11. Each entry exceeds the corresponding upper bound for $E_h$. The interval counts and integer inequalities are proved in \code{SmallOverlap}, \code{SmallArithmetic}, \code{SmallPair} and \code{SmallBlock}.
+
+\subh{A single column}
+At $h\ge3$,
+\[
+ E_h-E_{h+1}\le4(\zeta(2)-\zeta(3)+L_3^+)<2.6
+        <4s_3-4\zeta(2)\le E_{h+1}.
+\]
+Use the singleton upper bound and the positive terms in the expression for $U_w(L)$ from Section 11. Several disjoint intervals on one column cost more than the sum of their individual energies, since pairs between intervals have positive sign and separation at least two. An interior column costs at least $2.6$ extra per spin compared with an edge interval in the same pattern. This follows directly at $h=3,4,5$, then from $4(s_6-\sum K_n^+)>2.6$ by Section 11. See \code{check\_gap\_diagram.py}.
+
+Only the claimed edge intervals remain. Each band has two edge columns, and fixing the first site along a column counts each interval exactly once for each length. Thus at energy $E_{h+1}$ the density difference is $-2m_{h+1}/(h+1)$. Use \eqref{count} and $\dv=2/[h(h+1)]$ for \eqref{allshift}. The fixed-exchange selection lemma of Section 9 applies as stated. \hfill$\square$
+
+\hd{Many terms before the competing phase enters}
+There is more information in the proof than the leading displacement. Write
+\[
+ \mathcal I_h=\{L\ge1: U_{h+1}(L)\le E_h\}.
+\]
+The inequality $E_h<2E_{h+1}$ and the stronger pressure comparison \eqref{twoseries} give the full expansion through the first term from the narrower pattern. For $h\ge3$,
+\begin{equation}
+ \frac{J_{\rm coex}(T)-s_h}{T}=
+ (h+1)m_h e^{-E_h/T}
+ -h\sum_{L\in\mathcal I_h} e^{-U_{h+1}(L)/T}
+ +O_h(e^{-(E_h+a_h)/T}).
+ \label{allterms}
+\end{equation}
+The sum is finite for every $h$. It retains multiplicities if energies coincide. From \eqref{heat} the wider phase has higher energy at coexistence by
+\[
+ \frac{2m_{h+1}}{h+1}(E_{h+1}+T)e^{-E_{h+1}/T}
+     (1+O_h(e^{-a_h/T})).
+\]
+All temperature expansions here take $T\downarrow0$ first at fixed $h$.
+
+\subh{Counting the contributing lengths}
+Put $a=\sqrt3/\pi$, $r=aw$ and $C_J=4J-4\zeta(2)$. The sum in Section 11 gives
+\[
+ U_w(L)=C_J+4L L_w^+ + R_L,\qquad
+ R_L=4\sum_{j>L}(j-L)j^{-3}.
+\]
+There is a useful way to bound the remainder without estimating an integral. For $\Delta^2 f_L=f_L-2f_{L+1}+f_{L+2}$ we have $\Delta^2 R_L=4/(L+1)^3$. With $F_L=2/L-1/(3L^3)$, clearing denominators gives
+\[
+ \Delta^2 F_L\le\frac4{(L+1)^3}\le
+ \Delta^2\big(F_L+1/(5L^5)\big),\qquad L\ge1.
+\]
+Both differences have nonnegative numerator coefficients in $L$. Summing twice from infinity yields $0\le R_L-F_L\le1/(5L^5)$. The nonzero transverse modes in Section 11 give
+$|4L_w^+-2/r^2|\le e^{2\pi}e^{-2\pi w}$. Thus
+\begin{equation}
+ \left|U_w(L)-\left(C_J+\frac{2L}{r^2}+\frac2L-\frac1{3L^3}\right)\right|
+ \le\frac1{5L^5}+Le^{2\pi(1-w)}. \label{nextex}
+\end{equation}
+In particular $E_h-E_{h+1}=4/(ah^2)+O(h^{-3})$.
+
+\tagline{Length count.}
+For $h\ge1000$ and any common exchange,
+\[
+ \boxed{\left|\#\{L\ge1:U_{h+1}(L)<E_h\}-\frac{2\sqrt6}{\pi}\sqrt h\right|\le9.}
+\]
+The bound also holds with any subset of the equality cases included.
+
+\subh{Locating the two endpoints}
+Take $w=h+1$, $s=ah$, $\rho=a\sqrt{2h}$, and $v=|L-r|$. The key identity is
+\[
+ \frac{r^2L}2\left(\frac{2L}{r^2}+\frac2L-\frac4r\right)=(L-r)^2.
+\]
+For $r\ge500$ we can use $|4L_w^+-2/r^2|\le w^{-5}$ and $|R_L-2/L|\le L^{-3}$. On $r/K\le L\le Kr$, $1\le K\le5$, the error in the identity after replacing the first two summands by $U_w(L)-C_J$ is at most $(K^2+1)/2$. The minimizing length lies within one of $r$ by the increment test below. Taking $K=2$ gives $|E_w-C_J-4/r|\le16/r^3$.
+
+If $U_w(L)\le E_h$, then $r/5\le L\le5r$. Indeed $U_w(L)-C_J$ dominates both $1/L$ and $L/r^2$, whereas $E_h-C_J\le5/r$. In that window
+\[
+ \left|\frac{r^2L}2\big(U_w(L)-E_h\big)-(v^2-\rho^2)\right|\le3v+66 .
+\]
+The three errors are at most $13$, $8r^2L/s^3\le48$ and $|2arL/s-2as|\le3v+5$. Since $20\le\rho\le r/2$, every length with $v\le\rho-4$ qualifies strictly and none with $v>\rho+4$ qualifies. Counting integer points in the two intervals gives the stated error.
+
+\hd{A level-spacing law over integer widths}
+For width $w$ in its ordinary band $[s_{w-1},s_w]$, identify two finite changes if a lattice isometry, possibly accompanied by a global spin reversal, maps the background and the changed configuration to their counterparts. Let $g_w$ be the difference between the two lowest costs in distinct classes. Ties count twice.
+
+\tagline{Corollary.}
+As $w$ is sampled uniformly from $3,\ldots,N$ with $N\to\infty$,
+\[
+             \frac{a^3}{2}\,w^3g_w\ \Longrightarrow\ {\rm Uniform}[0,1],
+       \qquad a=\sqrt3/\pi .
+\]
+The exchange and the orientation can be chosen separately at each width. The randomness comes solely from sampling the widths.
+
+\subh{Why the first two levels are edge runs}
+Keep the margin in the proof of Theorem 6. At either crossing $h\ge200$, fewer than $N$ occupied columns, with at least two, cost more than $4s_h-4$ by \eqref{heightcost}. For $N$ or more, the shell bound $38+\frac65(N-11)$ is at least $8p_h-3.8\ge4s_h-4$. For each participating width $w$, this exceeds $E_w+1/20$. One-column separation gives the same exclusion for all other shapes. Subtracting $4J$ leaves the edge costs fixed, so affinity extends the exclusion across the band. Reflection and translation, with spin reversal when necessary, relate all edge runs of the same length. The number of changed sites distinguishes different lengths.
+
+\subh{Arithmetic of the spacing}
+Write $\tau_n=\sum_{j>n}j^{-3}$ and $D_n=U_w(n+1)-U_w(n)$. The two telescoping bounds
+\[
+ \frac{1}{2n(n+1)+1}\le\tau_n\le\frac{1}{2n(n+1)}
+\]
+and the line estimate give, for $r\ge500$ and $|n-r|\le2$,
+\[
+ \left|\frac{r^3}2 D_n-(1+2(n-r))\right|\le\frac{201}r .
+\]
+For example, put $u=n-r$, $m=1+2u$ and $z=u^2+u+b$ with $0\le b\le1/2$. Subtracting $m$ from $r-r^3/(n(n+1)+b)$ gives $[r(z-m^2)-mz]/(n(n+1)+b)$, of absolute value at most $200/r$. The line contributes at most $1/r$.
+
+For $q=\lfloor r\rfloor$ the outer differences $D_{q-1}$ and $D_{q+1}$ have opposite signs and scaled magnitudes at least $1-201/r$. Thus the first minimum is $q$ or $q+1$. The second cost comes from an adjacent length, at distance in energy at most $|D_q|<1/1000$ from the first. This lies inside the preceding window. Comparing the two possible adjacent differences gives
+\[
+ \left|\frac{r^3}2 g_w-\big|2\{r\}-1\big|\right|\le\frac{201}r ,
+\]
+where $\{r\}$ denotes the fractional part.
+
+The slope $a$ is irrational since $\pi^2$ is irrational. For a continuous periodic test function of period one, shifting the sequence $aw$ by an integer multiple of $a$ alters its mean by a vanishing boundary term. Density and uniform continuity give the same for every shift. Integrating over one period identifies the limit with the uniform mean. The fold $x\mapsto|2x-1|$ preserves that mean, and the error above vanishes. \hfill$\square$
+
+\subh{A check at large widths}
+At $w=10$ rounding $aw$ to the nearest integer suggests six spins, but the exact test selects five. Running \code{check\_gap\_diagram.py} through $h=200\,000$ gives $92\,986\,485$ strictly cheaper lengths in the preceding count. Among the edge lengths at $4\le w\le200\,001$ the smallest rescaled separation occurs at $w=182\,821$, with unscaled difference about $4.42673\cdot10^{-20}$. The exact length rule avoids any assumption that all minima are unique.
+
+\sectionpage{13. Excitations at every exchange}{13 \quad The cheapest flip within each phase}
+Keep $p=3$, zero field and $J\ge0$. We next classify the cheapest nonempty finite change of \emph{each optimal periodic pattern}, including the exchange $\Jst$ at which the checkerboard widths diverge. This concerns the energy required for the change as a whole. It does not prescribe a path of individual spin moves.
+
+\tagline{Theorem 7 \quad All exchange strengths.}
+In each row the alternatives are listed in order of increasing $J$ within that phase. At a change of shape include both adjacent choices. At a tie between patterns apply each row to its own pattern.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Background & Cheapest shapes in order & Changes near $J$\\
+\midrule
+N\'eel & Single spin, adjacent pair, unit square & $.322943,\ .352993$\\
+Checkerboard $w\ge2$ & Alternating unit square across a wall & --\\
+Ordinary stripe 1 & Unlike nearest pair, single spin & $.532269$\\
+Ordinary stripe $w\ge2$ & Edge run of length in $\mathcal L_w$ & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+A unit square means its four spins. At width one the unlike pair crosses a stripe boundary. The exact locations appear below. These changes of the lowest excitation leave the minimizing periodic pattern unchanged.
+
+\subh{All bands of width at least two}
+The conclusions at their endpoints are Theorems 2--6 and Sections 8 and 9. For a given background the same shapes minimize at both ends, including the same set of edge lengths for ordinary stripes, by the increment formula of Section 11. Every energy difference with a fixed such shape is affine in $J$, so the whole band follows. The checkerboard energy is $A_w^*$ and the ordinary stripe energy is $E_w$.
+
+\subh{The N\'eel state}
+Put $S=-4\lambda$, $P=2S-4(1-c_1)$ and let $A$ be the square cost of Theorem 2. For $t=c_1-J\ge0$ the three costs are
+\[
+             S+8t,\qquad P+12t,\qquad A+16t .
+\]
+Indeed a change with $b$ boundary bonds gains $2bt$ in cost because every original boundary bond has opposite spins. Only singletons and adjacent pairs have fewer than eight boundary bonds, by counting two per occupied row and column. Section 8 gives strict minimality of squares at $t=0$, so every other competitor stays above the square. The two changes occur at $c_1-(S-P)/4$ and $c_1-(P-A)/4$. They occur in this order inside $(0,c_1)$ by the bounds of Section 8.
+
+\hd{A positive flip cost at the accumulation point}
+It remains to treat the ordinary width-one pattern $q(x,y)=(-1)^y$. Its single-spin cost $\Delta$ from Theorem 3 is independent of $J$. An unlike nearest pair costs $V_J(2)=2\Delta-4+4J$.
+
+\subh{At $J=\Jst$}
+The estimate \eqref{extra} still holds with $g=2(\Jst-D_1^-)$ and the constant horizontal line as the minimizing line. Indeed the line estimate counts the full active fraction of a constant line and the same anchored residual annihilates $q$. Equivalently, for each fixed flip put the flip deep inside one band of a checkerboard and take $h\to\infty$ at $c_h$. The staggered mixed difference does not change there, and the energy converges by absolute summability.
+
+Write $D$ here for the integer mixed difference of $(-1)^x\one_F$. If $\|D\|_2^2=6$, its three nonzero rows and three nonzero columns each have variation at least four, as in Sections 10 and 12. Hence \eqref{extra} gives at least
+\[
+ 6(4\cdot.05779-.026)+24\cdot.01319>1.54.
+\]
+For squared norm at least eight the first term alone exceeds $1.64$. Both exceed $V_{\Jst}(2)=1.50309756245\ldots$.
+
+At squared norm four the alternating rectangle must lie in a single column. A length $b$ interval has cost
+\[
+ V_J(b)=b\Delta+4\sum_{r=1}^{b-1}(b-r)(-1)^r
+                    (r^{-3}-J\one_{\{r=1\}}).
+\]
+It is minimized at $b=2$ at $\Jst$. Indeed $V_{\Jst}(2)<\Delta$. With $s_b'=\sum_{r=1}^b(-1)^r/r^3$, the increment from $b$ to $b+1$ is $\Delta+4\Jst+4s_b'$. For even $b$, $s_b'>s_\infty'$ and $s_b'+s_{b+1}'>2s_\infty'$ by the integral for $r^{-3}$ and the geometric series. Thus the one-step and two-step increments from each positive even length are positive, since $\Delta+4\Jst-3\zeta(3)>0$.
+
+\subh{Why the two endpoints suffice here too}
+Each finite flip cost has slope in $4\Z$ since the number of boundary bonds is even and the slope is twice their signed sum. A slope at least four keeps the cost above the pair from $\Jst$ onward. A nonpositive slope keeps it above the singleton back from $s_1$ by Theorem 3. The strict comparisons at the endpoints exclude any other equality. The pair and singleton cross at $1-\Delta/4=0.53226892269\ldots$. The script \code{check\_gap\_diagram.py} verifies these constants. \hfill$\square$
+\par

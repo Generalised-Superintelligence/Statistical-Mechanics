@@ -1,0 +1,411 @@
+\sectionpage{B. Certified constants at the first crossing}{B \quad Certified dipolar constants}
+\subh{One-dimensional sums}
+Write $K_-(n)=K_n^-$, $K_+(n)=K_n^+$ from \eqref{kernels}, and $\bar K=K_+-2/n^2$ as sequences in $n\ge1$. For either $K_-$ or $\bar K$ the sum over positive transverse frequencies is
+\[
+ \sum_{j\ge0}\frac{4k_j}{n}K_1(nk_j)
+ =4\sum_{j\ge0}\int_{k_j}^\infty e^{-nt}\sqrt{t^2-k_j^2}\,\dd t,
+ \qquad k_j=k_0+2\pi j
+\]
+with $k_0=\pi$ or $2\pi$, respectively. This also follows directly from the formulas above. For $P_n(x)=\cos(n\arccos x)$, the two restrictions of Section 5 obey
+\begin{align*}
+ L(q)&=-\tfrac34\zeta(3)+\sum_{n\ge1}K_-(n)P_n(1+2q),\\
+ R(q)-F&=2(\arcsin\sqrt q)^2+
+ \sum_{n\ge1}\bar K(n)[P_n(2q-1)-(-1)^n].
+\end{align*}
+The first constant is the alternating axial sum. The second formula uses the Fourier series $2\sum_{n\ge1}\cos(ny)/n^2=\pi^2/3-\pi y+y^2/2$ on $[0,2\pi]$ at $y=\pi-2\arcsin\sqrt q$. Differentiation now gives
+\begin{align*}
+ L'(0)&=2\sum n^2 K_-(n),&
+ L''(-1)&=\tfrac43\sum (-1)^n(n^4-n^2)K_-(n),\\
+ R'(1/2)&=\pi+2\sum n\bar K(n)\sin(n\pi/2).
+\end{align*}
+In addition
+\[
+ R'''(0)/6=\frac{16}{45}+\frac4{45}
+ \sum_{n\ge1}(-1)^{n+1}n^2(n^2-1)(n^2-4)\bar K(n).
+\]
+These endpoint derivatives follow from the Chebyshev recurrence or differentiation of the cosine formula. The first omitted transverse frequency $k$ costs at most
+\[
+ \frac{4 e^{-nk}}{n}\left[\frac{k+1/n}{1-e^{-2\pi n}}+
+            \frac{2\pi e^{-2\pi n}}{(1-e^{-2\pi n})^2}\right],
+\]
+by bounding $\sqrt{t^2-k^2}\le t$ and summing a geometric series. Each sequence has successive ratio at most $e^{-k_0}$. For weights bounded by $Cn^6$ the omitted sum from $N$ onward is bounded by $CN^6$ times the sequence at $N$, divided by $1-(1+1/N)^6e^{-k_0}$.
+
+\tagline{Reproduction.} The script \code{check\_first\_stripe.py} uses 14 positive frequencies and $n\le24$ with the above tails. Separate crossing and Ewald scripts compare transition values without using any GSI numerical certificate as an energy input.
+
+\hd{The mixed coefficient and numerical bounds}
+For $\gamma$ integrate $t^{1/2}b'(t)^2$ and divide by $8\Gamma(3/2)$. Above $t=1$ use $b'(t)=2\sum_{n\ge1}(-1)^{n-1}n^2e^{-n^2t}$. Retain $n\le10$. Each term of the integrated square is
+\[
+ 4(-1)^{n+m}n^2m^2\frac{\Gamma(3/2,n^2+m^2)}{(n^2+m^2)^{3/2}},
+\]
+where $\Gamma(s,x)$ is the upper incomplete gamma function. The ratio of successive absolute terms before squaring is at most $4e^{-3}<1/2$. For $M=11$ the error before squaring is at most $4M^2e^{-M^2t}$ and both full and truncated sums are bounded by $4e^{-t}$. Thus the integrated error is at most $32M^2\int_1^\infty t e^{-(M^2+1)t}\dd t$.
+
+Below $t=1$ use $u=1/t$, $b_j=\pi^2(j+1/2)^2$ and
+\[
+ b'(1/u)=2\sqrt{\pi}\,u^{5/2}\sum_{j\ge0}(b_j-1/(2u))e^{-b_j u}.
+\]
+With $v=b_j$, $w=b_k$, $z=v+w$, each integrated term becomes
+\[
+ 4\pi\left[vw\,\frac{\Gamma(7/2,z)}{z^{7/2}}-
+              \frac{\Gamma(5/2,z)}{2z^{3/2}}+
+              \frac{\Gamma(3/2,z)}{4z^{3/2}}\right].
+\]
+Retain $0\le j,k<3$. The majorant $b_j e^{-b_j u}$ has ratio at most $9e^{-2\pi^2}<1/2$. Bounding $u^{5/2}\le u^3$ gives integrated error at most $32\pi b_0 b_3\int_1^\infty u^3 e^{-(b_0+b_3)u}\dd u$. These are the bounds in \code{check\_tangent.py}.
+
+\subh{Selected enclosures}
+\begin{center}\small
+\begin{tabular}{@{}ll@{\hspace{16pt}}ll@{}}
+\toprule
+Quantity & Centre & Quantity & Centre\\
+\midrule
+$\Jst$&0.440312235990682202& $D_1^-$&0.427606094421103909\\
+$\gamma$&0.058575452236523820&$8\gamma-2\eps$&0.417779051613877389\\
+$L'(0)$&0.907251263847572961& $L''(-1)$&0.086648938344465122\\
+$R'(1/2)$&3.191332243443038239& $R'''(0)/6$&0.355556064476877899\\
+$c$&1.348510413840907044& $A$ in Section 5&0.850558297439915997\\
+$s_1$&1.258538518261292358& $c_5$&0.440312185813804307\\
+$c_6$&0.440312233987713515& $c_7$&0.440312235909853649\\
+\bottomrule
+\end{tabular}
+\end{center}
+All centres are within $10^{-18}$ of the corresponding quantities. The crossing $c_6$ is from checkerboard width six to seven. The gap left by \cite{GSI} is $(c_5,0.440315)$. It contains \emph{all} crossings from $c_6$ onward, the accumulation point and a positive interval of width-one stripe.
+
+\subh{A proof of the first crossing using only rational bounds}
+We record a second set of estimates for Section 5. These are the ones used in the formal proof. They avoid incomplete gamma functions and retain the exchange and field intervals of that section. Replace $\alpha$ by $13/20$ in \eqref{hermite}.
+
+\paragraph{The mixed term.}
+Write $r=e^{-t}$. At fixed $X+Y$ retain only the contribution of the first pair of Jacobi factors to the difference in the two products. Bound all other factors below by their value at $X=Y=0$. This permits the common coefficient
+\[
+ A_0=\int \frac{8r^2 b(t)^2}{(1-r)^4}\,\dd\omega(t)
+\]
+in place of $A$. Put $v=(1-r)(1+5r)$ and $p=1+2\sum_{j=1}^5(-1)^j r^{j^2}\le b(t)$. By squaring $b(t)-v(1-r)^4$,
+\[
+ A_0\ge \int 8r^2v\big[2p-v(1-r)^4\big]\,\dd\omega(t)>0.82 .
+\]
+The integer rule of Section 4 gives the lower bound $0.821842360$. Thus $A_0-5\alpha/4>0.001$.
+
+\paragraph{The two edges.}
+Use the ratio $r=e^{-t}$ for the separate line representation \eqref{mu}, with $\dd\lambda_\pm=r\,\dd\mu_\pm(t)$. Then $K_{n+1}^\pm=\int r^n\,\dd\lambda_\pm$. Summing the geometric cosine series gives the single-ratio contribution
+$\ell_r(z)=(z-r)/(1-2rz+r^2)$ at cosine $z$. For $0\le q\le1$ one has
+\begin{align*}
+ M(r)&=\frac{2(1-r)}{(1+r)(1+r^2)},\qquad
+ C(r)=\frac{8r(1-r)}{(1+r)(1+r^2)^2},\\
+ \ell_r(2q-1)-\ell_r(-1)&=M(r)q+C(r)q(q-1/2)\\
+ &\quad+\frac{32r^2(1-r)\,q(q-1/2)^2}
+ {(1+r)(1+r^2)^2(1-2r(2q-1)+r^2)}.
+\end{align*}
+Integrating $M,C$ gives $m,c$. The last denominator is at most 32. The zero transverse frequency alone has moments $2/(n+1)^2$, so the integrated remainder is at least $(2/9-2/16)q(q-1/2)^2$. Also
+\[
+ s_2-s_1=\int \frac{4r(1-r)}{(1+r^2)(1+r^3)}\,\dd\lambda_+
+ \ \ge\int 4r(1-r)^3\,\dd\lambda_+>\tfrac12
+\]
+by the same moments. On the left edge, $r\le1/20$ gives
+\[
+ \ell_r(1+2q)-\ell_r(1)
+ =\frac{2q+q(q+1)\,8r/(1-2r(1+2q)+r^2)}{1-r^2}
+ \ge \frac{2q+q(q+1)}{1-r^2}.
+\]
+Hence $L(q)\ge F+D_1^-[2q+q(q+1)]$.
+
+\paragraph{Bounds for the interpolant.}
+The polynomials below minorize $C$ and $M-3C/2$, respectively, on $[0,1]$.
+\begin{align*}
+ P(r)&=(80000r-165185r^2+25289r^3+155050r^4-99283r^5)/10000,\\
+ Q(r)&=(2000-16000r+25397r^2+6029r^3-48618r^4+44559r^5-13368r^6)/1000 .
+\end{align*}
+One can check both inequalities by multiplying each difference by $(1+r)(1+r^2)^2$, substituting $r=x/(1+x)$ and multiplying by $(1+x)^d$ with $d=15,11$, respectively. Every coefficient is nonnegative. Integration of $P,Q$ against the zero frequency gives more than $1.33,0.437$, respectively. On the other frequencies $r\le1/400$, so $M-3C/2\ge1.9$. Their mass is $K_1^+-2>0.015$ by retaining ten transverse terms on either side of zero. The same truncation with alternating signs gives $K_1^-<0.4285$ and hence $D_1^-\le400K_1^-/399<0.43$.
+
+Consequently $c>1.33$ and $m-3c/2>0.46$. For $q\le0$ the coefficient of $-q$ after subtracting $H(q)+\alpha u(q+1/4)+0.001u$ from the left-edge bound is
+\[
+ m-3c/2+3\alpha/4-2D_1^--0.001
+  +(1+q)(c-\alpha-D_1^-)>0.038\cdot9/4 .
+\]
+The remaining coefficient of $XY$ is positive. This proves \eqref{hermite} with the modified $\alpha$. Since $c-\alpha>0.68$, \eqref{field} yields the same conclusion.
+\par
+
+\subh{A direct polynomial test at the second crossing}
+At $s_2$ the longest distance in the interpolant is four. In this case
+one can prove the comparison on the entire square without a frequency
+mesh. This gives a second check of the transition and a stronger
+field interval between $s_1$ and $s_2$.
+
+Put $x=1-\cos\theta$, $y=1-\cos\phi$, $z=x+y$, $p=xy$. Write
+$F(z)=(1-z)(1-2z)$ and $N(z)=2(2-z)F(z)^2$, so that
+$N(x)=\W(\cos\theta)$. Write $(d,a,b,c)=(H_1,H_2,H_3,H_4)$ at $h=2$.
+The following enclosures suffice:
+\[
+ d\ge1.8,\quad a\ge0.348,\quad
+ 0.088\le b\le0.091,\quad 0.030\le c\le0.0306.
+\]
+In particular the only axial weight $a-b-2c$ is positive. For
+$0\le z\le2$, take $k=\arccos(1-z)$. Inserting \eqref{Hcoef} into the
+two triangles of Section 7 and expanding the cosines gives
+\begin{align*}
+ Z&=f_0(\theta,\phi)-f_0(k,0)+R(k)+p\,G(z,p),\\
+ G(z,p)&=4a+b(-10+8z-4z^2)+c(-64+104z-96z^2+32z^3)\\
+ &\qquad+[4b+c(76-32z-16z^2)]p+32cp^2.
+\end{align*}
+Here $f_0$ denotes the dipolar Fourier energy in angle coordinates.
+The estimate for the mixed term above gives
+$f_0(\theta,\phi)-f_0(k,0)\ge0.205p$. For $z\le1$ both cosines are
+nonnegative. In every Jacobi factor after the first we can therefore
+use the value at $\pi/2$ as a lower bound. At that angle the odd
+modes vanish and $\theta_t(\pi/2)\ge1-2r^4$, $r=e^{-t}$.
+Using $v=(1-r^2)^2$ in the same square estimate gives
+\[
+ \int 8r^2v[2(1-2r^4)-v(1+r^2)^2]\,\dd\omega(t)>1.16 .
+\]
+Thus the mixed bound improves to $0.29p$ on $z\le1$.
+
+\paragraph{Remainder and moments.}
+With the line measure $\lambda_+$ above, set
+\[
+ U(r)=\frac{2r^4(1-r^2)}
+ {(1+r^2)^2(1+r^3)^2(1-r+r^2)}.
+\]
+The integrals of $U$ and $rU$ exceed $0.035$ and $0.015$,
+respectively. These and the four coefficient bounds follow by the
+same polynomial method as at the first crossing. The exact integer
+identities are given in \code{SecondEnclosures.lean}. The denominator
+in \eqref{R} replaces the last factor in $U$ by $(1-r)^2+2rz$.
+Its ratio to $1-r+r^2$ is at most four. For $z\le1/2$ its reciprocal
+ratio is at least $1+2r(1/2-z)$. Hence
+\[
+ R(k)\ge0.00875N(z),\qquad
+ R(k)\ge[0.035+0.03(1/2-z)]N(z)\quad(z\le1/2).
+\]
+
+\paragraph{The central square.}
+For $z\le1$ the coefficient bounds imply
+$G+0.288-0.14p\ge A+Bp$, with
+\begin{align*}
+ A&=0.9792z^3-3.3016z^2+3.9104z-1.1884,\\
+ B&=0.212+0.03(76-32z-16z^2)>0 .
+\end{align*}
+For $1/2\le z\le1$, $A\ge0$. On $[0,1/2]$ put $C=0.033+0.03(1/2-z)$
+and $D=2.75-2.05z$. Then
+\[
+ A+D(1-z)(1/2-z)\ge0,\qquad D^2\le32BC(2-z).
+\]
+For the first inequality expand at $0.3$. The constant and linear
+terms have positive sum throughout the interval and the remaining
+quadratic factor is positive. For the second inequality all
+degree-four Bernstein coefficients of the difference are positive.
+Completing the square in $p$ gives $CN(z)+(A+Bp)p\ge0$.
+Consequently $Z\ge0.002p+0.002N(z)+0.14p^2$ for $z\le1$.
+
+\paragraph{Outer regions.}
+On $1\le z\le2$ the cubic Bernstein expansion in $z-1$ gives
+$G\ge0.1$. The four coefficients of $G-0.1$ are quadratics
+nonnegative for $p\ge0$. Thus $Z\ge0.28p+0.002N(z)$.
+For $z\ge2$ use the opposite edge. The chord bound above gives
+$f_0(\theta,\phi)-f_0(\pi,0)\ge-0.65(z-2)$.
+Set $t=z-2$ and $q=(2-x)(2-y)$. With
+$L(x)=\sum_{n=1}^4 H_n[1-T_n(1-x)]$ and $P$ the two weighted
+mixed triangle terms in \eqref{res},
+\[
+ L(x)+L(y)-L(2)-P\ge0.77t+0.06q .
+\]
+Expanding the difference in the degree-four Bernstein basis in $t/2$
+leaves five nonnegative polynomials in $q$. The coefficient checks
+for both regions are in \code{SecondOuter.lean}. Since $p=2t+q$,
+we obtain $Z\ge0.06p$.
+
+\paragraph{Field and corner costs.}
+These three estimates give $Z\ge0.002p$ and
+$Z\ge N(x)N(y)/6250$. For the latter, use
+$F(x)F(y)=F(z)+p(5-6z+4p)$, square, and bound the square of the
+sum by twice the sum of squares. When $z\ge2$, use $|F|\le3$
+and $q\le p$ directly. Since $|S_2|\le2$, the two bounds imply the
+estimates of Section 10 at $s_2$. At $s_1$ the first crossing
+gives a penalty $0.0023|\E s_0|$. Interpolating the two penalties
+gives the additional line segment in Theorem 2.
+\par
+
+\subh{Exact polynomial certificates for crossings three through nine}
+Here is an independent check of the Fourier inequalities at $3\le h\le9$.
+Use $X=1-\cos\theta$, $Y=1-\cos\phi$, $s=X+Y$ and
+$N_h(X)=\W(1-X)$. Write $L_h(X)=\sum_{n=1}^{2h}H_n[1-T_n(1-X)]$.
+Let $P$ denote the sum of mixed triangle products in \eqref{res}.
+With $u=\min(s,2)$ put
+\[
+ A=\begin{cases}
+ 0.205XY,&s\le 2,\\
+ 0.205(2-X)(2-Y)-0.65(s-2),&s\ge2 .
+ \end{cases}
+\]
+The angular comparison of Section 5 and the chord estimate give
+\[
+ Z\ge A+R(\arccos(1-u))+L_h(X)+L_h(Y)-L_h(u)-P .
+\]
+The exact test for $q=10^6$ is
+\begin{equation*}
+ q[A-0.002XY+L_h(X)+L_h(Y)-L_h(u)-P]+gN_h(u)
+ \ \ge\ fN_h(X)N_h(Y),
+\end{equation*}
+where $f=\lceil qh^2/(1600m^3)\rceil$. We use $g=0$ on the outer
+half and $g=4f$ on the inner half, with two exceptions. At $h=3$
+take $g=3000$ for $s\le1/5$, and at $h=4$ take $g=1100$ for
+$s\le1/8$. The bounds below give $qR\ge gN_h$ throughout.
+This proves both estimates in Section 10 using $|S_h|\le h$.
+
+\paragraph{Bounding the coefficients.}
+With $r=e^{-t}$ and $U$ as in Section 13, use one polynomial $p_h$
+per crossing satisfying
+\[
+ 0.997\le p_h(r)\, U(1+r)^2\le 1.003,\qquad 0\le r\le1.
+\]
+The lists in \code{FiniteWeights} give the coefficients of $10^{10}p_h$.
+Substitute $r=v/(1+v)$ and multiply both differences by
+$(1+v)^{4h+52}$. All coefficients are nonnegative.
+Against $2te^{-t}\,\dd t$ the term $B_i$ in \eqref{Hcoef} has
+integrand $(r^{2h-i}-r^{2h+i})/U$. Replacing $1/U$ by
+$p_h(r)(1+r)^2$ gives a polynomial with exact moments
+$2/(n+1)^2$ for each $r^n$. The remaining modes contribute between
+zero and $5\cdot400^{1-n}$ at index $n$. For the remainder replace
+$1-2r\cos\theta+r^2$ by its upper bound $(1+r)^2$ before using
+$p_h$. The resulting lower multipliers of $N_h$ in the bound on $qR$ are
+$4787,2290,1265,770,503,346,248$.
+
+\paragraph{Covering the square.}
+On the inner half let $t=s$, and on the outer half let $t=4-s$ and
+reflect both coordinates at one. By symmetry the smaller coordinate
+is $tw$ with $0\le w\le1/2$. Split $t$ at one and at the two
+exceptional cutoffs when applicable. On each interval $[\ell,r]$
+substitute $t=(\ell+ra)/(1+a)$ and $w=b/(2+2b)$ with $a,b\ge0$.
+Clear the common denominator to power $4h+2$. Collect all occurrences
+of the same $H_n$ before using its lower endpoint at positive
+coefficients and its upper endpoint at negative coefficients.
+Every coefficient of the resulting lower polynomial is nonnegative.
+Continuity gives the missing upper sides. The proofs in
+\code{FiniteCorners} check these integer inequalities by evaluating
+the two variables at $B$ and $B^{4h+3}$ in a power-of-two base $B$.
+The degree and size bounds prevent overlap or carries between
+coefficients. \code{Radix} and \code{PackedRange} prove this test
+correct for arbitrary bit widths.
+\par
+
+\subh{A second proof of field stability for every $h\ge10$}
+The following argument uses only a width-dependent positive corner
+penalty. It leads to the same field interval as Section 10. We give
+the estimates to identify precisely what the formal calculation checks.
+
+Write $X_t=1-\cos t$, $N_t=\cos(mt)+\cos(t/2)$ and
+$W_t=N_t^2=\W(\cos t)$. Put $L(t)=\sum_{n=1}^{2h} H_n\Delta_n(t)$.
+In the angular variables $0\le v\le u\le\pi$, write $P(u,v)$ for
+the last sum subtracted in \eqref{res}. For $X_u+X_v\le2$ put
+\[
+ z=z(u,v)=\arccos(1-X_u-X_v),\qquad
+ G(u,v)=L(u)+L(v)-L(z).
+\]
+Let $\alpha=\pi/(h+1)$. Two useful bounds on $P$ are
+\[
+ P(u,v)\le A(v):=2\sum_{n>h} H_n
+       (\Delta_{a_n}(v)+\Delta_{b_n}(v)+\Delta_n(v)),
+ \qquad P(u,v)\le C:=8\sum_{n>h}H_n.
+\]
+The first uses $\Delta\le2$. The second follows by Cauchy--Schwarz
+from $\Delta_a^2+\Delta_b^2+\Delta_{a+b}^2\le8$ at a common
+argument. For $0\le u'\le u$, $0\le v'\le v$ with
+$X_{u'}+X_{v'}\le2$, let $z'=z(u',v')$. Then
+\begin{align*}
+ Z(u,v)\ \ge{}& R(u)-R(u')+R(v)-R(v')+R(z')\\
+              &+G(u',v')-P(u,v)+\tfrac15 X_{u'}X_{v'} .
+\end{align*}
+Indeed the mixed term is monotone, and at the matched radius the
+angular comparison in Appendix B gives at least $0.205 X_{u'}X_{v'}$.
+The choice of $u',v'$ will always leave the original $P(u,v)$ in
+this inequality.
+
+\subh{Three estimates at contact frequencies}
+For $\epsilon=1/125$ if $h\le31$ and $1/250$ otherwise, we use
+\begin{align*}
+ G(u,v)-P(u,v)&\ge\epsilon m^3 X_uX_v
+     &&(0\le u\le3\alpha,\ 0\le v\le\alpha),\\
+ G(3\alpha,v)&\ge A(v) &&(0\le v\le\alpha),\\
+ m\bigl(G(\alpha,\alpha)-C\bigr)&\ge 1/100 .
+\end{align*}
+For $10\le h\le31$, \code{StrongNode} clears the denominators as
+above in $(h+1)^2(X_u,X_v)$. The three domains lie in
+$[0,45]\times[0,5]$, $[41,45]\times[0,5]$ and the diagonal of
+$[4.8,5]^2$. From the first polynomial subtract
+$1000(2h+1)^3X_uX_v$ at scale $10^6$. From the third subtract
+$1000$ at the same scale. Nonnegative coefficients give
+the displayed bounds since $m>10$.
+
+For $h\ge32$, pair indices $i+1$ and $2h-i$, $0\le i<h$.
+In $(m^2u^2,m^2v^2)$ the rectangles are now
+$[0,89]\times[0,10]$, $[84,89]\times[0,10]$ and $[9,10]^2$.
+The common reference sum uses 96 pairs. The integer split has an
+offset $((i\bmod 4)-1)/(4m)$. Its centered part is bounded by
+summation by parts. For the reference sum one checks the two
+offsets $0$ and $1/256$ using the cosine series after forming the
+mixed difference. After factoring out $(mu)^2(mv)^2$, the certified lower
+bounds on the reference means are $0.00447$, $0.00096$ and $0.002$.
+After the quadrature, rounding and weight errors, the lower bounds
+on $m(G-\text{cost})$ in those units are respectively $0.001$, $0$
+and $0.00013$. Here the cost is $P$, $A$ or $C$ as appropriate.
+The first and last estimates use $t^2\ge2X_t$ and
+$(m\alpha)^4\ge81$. The exact comparisons are in
+\code{ReferenceSigns}, \code{OffsetMix}, \code{PhysicalNode}
+and \code{FieldWidth}.
+
+\subh{Lower bound on the axial remainder}
+For every real $t$,
+\[
+ m(4+m^2X_t)R(t)\ \ge\ \tfrac15 W_t .
+\]
+To see this, set $r=e^{-s}$ in the representation \eqref{R} and
+write $S=(1+r^h)^2(1+r^{h+1})^2$. The two elementary bounds are
+\[
+ S^{-1}\ge5/8-r^h,\qquad
+ \frac{2(4+m^2 X_t)}{(1-r)^2+2rX_t}
+    \ge m^2\left(1-\frac{m^2(1-r)^2}{32}\right).
+\]
+For the first, $(5/8-a)(1+a)^4\le1$ for $a\ge0$.
+For the second use $(m^2(1-r)^2-16)^2\ge0$.
+Apply the first bound to the positive term and $S^{-1}\le1$
+to the term being subtracted. Keeping only the central transverse
+mode gives a lower bound of $W_t$ times
+\[
+ m^3\left[\tfrac58 I(2h)-I(3h)
+ -\tfrac{m^2}{32}\bigl(I(2h)-2I(2h+1)+I(2h+2)\bigr)\right],
+ \qquad I(n)=\frac{2}{(n+1)^2}-\frac{2}{(n+3)^2}.
+\]
+Subtracting $1/5$ and clearing positive denominators gives a
+polynomial in $h-10$ with strictly positive coefficients.
+\code{FieldMoment} proves this inequality using exact rationals.
+
+\subh{Retaining the quadratic zeros}
+Write $U=m^2X_u$, $V=m^2X_v$ and $D=|S_h|^2/m^2$, where the sum
+$S_h$ retains the signs of the original angles. We have $D\le1$.
+When $v\le\alpha$, $V\le5$ and
+\[
+ D(4+U+V)\le23 .
+\]
+This follows from $X_{\theta+\phi}|S_h|^2\le2$ by telescoping
+and $X_u\le2X_{\theta+\phi}+2X_v$.
+
+If $v\ge\alpha$, take $u'=v'=\alpha$. Since $R(\alpha)=0$,
+$mZ\ge1/100$ suffices. If $v\le\alpha$ and $u\ge3\alpha$,
+take $u'=3\alpha$, $v'=v$. Then $Z\ge R(u)$ and
+$DW_u\le115mR(u)$. In the remaining rectangle keep both angles.
+The axial estimate now gives $DW_z\le115mR(z)$.
+For $\lambda=6/5$ up to width 31 and $26/25$ thereafter,
+\[
+ |N_u-N_z|\le(4m^2+1)|\cos(u/2)-\cos(z/2)|\le\lambda V .
+\]
+The first inequality uses
+$|\cos(na)-\cos(nb)|\le n^2|\cos a-\cos b|$ at $n=2h+1$.
+For the second, use $2(\cos^2(u/2)-\cos^2(z/2))=X_v$ and
+$U+V\le50$. Squaring only after this step yields
+\[
+ W_u\le\tfrac{17}{5}W_z+\tfrac{17}{12}\lambda^2V^2
+ \le\tfrac{17}{5}W_z+400\epsilon UV .
+\]
+Hence $DW_u\le400mZ$ since $V\le U$. Multiplication by
+$W_v\le4$ gives the diagonal estimate of Section 10 in all
+three regions. The remaining angular term gives a positive corner
+penalty, for example $X_\alpha^2/80$ in the normalization of
+\code{NodeComparison}. The stationary comparison and interpolation
+in $J$ are carried out in \code{FieldClassification}.
+\par

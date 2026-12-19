@@ -1,0 +1,189 @@
+\sectionpage{C. The area induction}{C \quad Coexistence from finite comparisons}
+Here we give a version of the pressure induction in which the only
+derivatives are taken in finite sums. It separates the existence of
+a corner from the more detailed questions of purity, regularity of the
+curve and the asymptotic displacement.
+
+Write $U_{m,q}(D,f;z)$ for the log sum at area cutoff $m$ relative to
+the empty arrangement. The label $q$ has type $i(q)\in\{0,1\}$,
+with empty log weight $zi(q)|D|$. At cutoff zero the empty arrangement
+is the only choice. At every cutoff the tables are nonempty.
+Assume periodicity with common period $k$ in both coordinates at zero
+source. Within each type assume changes of label preserve zero-source
+log sums after a change of domain preserving area and perimeter.
+
+\hd{Sources with a short remainder}
+The following version of Appendix B allows the marks of Appendix A.
+A site carries a mark $w$ with a distinguished empty value $0$ and
+a scalar reading $X(w)$ of magnitude at most one, zero at $0$.
+For a nonnegative kernel $v$ put
+\[
+ I_v(D,x)=\sum_{y\notin D} v(y-x),\qquad
+ M_b(v)=\sum_y (1+|y|_1)^b v(y).
+\]
+Take two nonnegative kernels $v,r$ with $M_{1/2}(v)+M_1(r)<\infty$.
+A source assigns to each $x\in D$ a function $f_x$ on marks with
+$f_x(0)=0$ and, for some scalar $a_x$,
+\[
+ |a_x|\le I_v(D,x),\qquad
+ |f_x(w)-a_xX(w)|\le I_r(D,x) \quad\text{for all }w .
+\]
+Its contribution to a filled object is the sum over its body.
+Require that a frozen object with body $F$ acts by the same rule,
+with the sums defining the two bounds taken over $F$ instead of
+$D^c$. Require symmetric pair scores. On deleting a body and its
+fence, its contribution multiplied by any number in $[0,1]$ can
+therefore be added to the old source. The bounds are independent of
+the label used inside the remaining domain.
+
+Let $B=M_0(v+r)$. Assume the cell identity and the sign-reversing
+translation identity of Appendix B for a cell of side $l+1$.
+If \eqref{dilute} holds, then \eqref{extaveraged} holds with
+\[
+ c_0=\eta\left[4lM_0(v)+M_1(r)+3M_{1/2}(v+r)^2\right].
+\]
+Indeed, \eqref{summean} bounds the first term in the linear response.
+The remainder costs at most $\eta\sum_{x\in D} I_r(D,x)$, because
+the probability of occupation is at most $\eta$. For the variance
+write $b_x=I_{v+r}(D,x)$. Distribute each object's total source score
+among its sites in proportion to $b_x$, using zero if all weights
+vanish. The distributed readings divided by $b_x$ have magnitude at
+most one. The row estimate after \eqref{sumcov} thus bounds the
+variance by $3\eta\sum_x b_x^2$. The boundary crossing count bounds
+this sum of squares by $M_{1/2}(v+r)^2P(D)$ before multiplication by
+$3\eta$.
+
+\hd{The finite tests}
+Fix a support cost $\tau>0$. For support size $j\ge1$ assume at most
+$K^j$ unfilled shapes through a site of their body, the area, fence
+and filling bounds of Appendix B, and $|u_\gamma|\le L f_\gamma$.
+Set
+\[
+ \delta=64K e^{-\tau},\qquad \eta=\delta/(1-\delta),\qquad
+ \lambda=2\eta+8c_0,\qquad r_0=(2+\tau+L+B/2+\lambda)\eta .
+\]
+Assume $\delta<1$, $(2+3B)\eta\le1$. For a bound $G\ge0$ on the
+change of relative scores per site per unit change of $z$, require
+$8\eta\le1$ and $4\eta G\le1$. Fix a nonnegative constant $c$ with
+\[
+ C=2c_0+18(r_0+\lambda),\qquad
+ c\ge c_0+C+4k(2\eta+4C).
+\]
+The inductive hypothesis at cutoff $N-1$ is a crossing $x$, $|x|\le1$,
+with relative pressures $a_i\ge0$, $a_0-a_1=x$, and
+\begin{equation}
+ \big|U_{N-1,q}(D,f;x)-a_{i(q)}|D|\big|\le cP(D) .
+ \label{relind}
+\end{equation}
+At cutoff zero use $x=a_0=a_1=0$. For $|z-x|\le1/N$ require the following comparisons.
+
+\subh{The previous table and the holes}
+The previous table has unchanged states on the strip, with score
+changes bounded by $G|D|/N$ from the center. At the new cutoff use
+the filled objects of Appendix B with the sources just described.
+Fix an unfilled shape of support size $j$, body $F$ and holes $D_b$
+of type $i_b$. All comparisons on $F$ must hold in every admissible
+field, including those due to the other objects. Require
+\[
+ |F|\le N,\quad \sum_b |D_b|\le |F|,\quad
+ P(F)+\sum_bP(D_b)\le C_1j.
+\]
+The previous table on $F$ with the exterior label embeds into the
+current arrangements on $F$ without decreasing scores.
+In the numerator, empty the holes one at a time. At each stage,
+for a fixed result of the emptying, the preimages inject into the
+previous table on that hole with its own label and an admissible
+source. Their scores above the emptied score are at most the
+corresponding table scores. The field may depend on the result.
+After all holes are emptied, require a single score bounded above by
+\[
+ -B_0j+\sum_b(a_{i(q)}-a_{i_b})|D_b|,\qquad
+ B_0\ge\tau+cC_1+2G .
+\]
+The term in parentheses is just $x(i_b-i(q))$.
+
+By \eqref{relind}, summing a hole costs at most
+$a_{i_b}|D_b|+cP(D_b)+G|D_b|/N$ in the log. The denominator on $F$
+has log at least $a_{i(q)}|F|-cP(F)-G|F|/N$. The volume terms cancel
+or have favorable sign. Thus the probability of the shape, summed
+over all its fillings, is at most $e^{-\tau j}$. Conditioning on
+the objects whose bodies are not contained in $F$ gives the same
+bound in the full region. If their fences meet $F$ the required
+shape is impossible. Otherwise every arrangement on $F$ fits.
+
+This bound gives \eqref{dilute} and \eqref{codeprice} with $r_0$
+by summing a geometric series. Use length $\tau j+(j+1)^2\log 2$
+and note that $f_\gamma$, $|F_\gamma|^2$ and $(j+1)^2$ are each
+at most $64^j$. In particular
+\begin{equation}
+ \sum_{\gamma:\,i\in F_\gamma}|F_\gamma|^2\pr_f(\gamma\in A)
+ \le\eta. \label{areamoment}
+\end{equation}
+Appendix B gives relative pressures $p_i(z)$ at the new cutoff
+with the same surface allowance $c$. They are nonnegative because
+the empty arrangement contributes one.
+
+\hd{A summable cost for a layer}
+At the center, assume the previous zero-source sum is obtained by
+excluding bodies of area at least $N$. Scan the sites of $D$ in
+any order. At each site exclude all such bodies covering it.
+After any number of exclusions, every subbody of an allowed body
+is still allowed. Thus for a surviving shape the conditioning on
+$F$ used above sees the full original catalogue inside $F$.
+The estimate \eqref{areamoment} continues to hold for the surviving
+objects. Each step removes at most a fraction $\eta/N^2$ of the
+current sum. Taking logarithms, dividing by volume and passing to
+squares gives
+\[
+ 0\le p_i(x)-a_i\le 2\eta/N^2 .
+\]
+
+For two points $z,t$ of the strip, suppose the zero-source partition
+sum at $t$ dominates the sum at $z$ tilted by additive object scores
+of magnitude at most $G|t-z||F_\gamma|$. This holds, for example,
+when the admissible fillings are identical and their score change
+is additive over objects with this bound. Jensen's inequality and
+\eqref{dilute} give $p_i(z)-p_i(t)\le\eta G|t-z|$. Apply this in
+both directions. The map $T(z)=p_0(z)-p_1(z)$ now satisfies
+\[
+ |T(z)-T(t)|\le\tfrac12 |z-t|,\qquad |T(x)-x|\le 2\eta/N^2 .
+\]
+It has a unique fixed point in the strip, within $4\eta/N^2$ of
+$x$. This proves the induction. Writing $z_N$ for the successive
+roots and $w$ for their limit gives
+\[
+ |w|\le8\eta,\qquad |w-z_m|\le \frac{8\eta}{m+1},
+\]
+since $4/N^2\le 8(1/N-1/(N+1))$. In particular $w$ belongs to
+every strip.
+
+\hd{Removing the cutoff}
+For fixed $D$ suppose the table stabilizes when the cutoff reaches
+$|D|$. At $w$ compare the stabilized log sum with the center of
+strip $m+1$. Its error from the relative pressure at $z_m$ times
+$|D|$ is at most $cP(D)+G|D|/(m+1)$ for $m\ge |D|$. A singleton
+bounds the sequence of type-zero pressures. Along any convergent
+subsequence the type-one pressures converge to the same limit minus
+$w$. Restoring the pure term therefore gives a single bulk pressure
+with error at most $cP(D)$ for every source and domain.
+
+\subh{A spin consequence}
+At zero source the ratio of the sums on $D\setminus\{j\}$ and $D$
+at the same cutoff is the probability that $j$ is vacant. It is at
+least $1-\eta$. To apply this to spins it suffices that for any
+finite observation set there be one domain, at cutoff $|D|+1$,
+on which every observed spin can be flipped with the physical
+energy increment. For each observed spin require a site $j\in D$
+whose deletion leaves a subtable with that spin equal to the
+reference value and no increase of any retained score.
+Then the mismatch probability is at most $\eta$. The flip identities
+and these inequalities are closed under weak limits. Compactness
+gives a Gibbs law with this bound at every site for each label.
+
+For the two adjacent widths put $d=2/(h(h+1))$ and
+$J=J_*+w/(\beta d)$ in the convention in which type one has the
+larger exchange observable. The pinned laws give a jump of at least
+$\beta(d-16\eta)$ by the supporting-pressure inequality. This is
+positive for $16\eta<d$. This finite comparison criterion alone
+does not assert extremality or identify the leading term of $w$.
+\hfill$\square$

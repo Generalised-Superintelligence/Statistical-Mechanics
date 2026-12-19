@@ -1,0 +1,57 @@
+\sectionpage{18A. Regularization down to power two}{18A \quad Keeping the comparison finite near $p=2$}
+We now treat $2<p<3$. In the numerical inequalities we include the regularized limit $p=2$. Neither the potential nor the separate terms $d(0)$ and $I(x,y)$ need be summable there. The proof uses their difference.
+
+Set $D=27/2$, $0\le y\le x\le\pi m$. Retain only $0<z\le D$ and $\rho=1$ in the principal integrals. On this range $z/\sqrt3<5\pi/2\le\pi m$, so opposite noncentral terms in \eqref{C} are convex in their arguments for \emph{all} the angles used. For $0\le v\le\pi m$ this gives
+\[
+ C_z(v)-\frac1{z^2+v^2}\ge C_z(0)-\frac1{z^2}
+ \ \in\ \left[\frac{\tau^2}{3}-\frac{z^2\tau^4}{45},\frac{\tau^2}{3}\right].
+\]
+For the interval bounds use $s^{-2}-z^2s^{-4}\le(z^2+s^2)^{-1}\le s^{-2}$ and the sums of reciprocal squares and fourth powers. The lower endpoint is increasing in $\tau$ here since $z^2\tau^2\le7.29<7.5$.
+
+\subh{A sharper numerator}
+Use the symbols $A,B_z,B_y^*$ of Section 13. Put
+\begin{align*}
+ F(z,y)&=\frac{z^2 B_z+y^2 B_y^*}{z^2+y^2}-\frac{\tau^2}{3}(A-y^2B_y^*),&
+ \circA(y)&=\int_0^D \frac{w_p F(z,y)}{V(z)}\dd z,\\
+ L(x)&=U(x)\int_0^D\frac{w_p}{V(z)}
+       \left[\frac1{z^2+x^2}+\frac{\tau^2}{3}-\frac{z^2\tau^4}{45}\right]\dd z .
+\end{align*}
+In $\Dp$ also change 20 to $D$. We retain the factor $(4-U(y))/y^2=A-y^2B_y^*$ in the axis comparison. Thus $d(x)\ge L(x)$ and for $x>0$, $0\le y\le\min(x,5)$,
+\begin{equation}
+ N_p Z\ge d(x)+y^2\bb,\qquad
+ \bb=\circA(y)-\Dp(x,y)-T_0(x,y)-c x^2-.00014 .\label{lowbracket}
+\end{equation}
+Here $c=m^{p-6}E(p)$ and the numerical checks include an additional $10^{-8}$ in $c$ for Section 18E. $T_0$ uses the principal marginals with the coupling of Section 18B.
+
+\subh{Omissions}
+For $z\ge D$ we have $w_p\le z^2$, $\rho\le.21z$, and the Section 14 bound on the axis integrand before this weight is at most $.31 e^{-2z}$. Each axis loss is below $\int_D^\infty 3 z^3e^{-2z}\dd z/40<10^{-8}$. Couple omitted triangle weights diagonally. With $B_k$ as in Section 14, their total scaled mass is at most
+$B_1(D,1)+2 B_1(5\pi,1.2)/(1-2e^{-6\pi})<.000021$
+by the same rescaling. Even at cost six per unit mass this fits the allowance in \eqref{lowbracket}.
+
+\hd{The two extreme angle regions}
+The estimates below refer to the normalized residual. They also hold after the subtraction in Section 18E. Write $K_0$ for the principal scaled mass, bounded by $.194$ in Section 18B. Thus $K<.195$ after adding the tail. Every paired triangle has first-coordinate lengths bounded by $(1,1,2)$ in scaled units and second-coordinate lengths bounded by $(2,1,1)$, in the order in \eqref{lift}. Both the $9K$ and $(9/4)x^2y^2K$ bounds in Section 15 remain valid.
+
+\subh{Both angles small}
+For $0\le y\le x\le1/4$ the cancellation can be estimated directly. The integrand of $d(x)-y^2\Dp(x,y)$ for $0<z\le1$, after retaining only the central positive term and removing $w_p/(z^2+x^2)$, is bounded below by
+\[
+ \frac{U(x)}{V(z)}-\frac{y^2}{z^2+x^2+y^2}>.3 .
+\]
+For $z\le1/2$ bound the second term by $1/2$ and use $V(1/2)$. Otherwise use $1/4$ and $V(1)$. In both cases take $U(1/4)$ and $\tau=1/5$ for the worst ratio. Use $w_p\ge z^2$ on this range. For $z\ge1$ drop the positive term and bound the loss by $(1/16)\int_1^\infty 2z^{-2}\dd z=1/8$. We have $\circA\ge0$ by the estimates below. Since $c+10^{-8}<.001$, the final margin is greater than
+\[
+ .3(1-\pi/8)-1/8-\tfrac94(.195)/4^4-.001/4^4-.00014/4^2>.05 .
+\]
+
+\subh{Both angles large}
+For $y\ge5$, use the mixed term at $(5,5)$ and drop $d(x),d(y)$. Write
+\[
+ v(z)=1+z^2/2+5z^4/48+z^6/90,\qquad
+ P(z)=(1+z^2/25)(1+z^2/50).
+\]
+The $\cosh$ series gives $V(z)/4\ge v(z)$. Taking the difference before estimating either term gives
+\[
+ I(5,5)-d(0)\ge
+ \int_0^D w_p(z)
+ \frac{v(z)-(1+z^2/75)P(z)}{z^2P(z)v(z)}\dd z -10^{-8}.
+\]
+After canceling $z^2$, the numerator has strictly positive coefficients in $1,z^2,z^4$. On each integration cell use that numerator at the left endpoint and the denominator at the right. The weight is integrated with the lower correction of Section 18D. Subtract $9K$ and $5^4(c+10^{-8})$. The verified minimum exceeds $.50$.
+\par

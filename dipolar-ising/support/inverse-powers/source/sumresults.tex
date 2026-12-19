@@ -1,0 +1,23 @@
+\sectionpage{18. Arithmetic for powers three to six}{18 \quad Checking the diagonal choice}
+The file \code{check\_diagonal.py} uses Arb for the one-dimensional integrals and tables and signed 64-bit integer arrays at scale $S=10^8$. For $d(0)$ use the upper weight $(z/2)^{p-3}$, the numerator $4(1+z^2t_1^2/3)$ at the right endpoint of each $z$-cell and $V$ at the left, adding $10^{-8}$ for the tail. At $x=y=b_0$ the integrand of $I$ after removing $(z/2)^{p-3}$ equals $2b_0^4/[(z^2+b_0^2)(z^2+2b_0^2)]$. Use its right endpoint as a lower bound.
+
+\subh{Directed rounding}
+For $\Dp$, multiply each reciprocal by $z^2+1/4$ and divide the integrated chord weights by $(z^2+1/4)^2$ at the same node. Round upward throughout. Each scaled factor is at most $2S$ and the reweighted coefficients sum to less than $32S$. The two factors are multiplied and divided upward by $S$ before taking dot products. Thus absolute sums are at most $128S^2<2^{62}$.
+
+For $1-\cos t$, $(1-\cos t)/t^2$, $\sin t$, and $\sin t/t$, tabulate $[0,16]$ at step $1/2048$ including the removable limits. The second derivatives are bounded by one by their integral forms. Each chord error is below $4/S$. Table width and rounding require at most three further units. Add eight units after interpolation, taking the absolute value first for the sine terms. Round all costs upward, gains downward. Before the triangle products, each left factor is at most $2S$ and the weighted right factors sum to less than $13S$. Remaining grid indices and rescalings fit signed 64-bit integers.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Widths & Small & Two large & Central & Far\\
+\midrule
+2 & .25170948 & .36865614 & .00372661 & .04678000\\
+3 & .27122181 & .37680706 & .00654602 & .01241617\\
+4 & .27917708 & .37123211 & .00706734 & .02744220\\
+5--8 & .28140708 & .34598080 & .00543225 & .02185955\\
+9 and up & .28752294 & .34340663 & .00426992 & .02081209\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are lower bounds on the four comparisons of Section 15 before a reserve for $\lambda_p$. The limiting row includes all widths at least 128. Every required bound survives increasing $c$ by $10^{-7}$, since the loss on the central rectangle is at most $10^{-7}\cdot8^2(7/2)^2$ even in the second alternative. In the first alternative and the far bracket it is at most $10^{-7}\cdot8^2$. When both angles are large the cost is at most $10^{-7}(7/2)^4$.
+\par

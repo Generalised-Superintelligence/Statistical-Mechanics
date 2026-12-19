@@ -1,0 +1,150 @@
+\sectionpage{G. Local stability away from the limit}{G \quad From stationary laws to finite changes}
+Use the window definition of Appendix F with the optimal orbits at the
+given $J$. For every fixed $J\ne\Jst$ a finite constant $C_J$ works for
+all stationary laws and all window sizes in the estimate
+\begin{equation}
+ p_R\le C_J R^2\,[e_{J,0}-e_*(J)]\qquad(R\ge2). \label{rigid}
+\end{equation}
+This fails at $\Jst$ even for $R=2$, by \eqref{sharpwindow} and its
+sharpness. The distinction persists when one compares a single
+periodic background with its finite perturbations.
+
+\subh{The same constant for two tests}
+Fix $J,R$ and any optimal periodic background $x$. For $y$ differing
+from $x$ at finitely many sites let $\Delta H_J(x,y)$ be the energy
+difference, summed over all pairs meeting a changed site. Absolute
+summability makes this well defined. Write $N_R(y)$ for the number
+of translates of the bad window event. For each $b>0$ the following two inequalities are equivalent.
+\begin{align*}
+ e_{J,0}(\law)-e_*(J)&\ge b\,p_R(\law) &&\text{for every stationary law},\\
+ \Delta H_J(x,y)&\ge b\,N_R(y) &&\text{for every finite change of }x .
+\end{align*}
+For the forward implication replicate the change in growing periodic
+cells compatible with $x$. The energy difference per cell converges to
+$\Delta H_J(x,y)$ by dominated convergence. Each displacement affects
+at most twice the number of changed sites. All bad windows persist
+once the changes are sufficiently far apart.
+
+For the converse insert a square of side $L$ sampled from $\law$
+into $x$. The expected cost divided by $L^2$ tends to
+$e_{J,0}(\law)-e_*(J)$. Indeed the fraction of bonds cut by the
+boundary tends to zero at every fixed displacement, and summability
+controls the tail. There are $(L-R+1)^2$ internal windows for $L\ge R$.
+Their expected bad count is $(L-R+1)^2p_R(\law)$. Divide by $L^2$
+and take the limit. In particular the optimal finite-change constant
+is $2(J-\Jst)/(R-1)$ in the interval of \eqref{sharpwindow}. At
+$\Jst$ zero is admissible by periodic replication.
+
+\subh{From local costs to square windows}
+Suppose a nonnegative continuous cost has mean bounded by a constant
+times the energy excess and vanishes at every translate only on optimal
+patterns. Each fixed bad event is compact. Translates where the cost
+is positive give an open cover. The sum over a finite subcover has
+a positive minimum there, so its mean bounds the bad probability
+up to a constant.
+
+Choose a finite set $D$ distinguishing all optimal patterns. Enlarge
+$D$ by the origin and by $D+e_1,D+e_2$. If this enlarged test passes
+at every site of a square, the selected patterns, in common coordinates,
+agree at neighboring sites by uniqueness on the translated copy of $D$.
+They therefore give a single match for the whole square. A union bound
+over its $R^2$ sites proves \eqref{rigid}.
+
+\subh{The checkerboard regime}
+For $0\le J<\Jst$ let $M$ be the finite set of minimizing $K^-$ run lengths, $g$ as in Section 4 and $\mathcal A=M\cup\{1\}$. Put
+\[
+ w(n)=F_n^--F_1^-+g\one_{n>1},\qquad
+ r_i=\mathcal F_i^--\E F_{H_i}^-.
+\]
+Keeping the slack in Section 4 yields
+\[
+ e_{J,0}-e_*(J)\ge
+ \sum_{i=1}^2[r_i+\E w(H_i)]+g u+(\gamma-g/4)\E P^2
+\]
+where $u$ is the probability that neither direction is active. Outside $\mathcal A$, $w$ has a strictly positive lower bound because $F_\infty^-$ lies strictly above the minimum. Hence the events $P\ne0$, $H_i\notin\mathcal A$ and, when $g>0$, simultaneous inactivity have the required bounds. They are local since lengths beyond $\max\mathcal A$ can be detected in a finite window.
+
+On either axis $i$, let $A_H$ be the event that a wall
+at the origin is followed by a run of length at most $H$ and then
+by a run of a different length. For either kernel,
+\begin{equation}
+ \mathcal F_i^\pm-\E F^\pm_{H_i}\ge
+ \frac{K^\pm_{2H+1}-K^\pm_{2H+2}}{16}\,\pr(A_H).
+ \label{switch}
+\end{equation}
+In Section 3's notation put $a=a_0$, $b=a_1$. Two consecutive
+recurrences give the identity
+\[
+ a-b=(1+b)(z_1-z_0)+(1+a)b(z_2-z_1).
+\]
+If $r_j=(1-a_j)(z_{j+1}-z_j)^2/[2(1+a_j)]$ is the square term there,
+then $(1-\xi)(a-b)^2\le32(r_0+r_1)$ by Cauchy--Schwarz. On $A_H$,
+$|a-b|\ge\xi^H(1-\xi)$. Average at walls, use the equality of the two
+mean square terms, and multiply by $4\rho\xi/(1-\xi)^2$. Integration
+gives \eqref{switch}. The argument uses the whole range $0<\xi<1$.
+
+Apply this test with $H=\max\mathcal A$. With all forbidden events
+absent, the staggered array varies along at most one axis. Each line
+has equal run lengths, and simultaneous inactivity excludes N\'eel
+when required. The argument at $J=0$ extends to $J<0$ by the
+nonnegative extra exchange cost.
+\hd{Local tests for ordinary stripes}
+At each ordinary crossing $s_h$, the excess equals
+\[
+ \E Q_{\rm loc}(s)+\int Z\,\dd\sigma,\qquad
+ Q_{\rm loc}\ge0,\qquad Z(\bk)\ge c(h)\dist(\bk,\mathcal N_h)^2,\quad c(h)>0.
+\]
+Here $\mathcal N_h$ consists of the odd stripe frequencies of $h$ and $h+1$ on either axis, and the distance is on the Fourier torus. For $h\ge2$ the local term is the weighted sum of the spin inequalities of Section 7, including reflections. For the distance bound, Section 9 gives strict positivity off the axes and the axis remainder \eqref{R} has a quadratic zero in the angle at each node. This includes $\pi$, where the polynomial root in the cosine is simple. In a neighbourhood of each node Section 9 bounds $mZ$ below both by $\min(d(x),0.01)$ and by a positive multiple of $y^2$. The maximum is at least half their sum, and compactness handles the rest.
+
+\subh{The first crossing}
+At $s_1$, in Section 5's notation, take $Z=f-H-\alpha u(q+1/4)$ and
+\[
+ Q_{\rm loc}=\frac{c}{4}\sum_{z\in\{0,1\}^2}n_z(n_z-1/2)
+ +\frac{\alpha}{16}(Ds)_0D((n+1/4)s)_0 .
+\]
+The clipping estimate applies pointwise to this square. Its second term is bounded below by $-\alpha\sum_z|n_z-\bar n_z|/4$, so $Q_{\rm loc}\ge0$. Near $q=0$ the estimates before \eqref{hermite} and below give $Z\ge c'(|q|+u)$, and near $q=1/2$ give $Z\ge c'((q-1/2)^2+u)$ for some $c'>0$. These dominate squared angular distance near the respective nodes. For example near $(0,\pi)$, $u$ controls $1-X$ and $Y=q+1-X$. Near $(0,\pi/2)$, $u$ still controls $1-X$ and $Y-1/2$ has nonzero angular derivative. The remaining points follow by symmetry and \eqref{hermite}.
+
+\subh{Three local tests}
+Besides $Q_{\rm loc}$ take the squares of the outputs of
+\[
+ (1-T_1)(1-T_2),\qquad
+ \prod_{i=1}^2(1+T_i^h)(1+T_i^{h+1}).
+\]
+Both multipliers vanish on $\mathcal N_h$. Their squared moduli are
+bounded by a constant times $Z$, so the three tests have the required
+mean bound. If all vanish everywhere, the first filter forces the
+spin array to depend on at most one coordinate. The resulting word
+$f$ satisfies $(1+T^h)(1+T^{h+1})f=0$.
+
+Set $N=2h(h+1)$. Each partial output $(1+T^h)f$ and
+$(1+T^{h+1})f$ is antiperiodic with the other spacing, hence
+$N$-periodic. The difference $(T^N-1)f$ is then antiperiodic with
+both spacings. It has period one and is zero. The original array is
+therefore periodic with Fourier support in $\mathcal N_h$. Since
+$Q_{\rm loc}$ vanishes, its orbit law attains equality, and Theorem 1
+identifies the pattern.
+
+Inside an ordinary band combine the endpoint estimates by affinity.
+At the lower endpoint of the first band use $P^2$ alone. This excludes
+width two among the optimizers at $s_1$. The proof of \eqref{rigid}
+is complete. \hfill$\square$
+
+\hd{What an interface can cost in a box}
+We can improve the box estimate in Appendix D from $O_J(L\log(2L))$ to $O_J(L)$. Let $s$ be any local ground state, stable under finite changes, and $s^\Lambda$ the periodic repetition of its restriction to an $L\times L$ square. Uniformly in the location of the square,
+\begin{equation}
+ L^2[e_{J,0}(s^\Lambda)-e_*(J)]+\left|\sum_{x\in\Lambda}s_x\right|\le C_J L .
+ \label{perim}
+\end{equation}
+Energies of periodic arrays here use their orbit laws. The constants in this appendix can change from line to line.
+
+\subh{Using the field bound to cancel boundary interactions}
+First, Theorem 2 gives a positive field radius at fixed $J$ and hence an excess at least a positive constant times absolute mean spin. Appendix D therefore bounds the magnitude of the sum in every square of side $l$ by $O_J(l\log(2l))$. For $J<0$ use the field bound at zero exchange, since the added nearest-neighbour excess is nonnegative. In any rectangle with sides at most $r$, the same bound holds with $r$ in place of $l$. Greedily tile it with squares of the shorter side. The sum of their sides is at most the sum of the original sides by telescoping.
+
+Fix $x\in\Lambda$ at maximum-norm distance $d$ from its exterior. Split exterior sites into shells $r\le|y-x|_\infty<2r$ at $r=d,2d,\ldots$. For $r\le L$ each is a bounded number of rectangles after cuts along the axes through $x$, the box edges and the shell edges. This holds as well for the exterior of $s^\Lambda$ if cuts are added along the repeated cell edges. Each piece in that case comes from a rectangle of the original array.
+
+On such a piece use coordinates increasing away from $x$. The kernel $(i^2+j^2)^{-3/2}$ decreases separately and has nonnegative mixed derivative $15ij/(i^2+j^2)^{7/2}$. By telescoping first and mixed differences, its restriction is a nonnegative sum of indicators of initial subrectangles with total weight at most $r^{-3}$. Hence the signed shell contribution is $O_J(\log(2r)/r^2)$. The remaining shells $r>L$ together cost $O(1/L)$ even absolutely. Sum over $x$, using at most $4L$ sites per depth, to obtain $O_J(L)$ for the whole boundary interaction, including nearest neighbours.
+
+In the comparison of Appendix D the exterior of the original array and that of its periodic copy now both cost $O_J(L)$. The same holds for a periodic minimizer, itself a local ground state. This proves the energy bound in \eqref{perim}. Apply the field bound once more to obtain the spin sum bound.
+
+\subh{Consequences for patches}
+For $J\ne\Jst$, only $O_{J,R}(L)$ internal windows of any fixed size can be bad by \eqref{rigid}. At the accumulation point Appendix F gives the upper bound $(\pi(R-1)+o(1))L^2/\log L$. Neither bound classifies every local ground state.
+\par

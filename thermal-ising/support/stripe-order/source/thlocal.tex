@@ -1,0 +1,50 @@
+\sectionpage{3. Localization of the tail}{3 \quad Localizing the long-range interaction}
+We prove Theorem 2. Our first step is exact. A finite filter annihilates all the periodic patterns after subtraction of their common mean. We move the entire long tail onto the output of this filter, keeping the part acting on clean regions finite in range.
+
+Let $n$ be a common square period of $\calP$, $m$ the common spin mean, and $W(r)=|r|^{-p}$ for $r\ne0$, with $W(0)=0$. Use the real, symmetric finite convolution $A$ with symbol on the $2\pi$-torus
+\[
+ a(k)=2-\cos(n k_1)-\cos(n k_2)
+         +\prod_{i=1}^2\left|n^{-1}\sum_{j=0}^{n-1} e^{ij k_i}\right|^2 .
+\]
+Its value at zero is one. Its only zeros are the nonzero points of the reciprocal $n$-grid. Near each such point it is comparable to squared distance, by the first two cosine terms and smooth nonnegativity. Therefore
+\begin{equation}
+ X_x=(As)_x-m,\qquad Aq=m,\qquad |X_x|\le M:=\|A\|_1+1 .
+ \label{filter}
+\end{equation}
+We enlarge $b$ to contain the filter and ensure that good sites adjacent even diagonally carry the same pattern. This preserves \eqref{peierls} with a possibly smaller $\kappa$. Indeed a larger bad box must contain an old bad center, since the old good labels propagate along nearest-neighbor paths. A union bound suffices. In particular $X_x=0$ unless $x$ is bad.
+
+\subh{A second property of the filter}
+Write $\nabla_i f(x)=f(x+e_i)-f(x)$. Each $\nabla_i A$ is a finite linear combination of shifts of period differences $f(x+ne_j)-f(x)$. This follows directly for $2-\cos(nk_1)-\cos(nk_2)$. In the last product, applying the unit difference to one box average telescopes it to a period difference divided by $n$.
+
+\subh{An exact division of symbols}
+There exist a real even trigonometric polynomial $P$ and a real even convolution $K$, both invariant under square symmetries, such that
+\begin{align}
+ \widehat W &= P+a^2\widehat K,\notag\\[-2pt]
+ |K(r)|&\le C(1+|r|)^{-p},\qquad
+ |\nabla_i K(r)|\le C(1+|r|)^{-p-1}. \label{divide}
+\end{align}
+Indeed $\widehat W$ is smooth off zero. Multiplication by $(1-e^{ik_i})^j$ takes $j$ differences of $W$, bounded by $C_j(1+|r|)^{-p-j}$. Use a coordinate with $e^{ik_i}\ne1$ and take $j$ arbitrarily large.
+
+\hd{A finite core and weak defect pairs}
+Choose integers $d>p+3$ and $l>d+5$. Match the derivatives through order $l$ of $\widehat W$ at each nonzero grid point with $P$. To see existence, the product of squared normalized box sums in $a$, translated to a given node and raised to power $l+1$, is one there and has zero jets at all other nodes. Multiply by the Taylor polynomial of the desired germ divided by this factor, using sines of the two coordinate offsets as local variables. Sum these interpolants and average over square symmetries.
+
+The quotient $(\widehat W-P)/a^2$ extends as a $C^d$ function at the nonzero nodes. At distance $\rho$ from a node the derivatives of order $j$ of $a^{-2}$ cost $O(\rho^{-4-j})$, while the numerator derivatives through order $d$ vanish as $O(\rho^{l+1-j})$. Near zero the quotient is a smooth multiplier of $\widehat W$ plus a smooth function. Cut off smoothly near zero. Convolution with the rapidly decreasing multiplier coefficients preserves both bounds in \eqref{divide} for $W$, by moving the difference onto $W$. The remaining $C^d$ part has coefficients $O((1+|r|)^{-d})$ by integration by parts. This proves \eqref{divide}.
+
+\subh{The split used below}
+Choose a large integer $R_0$ and let $V_*=\one_{\{|r|>R_0\}} K$. For a finite change of $q$ we have
+\begin{equation}
+ H(s)-H(q)=E_0(s\mid q)+\tfrac12\sum_{x,y}V_*(x-y)X_xX_y .
+ \label{split}
+\end{equation}
+Here $E_0$ is the difference for a translation-invariant finite-range Hamiltonian. It includes the original local terms, $P$, $A(K-V_*)A$, and the uniform linear term $m(\sum_r V_*(r))\sum_x(s_x-q_x)$. Indeed $As=m+X$ and $\sum_x X_x=\sum_x(s_x-q_x)$. This affine term matters for phases with nonzero mean.
+
+Put $W_R=\one_{\{R<|r|\le2R\}}K$ for $R=2^j R_0$, $j\ge0$. With $|r|_1$ the taxicab length, define
+\begin{equation}
+ d_R=\|W_R\|_1+\sum_{r,i}|r|_1\,|\nabla_i W_R(r)|\le C R^{2-p}. \label{shellnorm}
+\end{equation}
+There are only $O(R)$ sites in the unit layers at the two cuts, giving this bound also for the sharp shells. The sum of $d_R$ can be made arbitrarily small. Fix $R_0$ large enough that $M^2\|V_*\|_1\le\kappa/16$ and $\sum d_R\le1$. By \eqref{split},
+\[
+ E_0(s\mid q)\ge(15\kappa/16)\,|\calB(s)|.
+\]
+All radii and constants are fixed before the low-temperature limit.
+\par

@@ -1,0 +1,82 @@
+\sectionpage{5. Restricted ensembles}{5 \quad Restricted ensembles and sources}
+To use \eqref{additive} at positive temperature, the multiplicity of all fillings of an island must be taken into account. We prove a comparison of their partition functions simultaneously with the probability estimate on outermost contours.
+
+\subh{Interaction cutoffs}
+The active kernel $V$ consists of all shells before $R$ and a fraction $t\in[0,1]$ of $W_R$. Include $V=0$ and the limit $V=V_*$. The future weights are $\lambda_S=0$ for $S<R$, $\lambda_R=1-t$ and $\lambda_S=1$ for $S>R$, using dyadic radii here. For $V=V_*$ they all vanish. Define
+\[
+ a_V=\sum_S\lambda_S\|W_S\|_1,\qquad d_V=\sum_S\lambda_S d_S.
+\]
+For a field $f$ on $D$ and $U\subseteq D$ let $\TV_U(f)$ be the sum of $|f(x)-f(y)|$ on unordered nearest-neighbor edges internal to $U$. Our admissible sources are
+\begin{align}
+ h(x)&= f(x)+\sum_{y\notin D} V(x-y)b_y,\qquad |b_y|\le M, \label{source}\\
+ \|f\|_\infty&\le M a_V,\qquad \TV_U(f)\le L d_V P(U)\quad (U\subseteq D). \label{budget}
+\end{align}
+Use $L=4(M+1)$. These fields need not be periodic. The free part $f$ will be used in changing the kernel, and the exterior values $b_y$ in conditioning. We have $\|h\|_\infty\le M\|V_*\|_1$ because the shells are disjoint and only one is split.
+
+\subh{Two elementary facts}
+For every displacement $r$,
+\begin{equation}
+ \#\{x\in U:x-r\notin U\}\le |r|_1P(U),\qquad
+ \|\nabla( f\one_U)\|_1\le \TV_U(f)+\|f\|_\infty P(U). \label{boundary}
+\end{equation}
+The first follows by walking a fixed coordinate path and the second by summing edges after extension by zero. In particular $\TV_U(h)\le C P(U)$ uniformly. For the exterior term sum first over $x\in U$, enlarging the exterior to $U^c$ in the absolute bound, then use \eqref{boundary} with the difference of $V$ and \eqref{shellnorm}.
+
+The class is stable under restriction to any smaller domain when actual exterior values of $X$ are appended to $b$. The bound on \emph{every} $U$ in \eqref{budget} will make this possible even after repeated restrictions.
+
+\hd{The two induction estimates}
+For a finite $D\subset\Z^2$, a pattern $q$, and $N\in\{0,1,2,\dots\}$ allow all matching families with exterior $q$ and
+\[
+ F_\gamma\subseteq D,\qquad |F_\gamma|\le N
+\]
+for every contour. In particular the spin pattern outside $D$ is $q$ and $X$ is zero there. The condition uses the full hull even when $D$ has holes. For a dimensionless penalty $u\ge0$ set
+\begin{align}
+ Z_q(D;N,V,h,u)
+ &=\sum_s \exp\left\{-\beta E_0(s\mid q)-u|\calB(s)|
+       -\tfrac\beta2\sum_{x,y\in D}V(x-y)X_xX_y
+       -\beta\sum_{x\in D}h(x)X_x\right\}. \label{Z}
+\end{align}
+The sum is over the allowed configurations. The pure reference has weight one. Expectations and probabilities below use these normalized weights. We suppress fixed parameters.
+
+\subh{Simultaneous claims}
+Put $A_0=(2\ell+1)^2$ and $\tau=\min(\kappa,1)/(4 A_0)$. Fix a small positive number $\epsilon$ with $C_0\epsilon\le\tau$, where $C_0$ is from \eqref{reduced}. For sufficiently large $\beta$ we prove both of the following, uniformly in all the parameters, including $N$ and the shape of $D$.
+
+\tagline{A$_N$ \quad Suppression.}
+For a prescribed set of distinct outermost contours,
+\begin{equation}
+ \pr(\text{all are present and outermost})\le
+              \exp\{-\tau(\beta+u)\textstyle\sum_\gamma |S_\gamma|\}. \label{A}
+\end{equation}
+
+\tagline{B$_N$ \quad Relative surface bound.}
+For $q,q'\in\calP$ and the \emph{same} domain, parameters and source,
+\begin{equation}
+ |\log Z_q(D)-\log Z_{q'}(D)|\le \epsilon P(D). \label{B}
+\end{equation}
+This bound concerns a difference. An individual log partition function may have much larger boundary contributions.
+
+\subh{Order of proof}
+For $N=0$ the only configuration is the reference. Section 6 proves B$_{N-1}\Rightarrow$ A$_N$. Sections 7--9 derive B$_N$ using only A$_N$. In those sections we use $C$ for constants independent of $D,N,V,u,h,\beta$. Bounds denoted by $C\eta$ mean $C e^{-c(\beta+u)}$ for some fixed $c>0$. We may decrease $c$ finitely many times, in particular to absorb fixed powers of $\beta$. No such decrease is iterated with $N$.
+
+\sectionpage{6. Erasing a contour}{6 \quad Erasing a contour with its fillings}
+Assume B$_{N-1}$. Fix one of the prescribed outermost contours $\gamma$ in \eqref{A}. Fix the other outermost contours and their complete contents outside $F_\gamma$. For this fixed exterior the remaining variables are exactly the matching families in the reduced holes $D_i$ of \eqref{reduced}, with their respective labels $q_i$. Each $|D_i|<N$ since $|F_\gamma|\le N$. The cutoff $N-1$ is therefore automatic there.
+
+\subh{Remove the isolated contribution}
+By \eqref{additive} the local cost and penalty of $\gamma$ factor out. Remove all terms of the last two sums of \eqref{Z} that involve its isolated field. In absolute energy units these cost at most
+\[
+ |B_S|\left(M^2\|V\|_1+M\|h\|_\infty\right)
+       \le \tfrac18\kappa |B_S| .
+\]
+The bound counts same-contour pairs at most twice. All couplings among the other fields, including different holes, stay in the sum. The resulting ratio factor is at most
+\[
+ \exp\{-(\beta\kappa/2+u)|B_S|\}
+       \le \exp\{-2\tau(\beta+u)|S|\}.
+\]
+
+\subh{Change one label at a time}
+Hold every filling except that in $D_i$ fixed. The sum over $D_i$ is its partition function \eqref{Z}, with free field $f|_{D_i}$ and exterior values extended by the actual other fields, zero where the isolated field was removed. Thus \eqref{source}--\eqref{budget} hold. Replacing $q_i$ by $q$ changes this sum by a factor at most $\exp(\epsilon P(D_i))$ in either direction by B$_{N-1}$. Sum over the other fillings and repeat. These are conditional comparisons of positive sums. No independence among holes is needed.
+
+The final sum corresponds to legal configurations after erasure. The old support and unused collars are filled with $q$, and the holes contain families of exterior phase $q$ in the same $D_i$. Their hulls are mutually separated and cannot touch a retained outermost hull. No new contour encloses a retained one. For the fixed prescribed $\gamma$, different choices of the retained exterior cannot count the same competing configuration, since that exterior is recovered outside $F_\gamma$.
+
+Consequently summing over retained exteriors costs at most the probability of the remaining prescribed outermost contours, multiplied by
+$\exp\{-2\tau(\beta+u)|S|+\epsilon C_0|S|\}$. For $\beta\ge1$ this proves the factor in \eqref{A}. Repeating proves A$_N$.
+\par

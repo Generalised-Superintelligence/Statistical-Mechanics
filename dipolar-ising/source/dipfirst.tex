@@ -1,0 +1,69 @@
+\sectionpage{5. First ordinary stripe crossing}{5 \quad The first ordinary stripe transition}
+For this crossing we use a polynomial inequality and the allowed nearest-neighbour averages. Write $f=f_0$ from \eqref{fourier} in terms of
+\[
+ X=(1+\cos k_1)/2,\quad Y=(1+\cos k_2)/2,\quad
+ q=X+Y-1,\quad u=(1-X)(1-Y).
+\]
+Thus the exchange term in the Fourier energy is $-2Jq$. Put
+\begin{align*}
+ L(q)&=f(0,1+q)\quad(-1\le q\le0),&
+ R(q)&=f(1,q)\quad(0\le q\le1),\\
+ F&=L(0)=R(0),&
+ A&=16\gamma-L''(-1).
+\end{align*}
+The width-one stripe has energy $F$, and width two has energy $R(1/2)-J$, since the width-two wave has frequencies $\pm\pi/2$. Thus $s_1=R(1/2)-F$.
+
+\subh{An inequality on the entire Fourier square}
+At fixed heat parameter, the product of the two theta functions is
+\[
+ b(t)^2\prod_{j\ge1}\big[1+d_j(X+Y)+d_j^2XY\big],\qquad
+ d_j=\frac{4e^{-(2j-1)t}}{(1-e^{-(2j-1)t})^2}.
+\]
+All its coefficients in $X+Y$ and $XY$ are nonnegative. The derivative in $XY$ at fixed $X+Y$ is bounded below by its value at the origin. After integration this value is $f_{XY}(0,0)-f_{XX}(0,0)=A$, since the coefficient of $XY$ in the $X,Y$ expansion is $16\gamma$. For fixed $q$, the least possible $XY$ is zero on the left and $q$ on the right. Therefore
+\[
+ f\ge L(q)+A\,XY\quad(q\le0),\qquad f\ge R(q)+A\,u\quad(q\ge0).
+\]
+The same positive expansions imply that $L$ is convex and $R$ has nonnegative nonconstant Taylor coefficients at zero. Termwise integration of nonconstant terms follows by monotone convergence, with the endpoint $q=1$ finite by summability. Put
+\[
+ m=2s_1,\qquad c=2[R'(1/2)-m],\qquad \alpha=2/3,\qquad
+ H(q)=F+m q+c q(q-1/2).
+\]
+The numerical bounds proved in Appendix B, which also gives $s_1>\Jst$, are
+\begin{align*}
+ &A>0.850,\qquad c>1.348,\qquad R'''(0)/6>0.35,\\
+ &m-3c/2+3\alpha/4-L'(0)>0.087,\qquad
+ 8\gamma-2\eps>0.4177 .
+\end{align*}
+We claim the pointwise inequality
+\begin{equation}
+ f\ \ge\ H(q)+\alpha u(q+1/4)+0.038\,q^2(q-1/2)^2+0.001\,u . \label{hermite}
+\end{equation}
+For $q\ge0$, $H$ interpolates $R$ at $0,1/2,1/2$, counting the derivative. The Hermite remainder is at least $0.35 q(q-1/2)^2$ by positivity of the Taylor coefficients, first for $q<1$ then by continuity. Also $A-5\alpha/4>0.001$.
+
+\hd{From Fourier modes back to discrete spins}
+For $q\le0$ use $L(q)\ge F+L'(0)q$ and $u=XY-q$. After subtracting $H+\alpha u(q+1/4)$ from $f$, the remaining lower bound is
+\[
+ (-q)\big[m-c/2-L'(0)-\alpha/4+(c-\alpha)q\big]
+   +[A-\alpha(q+1/4)]XY.
+\]
+The bracket multiplying $-q$ is smallest at $-1$ and exceeds $0.087$. Since $q^2(q-1/2)^2\le (9/4)(-q)$, this pays the $0.038$ term and leaves at least $0.001(-q)$. The $XY$ coefficient exceeds $0.001$. This proves \eqref{hermite}.
+
+\subh{The key spin inequality}
+Let $Q$ average the four nearest neighbours, with Fourier multiplier $q$, let $T_i$ translate by $e_i$, and put $D=(1-T_1)(1-T_2)$. Then $|D(\bk)|^2=16u$. Write $n_z=s_z(Qs)_z\in\{-1,-1/2,0,1/2,1\}$, and $\bar n_z$ for $n_z$ clipped to $[0,1/2]$. In particular
+\[
+ \int q(q-1/2)\dd\sigma=\E n_0(n_0-1/2)\ge0,\qquad
+ \int u(q+1/4)\dd\sigma=\frac1{16}\E[(Ds)_0 D((n+1/4)s)_0].
+\]
+With $n$ replaced by $\bar n$, the product in the last expectation is nonnegative pointwise. Indeed the four signed terms in $Ds$ are reweighted by factors between $1/4$ and $3/4$. Even three minimum weights balance the largest possible minority weight. Undoing the clipping costs at most $\E |n_0-\bar n_0|$ by stationarity and $|Ds|\le4$. The five allowed values give
+\[
+ |n-\bar n|\le n(n-1/2),\quad -n\le n(n-1/2),\quad n-1/2\le n(n-1/2).
+\]
+Finally $w=Q(Q-1/2)s$ has values in $\frac18\Z$ since the numerator of $Q^2s$ over 16 is even. Hence $|\E s_0|=2|\E w_0|\le16\E w_0^2$. For $z=J-s_1$, \eqref{hermite} now gives
+\begin{align}
+ e_{J,B}\ \ge\ &F-\max(0,z)+(c-\alpha-2|z|)\E n_0(n_0-1/2)\nonumber\\
+ &+(0.038-16|B|)\E w_0^2+0.001\int u\,\dd\sigma. \label{field}
+\end{align}
+All three penalty coefficients are positive for $|z|\le0.34$, $|B|\le0.0023$. Equality requires $Ds=0$ and $w=0$ everywhere. As in Section 4, $Ds=0$ leaves at most one varying axis. The spectrum satisfies $u=0$, $q\in\{0,1/2\}$. This leaves $(0,\pi)$, $(0,\pm\pi/2)$ and their transposes. Each coordinate has period dividing four and the $4\times4$ cell sum vanishes by the corresponding zero mean-square filters. The only balanced four-spin words are translates of the alternating or the two-by-two word. Comparison of their energies proves the claim on this interval.
+
+At $\Jst$ and at $s_1$ the width-one stripe minimizes throughout the respective field intervals. Interpolate the two endpoint parameters $(J,B)$ simultaneously. The energy of each law is affine in this pair, so width one minimizes on their convex hull. Every minimizer at an intermediate exchange must minimize at both ends, leaving only width one. \hfill$\square$
+\par

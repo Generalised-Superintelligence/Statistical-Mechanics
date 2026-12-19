@@ -1,0 +1,69 @@
+\sectionpage{8. The residual on the Fourier square}{8 \quad The residual on the Fourier square}
+Let $\Delta_s(t)=1-\cos(st)$, and define
+\[
+ \M(\theta,\phi)=2\sum_{a,b\ge1}
+ \frac{\Delta_a(\theta)\Delta_b(\phi)}{(a^2+b^2)^{3/2}},\qquad
+ {\cal T}_n=\{(a_n,n),(b_n,b_n),(n,a_n)\}.
+\]
+The three pairs in $\mathcal T_n$ are counted with multiplicity. Subtract both axial restrictions from the symbol and restore the value at zero. By Section 7 the result gives the exact identity
+\begin{equation}
+ Z=f-Q=R(\theta)+R(\phi)-R(0)+\M(\theta,\phi)
+ -\sum_{n=h+1}^{2h}H_n\!\sum_{(i,j)\in{\cal T}_n}\Delta_i(\theta)\Delta_j(\phi).
+ \label{res}
+\end{equation}
+Sections 11--12 prove that $\M$ is nondecreasing in each coordinate on $[0,\pi]^2$ and that
+\begin{equation}
+ \M(\theta,\phi)\ge\pi(\theta+\phi-\sqrt{\theta^2+\phi^2})
+                      -0.022\,\theta^2\phi^2. \label{Mbound}
+\end{equation}
+
+\subh{Rescaling and cancellation of the cusp}
+By symmetry take $0\le y=m\phi\le x=m\theta\le\pi m$. Define
+\begin{align*}
+ d(x)&=mR(x/m),& A_m(x)&=\frac{d(x)-d(0)+\pi x}{x^2},\\
+ G_v(y)&=\frac{\Delta_v(y)}{y^2},&
+ P_m(x,y)&=m\sum_{n=h+1}^{2h}H_n\sum_{(i,j)\in{\cal T}_n}\Delta_{i/m}(x)G_{j/m}(y).
+\end{align*}
+Use continuous extensions at zero. In fact for $0\le x\le2\pi m$ the Fourier series $2\sum_{n\ge1}(\cos(nt)-1)/n^2=-\pi t+t^2/2$ and $\delta_n=K_n^+-2/n^2$ give
+\begin{equation}
+ A_m(x)=\frac1{2m}+m\sum_{n\ge1}(H_n-\delta_n)G_{n/m}(x),
+ \qquad H_n=0\quad(n>2h). \label{Ax}
+\end{equation}
+All exchange terms cancel. Combining \eqref{res} and \eqref{Mbound} cancels the linear cusp in $d(y)-d(0)$ and leaves, for $x>0$,
+\begin{equation}
+ \boxed{\quad mZ\ge d(x)+y^2\bb(x,y),\qquad
+ \bb=A_m(y)-P_m(x,y)-\frac{\pi}{x+\sqrt{x^2+y^2}}-\frac{0.022\,x^2}{m^3}.\quad} \label{scaled}
+\end{equation}
+The point of this scaling is that both $A_m$ and $P_m$ have regular limits on a fixed compact rectangle. For all widths, Sections 14--17 also give
+\begin{equation}
+ 2.6<d(0)<2.68,\qquad m\sum_{n=h+1}^{2h} H_n<0.335,\qquad A_m\ge-0.001
+ \quad(0\le x\le8). \label{basic}
+\end{equation}
+
+\sectionpage{9. Global bound and equality}{9 \quad Global bound and equality}
+\tagline{Central region.}
+For $1/2\le x\le8$, $0\le y\le\min(x,7/2)$, partition into cells of side $1/32$ with upper $y$ coordinate $Y$. The certificate of Sections 14--19 proves on each entire cell that either
+\[
+ \bb>0.01\qquad\text{or}\qquad d(x)+Y^2\bb>0.01.
+\]
+In the second case interpolate between $d(x)$ and $d(x)+Y^2\bb$ with weight $y^2/Y^2$. Since $d(x)\ge0$, both alternatives imply
+\begin{equation}
+ mZ\ge\min(0.01,d(x)),\qquad mZ\ge 0.01\,y^2/(7/2)^2 . \label{central}
+\end{equation}
+
+\tagline{Small and far regions.}
+For $x\le1/2$ use both expansions of $d$ in \eqref{res}. The cusp terms leave $-\pi\sqrt{x^2+y^2}$. Each scaled length is at most two, so $y^2 P_m\le 0.335\cdot12 x^2 y^2$. Therefore
+\[
+ mZ\ge2.6-\pi/\sqrt2-0.001/2-(0.335\cdot12+0.022/m^3)/16>0.1 .
+\]
+For $x\ge8$, $y\le7/2$ use monotonicity to put $x=8$ in $\M$ while leaving $d(x)$ intact. In $P_m$ bound every $x$ factor by two. Section 19 certifies the resulting bracket exceeds $0.01$. Thus $mZ\ge d(x)+0.01y^2$ there.
+
+\tagline{Two large coordinates.}
+For $y\ge7/2$, the triangle relation $a_n+b_n=n$ gives $\Delta_a+\Delta_b+\Delta_n\le9/2$ at a common argument by $|1+e^{iat}+e^{-ibt}|^2\ge0$. Hence $y^2P_m\le9(0.335)$. Monotonicity and \eqref{Mbound} at both coordinates $3.5/m$ yield
+\[
+ mZ\ge 3.5\pi(2-\sqrt2)-0.022(3.5)^4/m^3-2.68-9(0.335)>0.4 .
+\]
+
+\subh{Conclusion of Theorem 1}
+The residual is nonnegative and strictly positive off the two Fourier axes. Since $\int Q\,\dd\sigma\ge0$, this proves optimality at every $s_h$, $h\ge2$. Equality gives $(1-T_x)(1-T_y)s=0$ almost surely at every translate, where $T_x,T_y$ are the unit shifts, since the squared multiplier vanishes on the axes. As in Section 4 the configuration depends on at most one coordinate. Condition on this invariant choice of axis. The line lemma forces the optimal equal runs. The energy of a fixed law and of a fixed stripe are affine in $J$, so optimality at both endpoints fills every intervening band. Interior equality requires equality at both ends, selecting just the common width. Sections 2--5 complete the argument. \hfill$\square$
+\par

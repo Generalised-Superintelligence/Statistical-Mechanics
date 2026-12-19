@@ -1,0 +1,118 @@
+\sectionpage{G. Temperature regularity}{G \quad Temperature regularity from supporting planes}
+We finish the inverse-cube proof by deriving the regularity of
+the curve directly from the spatial bound. There is no need to
+differentiate the cutoff pressures.
+
+\tagline{Proposition.}
+The exchanges of Appendix E define a $C^1$ curve down to $T=0$,
+where $J_{\rm coex}'(0)=0$. The pure phases can be chosen weakly
+continuous along the curve, converging to the corresponding point
+masses at zero temperature. Each law has all the spatial symmetries
+of its pattern. For the two reference phases the first equality
+in \eqref{heat} holds.
+
+\hd{Choosing the states}
+At every sufficiently large inverse temperature $x$, take the
+exchange $J_x$ constructed in Appendix E. For each label $q$ use a
+weak limit of the full-cutoff square laws with exterior pattern $q$.
+Let $g$ be a continuous test supported on a finite set $S$. If $U$
+is a square inside a larger square $D$, then
+\[
+ |E_D g-E_U g|\le 2\|g\|_\infty\sum_{i\in D\setminus U}\sum_{j\in S}W_{ij}.
+\]
+Indeed, \eqref{delspace} allows us to delete the sites outside $U$
+one at a time. The cutoff remains above the area of $U$, so the
+resulting table contains exactly the configurations compatible with
+the exterior. Pass to a subsequence in $D$ and then let $U$ exhaust
+the lattice. Column summability gives convergence of the local
+expectations along the entire sequence for any fixed center.
+
+The local expectations determine the weak topology here. To see
+this, fix all spins outside increasingly large squares to a constant.
+The resulting restrictions of any continuous test converge pointwise
+to that test with the same uniform bound, so the local expectations
+separate laws. The map from laws to the product of these readings is
+a continuous injection from a compact space into a Hausdorff space.
+It follows that the full square laws converge weakly. The change of
+center in Appendix F now works for every continuous test, yielding
+invariance of the law. As $x\to\infty$ the pinning bound gives
+convergence to the point mass on $q$, by a union bound on each
+finite support.
+
+\hd{Secants before derivatives}
+Write $y_x=x(J_x-J_0)$ and $P_x=\Pi(x,J_x)$. For the two reference
+patterns $i=0,1$ define $A_i(x)$ as minus the mean energy per site
+at the \emph{fixed} interaction $J_0$, evaluated in the state at
+$(x,J_x)$. Let $D_i(x)$ be the mean exchange signal there. Both
+readings are averaged over a period cell. The supporting inequality
+is
+\begin{equation}
+ P_z-P_x\ge (z-x)A_i(x)+(y_z-y_x)D_i(x). \label{twoaxes}
+\end{equation}
+To obtain it absorb $x$ and $z$ into the two pair interactions and
+apply the conditional comparison of \eqref{support} at inverse
+temperature one. Each boundary loss divided by the volume goes to
+zero, by absolute summability. The two coefficients follow by
+expanding the difference of the scaled interactions.
+
+Write $b_i$ for the signal of the frozen pattern. The pinning
+bound gives $|D_i(x)-b_i|\le8e^{-ax}$. Thus, increasing the
+threshold if necessary, $D_1(z)-D_0(x)\ge\dv/2$ for every pair
+$x,z$ above it. Set
+\[
+ R(x,z)=\frac{A_0(x)-A_1(z)}{D_1(z)-D_0(x)} .
+\]
+For $x<z$, applying \eqref{twoaxes} in both directions, first
+with labels $0,1$ and then with $1,0$, gives
+\[
+ R(x,z)\le\frac{y_z-y_x}{z-x}\le R(z,x).
+\]
+The row sum bounds the numerator, so $y$ is Lipschitz. In
+particular, $J_x$ is continuous.
+
+\hd{A common bound in a temperature interval}
+For $z\in[x/2,2x]$ form the matrix $H$ of Appendix F at $x/2$
+and $M$ at $2x$. The former dominates the covering probabilities
+and the latter the interaction costs throughout this interval.
+Their row and column sums are bounded by $\eta(x/2)$ and a
+constant times $2x$, respectively. Thus the contraction inequality
+in Appendix F still holds once $x$ is large. The resulting single
+matrix $W$ gives the square approximation above uniformly in $z$.
+
+In a fixed square the list of allowed spin configurations depends
+only on the exterior pattern. Their unnormalized weights are
+\[
+ \exp\{-z[H_{J_z}(s)-H_{J_z}(q)]\}.
+\]
+The differences are continuous in $J_z$ by absolute summability
+and the normalizing sum is positive. Hence the expectation of every
+local test varies continuously, first in the fixed square and then
+in the limiting state by the uniform approximation. This proves
+weak continuity. It also proves continuity of the energy readings
+by dominated convergence against the summable interaction row.
+
+\hd{At the endpoint}
+The secant bounds now give $y'_x=R(x,x)$ with continuous right
+side. Each $A_i(x)$ differs from its frozen value by at most
+$2\|K_{J_0}\|_1 e^{-ax}$, where $\|K_{J_0}\|_1$ is the absolute
+row sum. The two frozen values are equal. This also follows from
+the secant bounds at $z=x+1$, since $y_x\to0$ and both outer
+bounds have the same limit. Consequently
+\[
+ |y'_x|\le (8\|K_{J_0}\|_1/\dv)e^{-ax}.
+\]
+Set $J_{\rm coex}(T)=J_0+Ty_{1/T}$. The right derivative at zero
+is zero and the derivative at positive temperature is
+$y_x-xy'_x$ for $x=1/T$. It converges to zero as well.
+
+Finally let $\delta b=D_1(x)-D_0(x)$ and evaluate both energies
+at $J_x$. Their difference, in the order wider minus narrower, is
+\[
+ \delta e=A_0(x)-A_1(x)-(J_x-J_0)\delta b
+          =-T J_{\rm coex}'(T)\delta b .
+\]
+At fixed $J_x$ the two negative energy readings support the convex
+pressure as a function of inverse temperature, so its derivative
+jump is at least $|\delta e|$. Establishing that this quantity is
+nonzero requires the additional asymptotic information in Section 6.
+\hfill$\square$

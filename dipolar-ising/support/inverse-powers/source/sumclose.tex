@@ -1,0 +1,29 @@
+\sectionpage{18E. Proof of Theorem 1}{18E \quad From the estimates to the phases}
+For $2<p\le6$, take
+\[
+ \lambda_p=\min(4\gamma,4\cdot10^{-8}\kap 2^{p-3}).
+\]
+The modified mixed term of Section 9 is monotone. Its scaled subtraction is bounded by
+\[
+ N_p\lambda_p\Delta_1(x/m)\Delta_1(y/m)
+ \le \frac{\lambda_p m^{p-6}}{4\kap 2^{p-3}}x^2y^2\le10^{-8}x^2y^2.
+\]
+The comparisons in Sections 18 and 18D therefore cover the subtraction. In the far and two-large regions, first use monotonicity of the modified term to reduce the coordinates. In the small region for $p\ge3$ the modified term is nonnegative. The small region below three was checked with the reserve already included.
+
+In a central rectangle the first alternative gives a nonnegative lower bound, since $d(x)\ge0$. In the second use $d(x)\ge L(x)$, the upper endpoint $Y$ of the $y$-cell and
+\[
+ d(x)+y^2\bb=(1-y^2/Y^2)d(x)+(y^2/Y^2)[d(x)+Y^2\bb].
+\]
+Both endpoints are nonnegative. This proves \eqref{goal}. Without the subtraction we also have
+\begin{equation}
+ N_p Z\ge\min(.0006,d(x)) \qquad(0\le y\le x\le\pi m). \label{reserve}
+\end{equation}
+Indeed in the first alternative we keep $d(x)$, and in the second each displayed endpoint is bounded below by this minimum. When $y\ge5$ the proof gives a uniform positive lower bound on $N_p Z$.
+
+\subh{Recovering the spin configurations}
+For $h\ge2$ and $J=s_h$ the excess in expected energy controls $\E[(Ds)_0^2]$ with a strictly positive coefficient independent of the width. Use the pointwise bound just proved through $p=6$ and Section 10 thereafter. Section 5 supplies the first crossing as well. Equality forces $Ds=0$ almost surely at every translate. The additive argument of Section 4 leaves at most one varying axis. Condition on this translation-invariant choice. The line lemma selects just widths $h$ and $h+1$. Their uniform orbit laws both attain equality.
+
+For a fixed law the energy difference from a given stripe is affine in $J$. Each stripe attains the minimum at both ends of its interval, hence throughout. Interior equality requires equality at both ends, selecting the common width. This also holds between $J_*$ and $s_1$. Sections 3, 4 and 9 give the two accumulation points. Section 2 transfers the comparison to every configuration. This proves Theorem 1. \hfill$\square$
+
+On a fully periodized square torus admitting an optimal period, the minimizing configurations are exactly the listed patterns that fit. The orbit energy equals the periodized energy per site up to any constant from self images. Each periodic minimizer gives a minimizing orbit. For $p=3$, $J>s_1$, this yields the $4h$ translations and orientations for the optimal width $h$, plus the $4(h+1)$ of the other width at a tie when that period also fits. This gives Conjecture 1.1 of \cite{FG}, including arbitrary walls.
+\par

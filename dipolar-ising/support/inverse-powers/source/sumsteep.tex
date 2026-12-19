@@ -1,0 +1,120 @@
+\sectionpage{9. The residual}{9 \quad A single residual for every exponent}
+Put $\Delta_a(t)=1-\cos(at)$. Subtract the two restrictions to the Fourier axes and restore the value at the origin. The mixed part of $f$ is
+\begin{equation}
+ \M(\theta,\phi)=2\sum_{a,b\ge1}(a^2+b^2)^{-p/2}\Delta_a(\theta)\Delta_b(\phi).
+ \label{mixed}
+\end{equation}
+Equivalently, with the notation of Section 4,
+\[
+ \M=\tfrac12\int[\theta_t(0)-\theta_t(\theta)][\theta_t(0)-\theta_t(\phi)]\dd\omega(t).
+\]
+In particular $\M$ increases in each angle on $[0,\pi]^2$. More strongly, so does
+\[
+ \M-\lambda\,\Delta_1(\theta)\Delta_1(\phi),\qquad 0\le\lambda\le 4\gamma.
+\]
+Indeed the derivative of each bracket with respect to $1-\cos k$ is at least $b'(t)$ by the product formula. Each bracket starts at zero. The product minus $b'(t)^2\Delta_1(\theta)\Delta_1(\phi)$ therefore has both derivatives nonnegative.
+
+\subh{The only cost of the three-spin lift}
+Write $\sftr_{nr}$ for the three ordered pairs $(a_n,r),(b_n,b_r),(n,a_r)$ with repetitions counted. The exact matching in Section 7 gives
+\begin{align}
+ Z=f-Q&=R(\theta)+R(\phi)-R(0)+\M(\theta,\phi)-\tr(\theta,\phi), \label{res}\\
+ \tr(\theta,\phi)&=\sum_{n,r\in\mathcal N}\Lambda_{nr}
+                 \sum_{(i,j)\in\sftr_{nr}}\Delta_i(\theta)\Delta_j(\phi).\nonumber
+\end{align}
+The residual is symmetric and even in each coordinate. It is $R$ on either axis. For $2<p\le6$ we will prove the pointwise inequality
+\begin{equation}
+ Z\ge \lambda_p\Delta_1(\theta)\Delta_1(\phi),\qquad \lambda_p>0\ \text{independent of }h.
+ \label{goal}
+\end{equation}
+
+Since $\int Q\dd\sigma\ge0$, the gap in energy is then at least $(\lambda_p/4)\E[(Ds)_0^2]$. We will prove this last estimate directly for $p\ge6$, using $Z$ there only for a field estimate. Every equality case has spectral support on the axes.
+
+\subh{The real-space identity}
+For $T_n=K_n^+$ let $\mathcal G_i$ denote the two line energies and $G_h=F_h^+$. Write $e_{\fer}$ for the uniform energy, $Q_{a,b}=s_{00}-s_{a0}-s_{0b}+s_{ab}$ and $Q_0=Q_{1,1}$. By \eqref{mixed},
+\begin{equation}
+ e_{J,0}=e_{\fer}+\sum_{i=1}^2(\mathcal G_i-G_\infty)
+       +\tfrac12\sum_{a,b\ge1}(a^2+b^2)^{-p/2}\E Q_{a,b}^2 . \label{untwist}
+\end{equation}
+The mixed terms all vanish on a stripe. At $J\ge J_c$, when finite, the line lemma makes each axis constant at equality. Thus only uniform configurations occur in minimizing stationary laws.
+
+\sectionpage{10. A counting argument for fast decay}{10 \quad Counting corners for $p\ge6$}
+Suppose $J=s_h$, $h\ge2$. Here write $D_h=D_h^+$ and put
+\[
+ B_h^+=J_c-D_h,\qquad \Delta_h=D_{h+1}-D_h,\qquad g_h=2\Delta_h.
+\]
+The line gain $G_\infty-G_h$ equals $g_h$. Below we prove $B_h^+\le h\Delta_h$, hence $J_c-s_h\le h g_h$. A run of length $H$ gains at most
+\[
+ G_\infty-G_H\le g_h\min(1,2h/H)
+\]
+by line optimality and $D_H\le J_c$, respectively. This minimum is exactly the fraction of sites within $h$ steps of an opposite spin on the run's axis. Thus both line gains together can exceed $g_h$ only by at most $g_h$ times the probability of this event on both axes.
+\tagline{Rectangle lemma.}
+Let $A_{r,s}$ be the event that the origin has an opposite spin within $r$ lattice steps along the horizontal axis and one within $s$ along the vertical axis. Either sign of each direction is allowed. For integers $r,s\ge1$,
+\begin{equation}
+ \pr(A_{r,s})\le [rs+r(s-1)+(r-1)s]\frac{\E Q_0^2}{4}. \label{rect}
+\end{equation}
+Call a corner of a unit square marked if both incident edges connect it to opposite spins. The number of marked corners is exactly $Q_0^2/4$. This follows by reversing the two off-diagonal signs and applying the four-spin count of Section 4.
+
+Orient the axes temporarily so the first opposite spins on the chosen rays are at $(a,0)$, $(0,b)$ for $1\le a\le r$, $1\le b\le s$. Take the origin sign positive. The horizontal pair at $x=a-1,a$ in row zero is $+,-$. Look for the first change of this pair in rows $1,\ldots,b-1$.
+\begin{center}
+\begin{tikzpicture}[x=.97cm,y=.76cm]
+\foreach \x/\topa/\topb/\mark/\lab in {0/-/-/0/First change,5/+/+/1/First change,10/-/?/0/No earlier change}{
+\begin{scope}[xshift=\x cm]
+\draw[thick,color=grayblue] (0,0) rectangle (1,1);
+\fill[sea!18] (\mark,0) circle[radius=9pt];
+\foreach \u/\v/\t in {0/0/+,1/0/-,0/1/\topa,1/1/\topb}{
+\node[circle,inner sep=1pt,fill=white,text=ink] at (\u,\v) {$\t$};}
+\draw[sea,thick,->] (-.53,-.68)--(\mark-.08,-.18);
+\node[font=\sffamily\scriptsize,text=grayblue] at (.5,1.60){\lab};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+{\small\color{grayblue}The arrow selects the marked corner. In the first case the upper right sign can also be positive. The horizontal scan uses the transposed drawings.}
+
+If the upper left spin at this change is negative, mark the lower left corner for the comparison. Otherwise the upper row must be $+,+$ and the lower right corner qualifies. If the pair never changes in these rows, test the vertical pair in rows $b-1,b$ starting from column zero. Look for the first change in columns $1,\ldots,a-1$ and use the transposed rule. With no change in either scan, the lower left corner of the final square at $(a-1,b-1)$ has negative neighbours on the right and above and therefore qualifies.
+
+For a fixed marked corner, specify the axes pointing into its square. Origins in its own quadrant relative to the square centre have at most $rs$ offsets. When the first scan selects the other corner, the origin is across the horizontal coordinate and the scan stopped by row $b-1$. There are at most $r(s-1)$ offsets. The transposed scan similarly contributes at most $(r-1)s$. With axes pointing inward from the marked corner, the three offset sets are
+\[
+ [1-r,0]\times[1-s,0],\quad [1,r]\times[2-s,0],\quad [2-r,0]\times[1,s]
+\]
+on $\Z^2$, with a reversed interval empty. No extra orientation factor occurs. Taking the union over offsets for each of the four corner types and using stationarity proves \eqref{rect}. \hfill$\square$
+
+\hd{Paying for the simultaneous gains}
+By \eqref{rect}, their surplus costs at most $g_h(3h^2-2h)\E Q_0^2/4$. In \eqref{untwist} the unit square supplies $2^{-1-p/2}\E Q_0^2$. Its coefficient multiplied by $2^p$ is at least four. From the formula for $D_h$ in Section 3,
+\[
+ g_h=4\int\frac{\xi^{h+1}\dd\mu_+(t)}{(1-\xi)(1+\xi^h)(1+\xi^{h+1})}
+ \le4\sum_{n>h}T_n .
+\]
+\subh{The run-length estimate}
+First take $h\ge3$. In $B_h^+-h\Delta_h$ the coefficient of $T_n$ is zero for $n\le h$ and $-2(2h-n)$ for $h<n\le2h$. For $n>2h$ choose $2(h+1)k$ nearest $n$. Then $d_h-d_{h+1}\le 2k$ and $2(h+1)k\le n+d_{h+1}$, so
+\[
+ n-d_h+h(d_h-d_{h+1})\le n-d_{h+1}+2(h-1)k\le2n .
+\]
+Since $n^5 T_n$ is nonincreasing by \eqref{scaleK}, upper bound the positive tail and lower bound the magnitudes of the negative terms using their common comparison at $n=2h$. It suffices that
+\[
+ \sum_{n=h+1}^{2h}(2h-n)n^{-5}>\sum_{n>2h}n^{-4}.
+\]
+The right side is at most $h^{-3}/24$. For $h=3$ the first term $2/4^5$ suffices. For $h\ge4$ integrate the decreasing function on the left from $h+1$ to $2h$, obtaining at least $h^{-3}\int_{5/4}^2 (2-x)x^{-5}\dd x=0.04455h^{-3}$. For $h=2$, the coefficients of $B_2^+-2\Delta_2$ at $n=1,2,3,4$ are $0,0,-2,0$. Beyond these they are at most $n+4$. The integral test gives
+\[
+ \sum_{n\ge5}(n+4)T_n/T_3
+ \le 3^5[5^{-4}+5^{-3}/3+4(5^{-5}+5^{-4}/4)]<2.
+\]
+This proves $B_h^+\le h\Delta_h$ for $h\ge2$.
+
+\subh{The mixed term pays for every overlap}
+Let $U_n=2^p T_n$. For $n\ge2$ it decreases with $p$, term by term, with the single constant term allowed. Thus
+\[
+ U_2\le1+128\left(\sum_{j=1}^6(4+j^2)^{-3}+\frac1{5\cdot6^5}\right)<2.36,
+ \qquad U_n\le2.36(2/n)^5.
+\]
+For $h\ge3$ the surplus coefficient, multiplied by $2^p$, is at most
+\[
+ 3h^2\cdot2.36\,\left(\frac2{h+1}\right)^5\left(1+\frac{h+1}4\right)
+ \le 3\cdot9\cdot2.36/16<4.
+\]
+Here we used $g_h\le4\sum_{n>h}T_n$, the integral test, and monotonicity of $h^2/(h+1)^k$ for $k=4,5$ in this range. For $h=2$ the positive values of $d_3-d_2$ are 2, with none at $5,6,7$. This follows by checking residues modulo 12. Thus
+\[
+ 2^p g_2 \le4\left(U_3+U_4+\sum_{n\ge8}U_n\right)
+ \le 4\cdot2.36\left[(2/3)^5+(1/2)^5+3(1/4)^5\right]<1.57.
+\]
+The overlap coefficient in this case is $2g_2$, and its normalized value is below 4 as well. We have proved $e_{J,0}\ge e_{\fer}-g_h+\delta_p\E Q_0^2$ with a single $\delta_p>0$ for every $h\ge2$ at fixed $p\ge6$.
+\par

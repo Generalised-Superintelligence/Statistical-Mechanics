@@ -1,0 +1,58 @@
+\sectionpage{4. Contours and their holes}{4 \quad Contours and their holes}
+Take an integer $a_0$ larger than $2b$ and the interaction diameter in $E_0$. Set $\ell=20a_0$. For a set $S$, let $N_j(S)$ be its closed $j$-neighborhood in maximum distance. Start with a finite change of a pattern $q$. The supports $S$ are the components of $N_\ell(\calB)$ using eight-neighbor adjacency, including diagonal steps. They are separated by maximum distance at least two. Different bad centers may belong to the same support. Write $B_S=S\cap\calB$. Then
+\[
+ S=N_\ell(B_S),\qquad |B_S|\le|S|\le (2\ell+1)^2|B_S|.
+\]
+For each $S$, use \emph{four}-neighbor components of its complement. There is one infinite component. Call the finite ones holes $U_i$. The filled hull is
+\[
+ F(S)=S\cup\bigcup_i U_i .
+\]
+
+\subh{Boundary labels}
+The cells of one complementary component that share an edge with $S$ form an eight-connected set. Here is a planar justification. Draw all sides of the closed unit cells centered at the sites of $S$. This is a connected finite planar graph, including when cells touch at a corner. The faces other than the occupied cell interiors correspond to the four-neighbor components of the complement. Indeed one can perturb a path in a face to avoid grid vertices and cross cell sides transversally. A face of a connected plane graph has a single boundary walk, allowing repeated vertices and edges. Following the walk, successive outside cells touch at a vertex or coincide. This gives the assertion, also for the unbounded face.
+
+All these outside cells are good. A bad center of another support is at distance at least $\ell+2$ from $S$. Hence the outside cells along one face have the same pattern label, including its absolute translation. Every outside site of that face at distance at most $4a_0$ from $S$ has this label. To see this, take a coordinate path toward a nearest site of $S$ in maximum distance and stop at first contact. All earlier sites remain within that distance and are good.
+
+\subh{Isolation}
+Keep the spins on $S$ and replace each complementary component by its adjacent label. Every testing square meeting both $S$ and the complement retains its old spins by the collar just proved. Any square entirely in the complement lies in a single component. Thus exactly the bad centers $B_S$ remain. The isolated object $\gamma$ records $S$, its spins and all face labels. Its exterior label is denoted by $q_{\rm out}(\gamma)$.
+
+\hd{Nesting, insertion and the local energy}
+We give the compatibility details because changing a boundary condition inside another contour is used in the probability argument.
+
+\subh{Disjoint or nested}
+A support $T$ separated from $S$ by at least two lies in a single complementary component of $S$. A diagonal step on $T$ can be routed by two axial steps avoiding $S$. Its one-cell neighborhood also lies in that component. If $T$ lies in a hole $U$ of $S$, then $S$ is exterior to $T$, since $U$ is strictly between the coordinate extrema of $S$. The region outside $U$ can reach infinity avoiding $T$ via $S$ and the exterior of $S$, using the same detours. Thus $F(T)\subset U\setminus N_1(S)$. If $S$ and $T$ are exterior to each other, the filled hulls are disjoint and separated by at least two. Indeed $N_1(T)$ is exterior to $S$, so $F(S)$ avoids it. The eight-connected $F(S)$ must then lie in the exterior of $T$ and its one-cell neighborhood does too.
+
+\subh{Reconstruction}
+Call the supports with maximal filled hulls outermost. Inside one hole the same description applies recursively. Erase an innermost contour by filling its hull with its exterior phase. Outside the hull, all test windows crossing the seam were already pure in a neighborhood of that seam. On the inside, sites within $2a_0$ of the exterior boundary also have the exterior label, since their path to that boundary stays at distance greater than $b$ from all bad centers. No other bad centers change. The remaining collars keep their labels, as seen from the same unchanged good sites next to the other supports.
+
+This erasure is reversible. After all contours are erased one has $q$ everywhere. In reverse order insert each isolated contour into a region of its exterior phase. Within distance $2a_0$ across its outer seam the two fillings coincide, so the insertion makes exactly its recorded bad centers and leaves other contours unchanged. In particular the exterior label of every outermost contour must be $q$, and the next generation in a hole must have that hole's label. One can also see necessity by erasing all other disjoint contours first and following the good collar of the remaining parent.
+
+Conversely these label conditions and the stated separations suffice. Near two close but separated supports any site of a third region needed for a seam test is in a pure collar of the relevant exterior label. Thus either order of inserting disjoint hulls works. Spins inside a hole away from the next generation are the hole label. This gives a bijection between configurations and the finite matching families just described.
+
+\hd{Quantitative facts about filled hulls}
+Let $E_0(\gamma)$ be the finite-core energy of the isolated contour relative to its exterior phase. When inserting it, all local terms that can change take exactly their isolated before and after values. Indeed changed spins are away from the exterior seam by more than the interaction diameter. Inside the new hull the old filling is the exterior label. Summing the increments gives
+\begin{equation}
+ E_0(s\mid q)=\sum_\gamma E_0(\gamma),\qquad
+ E_0(\gamma)\ge(15\kappa/16)|B_S|. \label{additive}
+\end{equation}
+Likewise the bad count is additive. The field $X$ is the sum of the isolated fields, with disjoint supports in the $B_S$. This last assertion follows because the filter only reads spins inside $S$ at those centers. Interactions between the fields of different contours are retained in full.
+
+\subh{Perimeters and available regions}
+For any finite $D$, let $P(D)$ count unordered nearest-neighbor edges with one endpoint in $D$. Write $F_\gamma=F(S)$. The allowed domains for the next outermost generation in the holes of $\gamma$ are precisely
+\begin{equation}
+ D_i=U_i\setminus N_1(S),\qquad
+ \sum_i P(D_i)\le C_0 |S|. \label{reduced}
+\end{equation}
+We require their \emph{filled hulls} to lie in $D_i$. This is necessary by nesting, and sufficient by reconstruction. There is no further boundary restriction. Every edge counted on the left touches the fixed-width neighborhood of $S$, giving the estimate. When replacing the contour by its exterior phase we can still use these same restricted domains as a subset of possible fillings.
+
+\subh{Counting}
+For $j=|S|$,
+\[
+ \operatorname{diam}_\infty F_\gamma\le j,\qquad |F_\gamma|\le (j+1)^2,
+ \qquad
+ \#\{\gamma: z\in F_\gamma,\ |S|=j\}\le C_1^j .
+\]
+The hull lies inside the coordinate rectangle of $S$. Choose an anchor of $S$ within distance $j$ of $z$. A walk of length at most $2j$ visiting a spanning tree bounds the number of eight-connected shapes exponentially. There are at most $2^j$ assignments of spins and at most $4j+1$ faces to label. We count all permitted absolute pattern labels. The overcount is independent of the domain, the exterior pattern and the temperature.
+
+These estimates use area only to bound position and diameter. A rare contour is charged to $|S|$, which can be much smaller than the area it encloses.
+\par

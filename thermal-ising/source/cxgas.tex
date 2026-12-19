@@ -1,0 +1,259 @@
+\sectionpage{B. Entropy and deletion}{B \quad A surface estimate by entropy and deletion}
+At fixed cutoff the single-contour estimate in \eqref{supp}
+implies a surface bound at one exchange value, without replicas or
+differentiation in the interaction range.
+
+\hd{A gas of filled regions}
+Fix a periodic background. An object $\gamma$ consists of one outer
+contour with its entire filling. Denote its body by $F_\gamma$, its
+closed one-step neighborhood in maximum distance by $N_\gamma$ and
+$|N_\gamma|$ by $f_\gamma$. Bodies are connected by axial and
+diagonal steps. A legal family $A$ in a finite region $D$ has
+$F_\gamma\subset D$ for all its objects, with each body disjoint
+from every other object's neighborhood. Use the finite catalogue in the largest region and its translates.
+
+Subtract the log weight of the empty arrangement. The log weight of
+$A$ is
+\[
+ H_h(A)=\sum_{\gamma\in A}\left(
+ u_\gamma+h_\gamma+\tfrac12\sum_{\delta\in A}J_{\gamma\delta}
+ \right),\qquad
+ J_{\gamma\delta}=J_{\delta\gamma},\quad J_{\gamma\gamma}=0 .
+\]
+Here $J_{\gamma\delta}$ denotes the interaction between whole objects,
+including its sign and inverse temperature. Write $L_D(h)$ for the
+log of the resulting partition sum, $L_D=L_D(0)$.
+In \eqref{partition}, the interior log weight of a filled hull
+includes the energy of every nested contour. Its only coupling to
+other outer hulls is through the marks $X$. Choose the units of a
+mark so that $|X_x(\gamma)|\le 1$ and $X_x(\gamma)=0$ off $F_\gamma$.
+
+We state the argument for a scalar mark, with pair score
+$\sum_{x\in F_\gamma,y\in F_\delta} X_x(\gamma)V(x-y)X_y(\delta)$
+for distinct legal objects. Here $V$ absorbs the change of units.
+Assume $V$ symmetric, $B=\sum|V|<\infty$ and
+$W=(\sum_r\sqrt{1+|r|_1}\,|V(r)|)^2<\infty$.
+A source $h_\gamma=\sum_{x\in F_\gamma}s_xX_x(\gamma)$ can be
+produced by any exterior marks of absolute value at most one.
+Such a source satisfies $|s_x|\le B$ and
+$\sum_{x\in D}s_x^2\le W P(D)$ by the crossing count of Section 4.
+
+\subh{The one-site assumptions}
+Assume uniformly in regions and admissible sources that
+\begin{equation}
+ \sum_{\gamma:\,i\in F_\gamma} f_\gamma\pr_h(\gamma\in A)\le\eta,
+ \qquad (2+3B)\eta\le1 . \label{dilute}
+\end{equation}
+For $h=0$ let $w_\gamma$ bound in absolute value the individual
+summand of $H_0(A)$ whenever $\gamma\in A$. Suppose there are
+$b_\gamma\ge0$ such that at every site
+\begin{equation}
+ \sum_{\gamma:\,i\in F_\gamma}
+ \left[e^{-b_\gamma}+
+   (b_\gamma+w_\gamma+\lambda f_\gamma)\pr_0(\gamma\in A)\right]
+ \le r . \label{codeprice}
+\end{equation}
+The constant $\lambda$ is specified below. The $b_\gamma$ are
+description lengths in natural logarithm units.
+
+For a contour of support size $j$ the number of fillings is at most
+$2^{(j+1)^2}$, and $f_\gamma\le 9(j+1)^2$. The support count in
+Section 2 bounds the number of undecorated contours covering a site
+by $C^j$. With $\tau$ as in \eqref{supp}, take
+\[
+ b_\gamma=\tfrac12\tau(\beta+u)j+(j+1)^2\log 2 .
+\]
+The $2^{(j+1)^2}$ cancels against the code cost in the first
+term of \eqref{codeprice}. In the second, sum over fillings
+\emph{before} applying \eqref{supp}. Bounded energy and penalty
+per site give $w_\gamma=O((1+\beta+u)(j+1)^2)$. Thus $\eta,r$ are
+exponentially small in $\beta+u$ for polynomially bounded $\lambda$.
+
+\hd{A deletion inequality}
+For $Z(A)=\sum_{\gamma\in A}z_\gamma$ with $|z_\gamma|\le f_\gamma$,
+the following bounds hold uniformly in the source:
+\begin{align}
+ |\E_D Z-\E_{D\setminus\{i\}}Z|&\le 2\eta, \label{eraseone}\\
+ \left|\cov_D\left(Z,\sum_{\gamma\in A}t_\gamma\right)\right|
+   &\le 3\eta\sum_{x\in D}c_x
+ \quad\text{if } |t_\gamma|\le\sum_{x\in F_\gamma}c_x,\quad c_x\ge0.
+ \label{sumcov}
+\end{align}
+On deleting sites, extend the exterior marks by zero.
+
+We prove both bounds together by induction on $|D|$. They hold on
+the empty set. Condition first on a given object $\gamma$ covering
+$i$. The remaining distribution is exactly the gas on
+$U=D\setminus N_\gamma$ with the row $J_{\gamma\cdot}$ added to
+the source. To compare with the gas on $D\setminus\{i\}$, first
+delete at most $f_\gamma$ more sites. By induction the cost is at
+most $2\eta f_\gamma$. Now interpolate the added row on $U$. Each
+intermediate field is admissible, since it scales only the marks of
+the frozen object. The derivative of the expectation is a covariance,
+and \eqref{sumcov} on $U$ applies with
+$c_x=\sum_{y\in F_\gamma}|V(x-y)|$. Thus
+\[
+ \left|\E_D[Z\mid\gamma\in A]-\E_{D\setminus\{i\}}Z\right|
+ \le (1+2\eta+3B\eta) f_\gamma\le 2 f_\gamma .
+\]
+The first term is the object's own contribution.
+Conditional on vacancy at $i$, the law is exactly that on
+$D\setminus\{i\}$. Summing the last bound over possible occupants
+gives \eqref{eraseone}. It also gives
+$|\E_D[Z\mid\gamma\in A]-\E_D Z|\le 3 f_\gamma$.
+Expand the covariance in occupancy indicators, apply this inequality
+and sum first in $x$ using \eqref{dilute}. This proves
+\eqref{sumcov} on $D$ and closes the induction.
+
+In \eqref{sumcov} pair one site reading with a sum of all readings,
+choosing each sign to match its covariance. Thus the covariance matrix
+of the marks has absolute row sums at most $3\eta$. The same choice
+in \eqref{eraseone} bounds the sum of absolute changes of normalized
+site readings. Vacancy at $i$ has probability at least $1-\eta$,
+equal to the ratio of the two partition sums. Successive deletions give
+\begin{equation}
+ 0\le L_D-L_U\le 2\eta |D\setminus U|,\qquad U\subset D .
+ \label{logvacant}
+\end{equation}
+
+\hd{Antiperiodicity on a finite set}
+At zero source write $m_x=\E_D X_x$. We need the estimate
+\begin{equation}
+ \sum_{x\in D}|m_x|\le C_0\eta P(D).
+ \label{summean}
+\end{equation}
+Here is a direct proof when $X$ averages the normalized spin
+deviations $Y_x=(s_x-q_x)/2$ over a period square $S$ of side $n$.
+Let $a$ be an antiperiod and pair each $i\in S$ with
+$j=(i+a)\bmod n$. Put $v=j-i$. Translation by $v$ and reversal of
+all spins take the law on $D$ to the law on $D+v$ with the same
+background. Consequently
+$\E_{D+v}Y_{x+j}=-\E_D Y_{x+i}$. Comparing the two domains with
+their intersection by \eqref{eraseone} gives
+\[
+ \sum_{x\in D}|\E_D Y_{x+j}+\E_D Y_{x+i}|
+ \le 2\eta |D\mathbin{\triangle}(D+v)|
+ \le 8(n-1)\eta P(D).
+\]
+Summing over $i$ counts each term in the signed average twice.
+This proves \eqref{summean} with $C_0=4(n-1)$, also on any
+translate of the observation set with the same domain $D$.
+
+For the stencil of Section 2, its product of squared geometric
+averages is an average of translates of this cell average. Its
+remaining terms are period differences. For each difference the
+same comparison applies with a period translation and no reversal.
+Taking the fixed linear combination proves \eqref{summean} with a
+constant depending on the stencil, after normalization. The constant
+background terms vanish because the stencil annihilates $q$.
+
+\subh{Exterior fields}
+Interpolate $h$ from zero to its required value. The derivative of
+$L_D(th)$ at zero is $\sum_x s_x m_x$. The second derivative is the
+variance of $\sum_xs_xX_x$, bounded by $3\eta\sum_xs_x^2$ by
+\eqref{sumcov} and $2|s_xs_y|\le s_x^2+s_y^2$. With
+$c=(C_0B+3W)\eta$ this proves
+\begin{equation}
+ |L_D(h)-L_D|\le cP(D),\qquad
+ \E_{D,h}\sum_{\gamma\in A}h_\gamma\le 2cP(D).
+ \label{extaveraged}
+\end{equation}
+
+
+\hd{Allocating entropy}
+Take a finite comparison region $Q$ with zero source. At each site
+record the entire decorated object covering it, or the empty symbol.
+Write $\mathcal H(D)$ for the entropy of the labels in $D\subset Q$.
+Order the sites of $Q$ and assign to each site its conditional entropy
+given all earlier sites. Denote these numbers by $a_x$. For all $D$
+simultaneously,
+\[
+ \mathcal H(Q)-\mathcal H(Q\setminus D)
+ \le \sum_{x\in D}a_x\le\mathcal H(D).
+\]
+This is the chain rule with additional or fewer conditioning variables,
+as in the subset entropy inequalities of \cite{MT}. Add to $a_x$
+the expected summands of $H_0$ for objects anchored at $x$,
+fixing one anchor per body. Write $p_x$ for the resulting numbers.
+We claim that
+\begin{equation}
+ \left|L_D-\sum_{x\in D}p_x\right|\le C P(D),\qquad
+ \lambda=2\eta+8c,\qquad C=2c+18(r+\lambda).
+ \label{allocate}
+\end{equation}
+
+\subh{Two descriptions at the cut}
+Write $I$ for the objects contained in $D$, $O$ for the others and
+$C_D\subset O$ for those meeting $D$. Labels off $D$ specify exactly
+$O$. Given $O$, the remaining gas has domain
+$U=D\setminus\bigcup_{\gamma\in O}N_\gamma$ and source
+$h_\delta=\sum_{\gamma\in O}J_{\delta\gamma}$.
+Put $H_\times=\sum_{\delta\in I}h_\delta$.
+The score allocated to $D$ is exactly $H_0(I)+H_\times/2+R$,
+with $|R|\le\sum_{\gamma\in C_D}w_\gamma$.
+The conditional entropy is
+$\E[L_U(h)-H_0(I)-H_\times]$. It follows that
+\[
+ L_D-\sum_{x\in D}p_x
+ \le \E[L_D-L_U(h)+H_\times/2-R].
+\]
+For the other direction, describe the labels on $D$ by the pair
+$(I,C_D)$. For $I$ use its zero-source Boltzmann weights on $D$.
+For the list $C_D$ use weights $\prod_{\gamma\in C_D}e^{-b_\gamma}$.
+Their normalizer over all subsets of potential crossing objects has
+log at most $A_D=\sum_{\gamma\text{ crossing}}e^{-b_\gamma}$.
+The nonnegativity of relative entropy gives
+\[
+ \sum_{x\in D}p_x-L_D\le
+ A_D+\E\left[\sum_{\gamma\in C_D}b_\gamma+H_\times/2+R\right].
+\]
+In both directions the same sign of $H_\times$ appears. Condition
+on $O$ before estimating it by \eqref{extaveraged}.
+
+\subh{Charging the cut}
+Let $T$ consist of the sites of $D$ adjacent to the complement,
+including diagonal adjacency. The translation count gives
+$|T|\le18 P(D)$ by summing nine bounds of at most $2P(D)$.
+Each crossing body meets $T$. With $l=|D\setminus U|$,
+\[
+ l\le |T|+\sum_{\gamma\in C_D} f_\gamma,\qquad
+ P(U)\le P(D)+4l.
+\]
+Fences of bodies disjoint from $D$ touch it only in $T$. By \eqref{logvacant}
+and \eqref{extaveraged}, both errors are therefore at most
+\[
+ 2cP(D)+\lambda |T|+ A_D+
+ \E\sum_{\gamma\in C_D}(b_\gamma+w_\gamma+\lambda f_\gamma).
+\]
+Charge the last two terms to the sites of $T$ and use
+\eqref{codeprice}. This proves \eqref{allocate}.
+
+\hd{One pressure for all shapes}
+For singletons \eqref{logvacant} gives $|p_x|\le 2\eta+4C$ by
+\eqref{allocate}. The relative log sum $L_D$ is invariant under
+the period translations. For arbitrary $j$, choose a period vector
+$v$ within distance $2n$ of $j$ in the lattice norm. The sums of
+$p_x$ over $D+v$ and $D+j$ differ by at most
+$4n(2\eta+4C)P(D)$ by the bound on their symmetric difference.
+Thus, with $C'=C+4n(2\eta+4C)$,
+\[
+ \left|L_D-\sum_{i\in D}p_{i+j}\right|\le C' P(D)
+\]
+whenever both translates are in the comparison region.
+
+Now take any two nonempty finite sets $D,E$. Enlarge $Q$ to hold
+the finitely many translates needed in both orders. Summing over
+$j\in E$, then interchanging the two sets, gives
+\[
+ |E|\,[L_D-C'P(D)]\ \le\ \sum_{i\in D,j\in E}p_{i+j}
+    \ \le\ |D|\,[L_E+C'P(E)] .
+\]
+The supremum of the lower endpoints
+$(L_D-C'P(D))/|D|$ is therefore no larger than any upper endpoint.
+It defines a number $p$ with $\left|L_D-p\,|D|\right|\le C'P(D)$ for every
+finite set. Squares identify $p$ with the relative bulk pressure.
+Restoring the empty-arrangement weight adds the same pressure per
+site. Equation \eqref{extaveraged} adds at most $cP(D)$ for an
+exterior field. In particular the bound is uniform in the area cutoff
+as soon as \eqref{dilute} and \eqref{codeprice} are uniform.
+\hfill$\square$

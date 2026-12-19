@@ -1,0 +1,30 @@
+\sectionpage{11. Common normalization}{11 \quad Bringing every width onto one scale}
+Return to \eqref{res}, for any $p>2$. By symmetry take $0\le y=m\phi\le x=m\theta\le \pi m$. With $m=h+1/2$ and $\tau=1/(2m)$ write
+\[
+ N_p=\frac{m^{p-2}}{\kap 2^{p-3}},\quad w_p(z)=z^2(z/2)^{p-3},\quad
+ U(v)=(\cos v+\cos(\tau v))^2,\quad V(z)=(\cosh z+\cosh(\tau z))^2.
+\]
+Here and below $N_p$ depends on $h$. Set $d(v)=N_pR(v/m)$, $G_b(y)=\Delta_b(y)/y^2$ with $G_b(0)=b^2/2$. Changing variables $z=mt$ in \eqref{R}, \eqref{Hcoef} gives
+\begin{align}
+ C_z(v)&=\frac{\tau\sinh(2\tau z)}{z[\cosh(2\tau z)-\cos(2\tau v)]}
+       =\sum_{\ell\in\Z}\frac1{z^2+(v+2\pi m\ell)^2}, \label{C}\\
+ d(v)&=U(v)\int_0^\infty w_p(z)\rho(z)\frac{C_z(v)}{V(z)}\dd z,\label{d}\\
+ N_pH_n&=\frac1m\int_0^\infty w_p(z)\rho(z)
+               \frac{\sinh(u_jz)}{2zV(z)}\dd z,\qquad
+ j=2m-n,\quad u_j=j/m,\quad h<n\le2h.\label{wtri}
+\end{align}
+The identity for $C_z$ follows by the Fourier series of the periodized Cauchy kernel. In these formulas
+\[
+ \rho(z)=1+2\sum_{\ell\ge1}\big[1-(2\pi m\ell/z)^2\big]_+^{p/2-1}
+ \le 1+2\sum_{\ell\ge1}\one_{\{z\ge2\pi m\ell\}} .
+\]
+This is the factor from all transverse frequencies in \eqref{mu}. The principal part is the first term, one. In particular $0\le d(v)\le d(0)$ by $U(v)\le4$ and \eqref{C}.
+
+\subh{The target in scaled form}
+Write $M(x,y)=N_p\M(x/m,y/m)$. Define
+\[
+ T(x,y)=\sum_{n,r} N_p\Lambda_{nr}
+              \sum_{(i,j)\in\sftr_{nr}}\Delta_{i/m}(x)G_{j/m}(y).
+\]
+Then $N_p Z=d(x)+d(y)-d(0)+M(x,y)-y^2T(x,y)$. For $p\le4$ the quotient $[d(0)-d(y)]/y^2$ can diverge near zero. Bounding the two parts of that subtraction separately would lose the required sign. We instead perform the cancellation at the integrand level.
+\par

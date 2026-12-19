@@ -1,0 +1,124 @@
+\sectionpage{F. Exact local stability law}{F \quad The energy cost of a bad window}
+Fix $B=0$ and a square of $R=k+1$ sites on a side, $k\ge1$. Call the
+window bad if its spins agree with no translate or orientation of any
+optimal periodic pattern at the given exchange. Write $p_R$ for its
+probability under a stationary law. At $\Jst$ the only optimal patterns
+are the four width-one stripes. How often can a nearly optimal
+configuration fail this test?
+
+\subh{The entire curve}
+Put $\Delta=J-\Jst$. For $0\le\Delta\le1/(800k)$ define
+\[
+ d_h(J)=\frac{2(J-D_h^-)}h,\qquad h\ge1.
+\]
+These are the excess energies of the width-$h$ checkerboards above
+the width-one stripe. They decrease strictly to zero. Let $L_J$ be the
+continuous piecewise affine curve through $(0,0)$ and
+$(d_h(J),1/h)$, constant at one beyond $d_1(J)$. Then
+\begin{equation}
+ \boxed{\quad
+ \max_{\law:\ e_{J,0}(\law)-e_*(J)\le\epsilon}p_R(\law)
+ =\min\{1,kL_J(\epsilon)\},\qquad \epsilon\ge0 .
+ \quad}\label{critical}
+\end{equation}
+The maximum includes all stationary laws. Mixtures of two consecutive
+checkerboard widths attain each unsaturated segment. Indeed a width-$h$
+checkerboard fails the test exactly when the window straddles a block
+boundary, so $p_R=\min(1,k/h)$. At zero budget use an optimal stripe,
+and from $d_k(J)$ onward use the width-$k$ checkerboard.
+
+At the accumulation exchange write $\delta_h=d_h(\Jst)$. The rapid
+decrease of $\delta_h$ makes energy a poor test for local order.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & Excess per site, $\delta_n$ & $p_2$ & $p_6$ & $p_{11}$\\
+\midrule
+2 & $3.03103\times10^{-4}$ & $1/2$ & $1$ & $1$\\
+6 & $9.83606\times10^{-11}$ & $1/6$ & $5/6$ & $1$\\
+10 & $1.04411\times10^{-16}$ & $1/10$ & $1/2$ & $1$\\
+20 & $4.49439\times10^{-31}$ & $1/20$ & $1/4$ & $1/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{A diagnostic for numerical work}
+The width-ten trial is within about $10^{-16}$ per site of the minimum. Every eleven-by-eleven window disagrees with both optimal stripe orientations. Near this accumulation point a useful numerical report needs local patterns as well as energy differences.
+
+For fixed $R$, the right side of \eqref{critical} at $J=\Jst$ is asymptotic to $\pi(R-1)/\log(1/\epsilon)$ as $\epsilon\downarrow0$. In Section 3's integral for $\Jst-D_n^-$ the extra factor is $2\xi^n/(1+\xi^n)$. The support begins at $t=\pi$ and every interval immediately to its right has positive mass. Upper bounding by $2e^{-\pi n}$ and restricting below to such an interval gives $-\log\delta_n\sim\pi n$. Interpolate between consecutive widths to obtain the stated law.
+
+\hd{A diagonal test}
+Write $P$ for the sum on an elementary square as in Section 4. Define
+\[
+ C=\E P^2/4,\qquad
+ S=-\tfrac12\E[s_0(s_{(1,0)}+s_{(0,1)})].
+\]
+Changing the exchange by $u$ changes the energy per site of a fixed
+law by $2uS$. For the width-one test we claim
+\begin{equation}
+ p_R\le k S+k^2 C .\label{window}
+\end{equation}
+To prove this, charge $P^2/4$ on each of the $k^2$ elementary squares.
+On the $k$ diagonal squares also charge $-\tfrac14$ times the sum
+of the four edge products. Each combined charge is nonnegative.
+An imbalanced square anywhere costs at least one, as does a diagonal
+N\'eel square. These assertions follow by checking the four types of
+square, uniform, three against one, striped and N\'eel.
+
+Suppose all squares are balanced. Multiplication by $(-1)^{x+y}$
+gives an array with zero mixed first difference in the window. It
+has the form $a(x)+b(y)$ and takes at most two values, so one summand
+is constant. The original spins thus alternate across rows or across
+columns. In the first case a horizontal sign change repeats in
+every row. Its column of elementary squares meets the diagonal in
+a N\'eel square. The other case follows by transposition. A bad
+window therefore costs at least one. Taking expectations proves
+\eqref{window}.
+
+\subh{Tilting the exchange}
+For $h\ge k$, let $t_h=-2(D_{h+1}^--D_h^-)$ and
+$\lambda_h(J)=2(J-c_h)$. At $c_h$ the optimal widths $h,h+1$ have
+common energy $e_*(\Jst)+t_h$. Retain the cost of imbalance in
+Section 4. With $g_h$ the line gain at $c_h$ this gives
+\[
+ e_{c_h,0}-e_*(\Jst)\ge t_h+(9/160-g_h)C.
+\]
+Indeed on $t\ge1$ the heat density $2\sqrt{t/\pi}$ exceeds $11/10$,
+and Section 4 gives $b'(t)\ge5e^{-t}/4$. Hence
+$4\gamma\ge(11/10)(25/64)e^{-2}>9/160$.
+The margin needed for the square test is
+\[
+ 2h(\Jst-c_h)+g_h \le 9/160-1/400 .
+\]
+For $h=1$ use $g_1=0$ and $\Jst-c_1\le2(\Jst-D_1^-)<2/75$.
+For $h\ge2$, write $a_h=\Jst-D_h^-$. The integral in Section 3
+gives $a_{h+1}\le a_h/10$ since
+$\xi(1+\xi^h)/(1+\xi^{h+1})\le1/10$. Thus
+$h(h+1)a_h\le6a_2\le1/125$. Use $\Jst-c_h\le(h+1)a_h$ and
+$g_h\le2a_1<2/75$.
+
+In our range $k\lambda_h(J)\le9/160-g_h$. Since the stripe energy
+is constant in $J$, changing the exchange and applying \eqref{window}
+now gives
+\[
+ e_{J,0}-e_*(J)\ge t_h+\lambda_h(J)S+(9/160-g_h)C
+             \ge t_h+\lambda_h(J)p_R/k .
+\]
+At $d_h(J)$ and $d_{h+1}(J)$ there is equality. Interpolation proves
+\eqref{critical}, including the maximum on each segment.
+
+\subh{The optimal linear constant}
+A wider interval suffices if one seeks only the best linear bound.
+For $0\le\Delta\le1/(68k)$,
+\begin{equation}
+ \boxed{\quad e_{J,0}-e_*(J)\ge\frac{2\Delta}{k}\,p_R .\quad}
+ \label{sharpwindow}
+\end{equation}
+At $\Jst$ the coefficient of $C$ is at least
+$9/160-2/75>1/34$. Tilt from $\Jst$ to $J$ and use \eqref{window}
+with $2k\Delta\le1/34$. The ratio of excess energy to $p_R$ on
+checkerboards of width $h\ge k$ is $2(J-D_h^-)/k$, which tends to
+$2\Delta/k$. Thus no larger coefficient works, even at $\Delta=0$.
+Appendix G gives the identical sharp constant for finite changes.
+
+\par

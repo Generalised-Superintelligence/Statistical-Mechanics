@@ -1,0 +1,63 @@
+\sectionpage{16. Analytic bounds for quadrature}{16 \quad The regularized numerator}
+We give details for the comparison with the endpoint substitutions. Write $V(z)=\sum_{k\ge0}a_k z^{2k}$ at $t_0$ for the numerator only. It is a positive combination of $\cosh(\lambda z)$ with frequencies $0,2,2t_0,1+t_0,1-t_0$ at most two. Its coefficients increase with $t_0$ by the product expansion, giving monotonicity of $B_z$. For $B_y^*$ the derivative of the numerator with respect to $\tau$ is
+\[
+ 4\tau y^2-2y(\cos y+\cos(\tau y))\sin(\tau y)\ge0 .
+\]
+Indeed $0\le \tau y\le.7$. This proves the substitutions in Section 15.
+
+Set $d=2(1+t_1^2)t_1^2/3$. The resulting numerator is
+\[
+ F_*(z,y)=-d+\sum_{k\ge0} b_k(y) z^{2k},\qquad
+ b_k(y)=\sum_{r\ge0}(-y^2)^r a_{k+r+2}.
+\]
+Multiplying by $z^2+y^2$ gives the formula in Section 13. For $k\ge1$,
+\[
+ a_{k+2}/8\le b_k\le a_{k+2},
+\]
+since the alternating terms decrease with first ratio at most $49/(7\cdot8)$. Also $b_0=B_y^*$, decreasing in $y$. To check this last assertion apply monotonicity of
+$(\cos u-1+u^2/2)/u^4$ to each frequency. Its derivative has the sign of
+$-[u^2+u\sin u-4(1-\cos u)]$. The bracket and its first three derivatives vanish at zero, and the fourth derivative is $u\sin u\ge0$ up to $\pi$. From $\pi$ to $3.4$ its second derivative $2-2\cos u-u\sin u$ is positive. Beyond $3.4$ use $u^2-u-8>0$. Thus
+\[
+ b_0(y)-d\ge \frac{(1+\cos \beta)^2-4+2(\beta)^2}{(\beta)^4}
+              -\frac{2.08}{75}>.1>a_2/8,\qquad \beta=7/2.
+\]
+Here $a_2=(5+6t_0^2+5t_0^4)/12$. In particular $0<F_*(z,y)\le F_*(z,0)$.
+
+\subh{Derivatives}
+For a frequency $\lambda$, the contribution to $b_k$ with unit coefficient has the representation
+\[
+ \frac{\lambda^{2k+4}}{(2k+3)!}\int_0^1(1-r)^{2k+3}\cos(\lambda yr)\dd r.
+\]
+Thus $|b_k''(y)|\le2a_{k+3}$. Using $a_{j+1}/a_j\le4/[(2j+2)(2j+1)]$ whenever $a_j>0$ gives
+$|\partial_{yy}F_*|\le3F_*$ and $0\le\partial_{zz}F_*\le32F_*$. Multiply the latter by $2\partial_z F_*\ge0$ and integrate from zero to obtain $|\partial_z F_*|\le\sqrt{32}\,F_*$.
+
+\hd{Quadrature and a continuous exponent}
+On $[0,20]$ use $z$-intervals of length $\ell=1/96$. The functions below have
+$|f'|\le 8f$ and $|f''|\le C f$ with the listed constants. The derivatives here are in $z$, $x\ge3/8$, $0\le u\le1$, and each $V$ takes the endpoint specified in Section 15.
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Function $f$ & $C$ & Integral\\
+\midrule
+$1/[(z^2+x^2)V(z)]$ & 24 & $L$ before $U(x)$\\
+$1/[(z^2+x^2)(z^2+x^2+y^2)]$ & 32 & $\Dp$\\
+$\sinh(uz)/(2zV(z))$ & 6 & triangle density\\
+$F_*(z,y)/V(z)$ & 36 & $\circA$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In fact $V=(1+\cosh((1+\tau)z))(1+\cosh((1-\tau)z))$ has $0\le(\log V)'\le2$ and $0\le(\log V)''\le1.04$. For $(z^2+x^2)^{-1}$ the absolute log slope is at most $1/x$ and the second log derivative belongs to $[-2/x^2,1/(4x^2)]$. This proves the first two rows. Use $\sinh(uz)/z=\int_0^u\cosh(vz)\dd v$ for the third. In the last two rows the cross term in the second derivative is nonpositive, bounded in magnitude by $4f$ and $4\sqrt{32}f$, respectively.
+
+The chord $f_{\rm lin}$ on a cell therefore satisfies
+\[
+ |f_{\rm lin}-f|\le e_C f,\qquad e_C=C\ell^2 e^{8\ell}/8 .
+\]
+This is the ordinary interpolation error with the maximum value on the cell at most $e^{8\ell}$ times any value. The identically zero case is exact. Integrate the chord against $w_p$ by powers and divide by $1+e_C$ for a lower bound or $1-e_C$ for an upper bound.
+
+\subh{Why no intermediate power is missed}
+Take $p$-intervals of length $.1$. The chord in $p$ of $(z/2)^{p-3}$ is an upper bound. For a lower bound multiply that chord on each $z$-cell by
+\[
+ \exp\!\left(-\frac{(.1)^2}{8}\max_{\rm cell}|\log(z/2)|^2\right).
+\]
+Use zero on the first cell. Indeed for $0\le r\le1$, $\log(1-r+r e^t)-rt$ and its first derivative vanish at zero, and the second derivative is at most $1/4$. Set $t=.1\log(z/2)$. This works inside every positive integral and with the weight divided by $z^2$. The negative correction coefficient $c$ is log-linear on each $p$-cell, so its chord is an upper bound on its cost. We now only need test both endpoints together.
+\par

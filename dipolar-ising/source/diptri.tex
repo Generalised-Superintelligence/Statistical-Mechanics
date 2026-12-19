@@ -1,0 +1,61 @@
+\sectionpage{6. Interpolating at two stripe widths}{6 \quad Interpolating at two stripe widths}
+Fix $h\ge2$ and $J=s_h$. Write $e_*$ for the common energy of stripes $h,h+1$, and $f=f_{s_h}-e_*$. We seek a sum $Q$ of trigonometric polynomials whose stationary spin expectations are nonnegative, with $Z=f-Q\ge0$ pointwise. Each optimal stripe must use only frequencies where $Z=0$. We construct $Q$ by first prescribing its restriction to an axis.
+
+\subh{Interpolation with exact contact}
+The stripe of width $h$ uses only odd multiples of $\pi/h$ along its varying axis. With $T_j(\cos k)=\cos(jk)$ define
+\begin{equation}
+ \W(u)=(1+T_h(u))(1+T_{h+1}(u)).
+ \label{nodes}
+\end{equation}
+If $hk$ and $(h+1)k$ were both odd multiples of $\pi$, their difference $k$ would be an even multiple of $\pi$, a contradiction. Interior roots are double, and $-1$ is simple. Thus $\W$ has degree $2h+1$ with exactly the required contacts. Let $H(k)$ be the polynomial of degree at most $2h$ in $\cos k$ interpolating $f(k,0)$ with these multiplicities. Write $H_n$ for the cosine coefficients of the interpolated \emph{dipolar} part, so for $n\ge1$ the coefficients of $H$ are $H_n-s_h\one_{n=1}$.
+
+For $u=\cos k$, $z=\cosh t$, the geometric kernel has symbol $\sum_{n\ge1}e^{-nt}\cos(nk)=\tfrac12[\sinh(t)/(z-u)-1]$. Replace $1/(z-u)$ by $[\W(z)-\W(u)]/[(z-u)\W(z)]$ to obtain its interpolant. Because constants and exchange are reproduced exactly, the remainder is
+\begin{equation}
+ R(k)=f(k,0)-H(k)=\frac{\W(\cos k)}2
+ \int_0^\infty\frac{\sinh t}{\W(\cosh t)(\cosh t-\cos k)}\,\dd\mu_+(t)\ge0.
+ \label{R}
+\end{equation}
+At the nodes, which stay away from $k=0$ for fixed $h$, the interpolation data including derivatives are integrable at $t=0$ and decay exponentially at infinity. The integrand at $k=0$ is at most of order $1/t$ near zero against $2t\,\dd t$. This justifies integration and gives strict positivity away from the nodes.
+
+\subh{Explicit coefficients}
+Set $m=h+1/2$, $p_0=2m$, and define for integer $\ell\ge0$
+\[
+ B_\ell=\frac12\int_0^\infty\frac{\sinh(\ell t)}{(\cosh(mt)+\cosh(t/2))^2}\dd\mu_+(t),
+ \qquad 0\le\ell<p_0 .
+\]
+The denominator is $\W(\cosh t)$. For each $1\le n\le2h$ the formula is
+\begin{equation}
+ H_n=B_{p_0-n}+2B_{(h+1-n)_+}+2B_{(h-n)_+}>0 . \label{Hcoef}
+\end{equation}
+
+\sectionpage{7. Three-spin inequalities}{7 \quad A lift using only three spins}
+For \eqref{Hcoef} use $\W=1+T_1/2+T_h+T_{h+1}+T_{2h+1}/2$. The coefficient of $T_n(u)$, $1\le n<j$, in $[T_j(z)-T_j(u)]/(z-u)$ equals $2\sinh((j-n)t)/\sinh t$ by the Chebyshev recurrence. This proves the formula, including $n=1$.
+
+\subh{The two local inequalities}
+Write $C_{a,b}=\cos(a\theta)\cos(b\phi)$. For $n=h+1,\ldots,2h$ let
+\[
+ b_n=h-\lfloor(2h-n)/4\rfloor,\qquad a_n=n-b_n,\qquad
+ 1\le a_n\le b_n\le h .
+\]
+Set $a=a_n,b=b_n$. The polynomial $1+C_{a,n}+C_{b,b}+C_{n,a}$ has nonnegative spin expectation. Indeed apply $1+s_0s_u+s_0s_v+s_us_v\ge0$ to $u=(a,n)$, $v=(n,a)$, and average with their reflection across the first axis. Likewise
+$L_j(k)=1-\cos k-\cos((j-1)k)+\cos(jk)$ has nonnegative expectation on either axis by $(1-s_0s_1)(1-s_1s_j)\ge0$ on that line.
+\begin{center}
+\begin{tikzpicture}[scale=.365]
+\foreach \x in {0,...,9}\foreach \y in {0,...,9}{\fill[mist] (\x,\y) circle (1.7pt);}
+\draw[very thick,sea] (0,0)--(3,9)--(9,3)--cycle;
+\foreach \x/\y in {0/0,3/9,9/3}{\fill[ink] (\x,\y) circle (4.2pt);}
+\node[anchor=east] at (-.1,0) {\small $0$};
+\node[anchor=south] at (3,9) {\small $(a,n)$};
+\node[anchor=west] at (9,3) {\small $(n,a)$};
+\node[anchor=west,align=left,text width=8.3cm,font=\small\sffamily,text=grayblue] at (14,4.7) {Example for $h=6$, $n=9$. Each axis sees the three distances $3,6,9$. In a stripe of width $6$ or $7$, these three sites can never have identical spins. The inequality is therefore exact in both phases.};
+\end{tikzpicture}
+\end{center}
+Give the triangle weight $H_n$ and give the two axial terms at $j$ weight
+\begin{equation}
+ v_j=\sum_{\ell=j}^h H_\ell-
+ \sum_{n=h+1}^{2h}H_n(\one_{a_n\ge j}+\one_{b_n\ge j}),\quad 2\le j\le h. \label{vj}
+\end{equation}
+These weights are nonnegative by Section 13. Let $Q$ be the resulting sum of weighted polynomials. We have $Q(k,0)=H(k)$ and the same identity on the other axis. Indeed coefficients $j>h$ match directly. The difference $v_j-v_{j+1}$, taking $v_{h+1}=0$, supplies the remaining coefficients for $2\le j\le h$.
+
+For either width $w=h,h+1$, $d_w(a)+d_w(b)+d_w(n)=2w$ and $d_w(1)+d_w(j-1)=d_w(j)$. Thus the stripe expectation of the projected $Q$ is zero. The same holds for $H$ by interpolation. Their difference is affine in $\cos k$, with zero mean at two distinct moments $1-2/w$. It vanishes identically.
+\par

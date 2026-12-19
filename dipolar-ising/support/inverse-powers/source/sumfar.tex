@@ -1,0 +1,47 @@
+\sectionpage{18C. A uniform high-frequency estimate}{18C \quad High frequencies via monotone weights}
+For $x\ge11$ replace the mixed part in \eqref{lowbracket} by its value at $(11,y)$. Use the modified monotone mixed term of Section 18E for the estimate with a reserve. Keep $T_0$ at its \emph{actual} frequency. For $11\le x\le160$ we check this expression directly. Beyond 160 the following estimate works at all widths. Necessarily $h\ge32$ since $x\le\pi m$.
+
+\subh{A majorant compatible with the coupling}
+For $0\le y\le5$ set
+\[
+ \psi_y(v)=\min\left(\frac{2}{y^2},\frac{v}{2+y^2 v/6}\right),\qquad \psi_0(v)=v/2.
+\]
+Then $G_b(y)\le\psi_y(b^2)$. For $s^2\le6$ multiply the bound $1-\cos s\le s^2/2-s^4/24+s^6/720$ by $2+s^2/6$ to get at most $s^2$. Above six the second rational bound already allows two. The majorant is concave and nondecreasing in $v$, and nonincreasing in $y$.
+
+Fix an upper coupling at one endpoint. Write $(a_j',b_j',n_j')=(a_n,b_n,n)$ for $n=2m-j$. For one of the three pairs write $L_j$ for its first length and $R_k$ for its second, in lattice units. Define
+\[
+ w_j=\sum_k B_{jk}\,\psi_y((R_k/m)^2).
+\]
+Then $w_j$ is nondecreasing. The row mass increases with $j$. For the continuous upper plan the first bin has mass at most $(.75/m)K^+(1.5/m)$ by convexity and $K^+(0)=0$, hence no more than the second. All later bins have equal length. The conditional average also increases because larger first indices pair with smaller second indices, which have larger lengths.
+
+\subh{Summing the oscillation}
+The cost of this pair is at most $\sum_j w_j[1-\cos(L_j x/m)]$. The modulus of the sum of $e^{i n x/m}$ over any consecutive integer interval is bounded by $1/\sin(x/(2m))\le\pi m/x$.
+
+For $L_j=a'_j$, on any suffix of $N$ indices each step of $j$ reduces the length by one except when $g_h$ increases. After retaining one copy of every distinct length, at most $.3N+1$ extra copies remain, by the floor formula. For $L_j=b'_j$, all complete runs of a length have three or four copies. The retained multiplicities up to three give at most three consecutive intervals, one for each level. The extra copy in a full run of four occurs once per ten indices, so there are at most $.1N+1$ extras. End runs may be truncated, which only reduces this count. Finally $n'_j$ is consecutive.
+
+\hd{Charging the extra copies}
+Write $w_0=0$ and decompose the weights into suffix indicators with coefficients $w_j-w_{j-1}\ge0$. By the preceding counts and $1\le\pi m/x$, the three costs are bounded by
+\[
+ \begin{array}{c|c|c}
+ L_j & R_k & \text{cost bound for the indicated pair}\\
+ \hline
+ a'_j& n'_k& 1.3\sum w_j+(2\pi m/x)w_h\\
+ b'_j& b'_k& 1.1\sum w_j+(4\pi m/x)w_h\\
+ n'_j& a'_k& \phantom{1.1}\sum w_j+(\pi m/x)w_h
+ \end{array}
+\]
+where the weights refer to their own row. No ordering of the original trigonometric factors is required.
+
+\subh{Mass and second moments}
+At every endpoint the upper mass is at most $s=.194$. The largest bin has mass at most $.51/m$, by direct check below width $256$ and by $K^+(1)<.51$ thereafter. The three upper bounds for $\sum v_j(L_j/m)^2$ are $.060,.126,.340$ in increasing length order. Above the width cutoff, use the panel masses and upper length radii of Section 18B. These comparisons are checked by integer arithmetic.
+
+By Jensen's inequality, adding any missing mass at zero, the high-frequency cost of the upper plan is bounded by
+\begin{align*}
+ &s\,[1.3\psi_y(.340/s)+1.1\psi_y(.126/s)+\psi_y(.060/s)]\\
+ &\hspace{20mm}+\frac{.51\pi}{160}\,[2\psi_y(4)+5\psi_y(1)] .
+\end{align*}
+Add the same restoration fee as before. On a $y$-cell use this expression at its left endpoint. This gives one bound for the entire remaining frequency interval at every width.
+
+\subh{Why the construction works together}
+Using the bound $\Delta\le2$ alone loses too much in this range of powers. The triangle assignment solves two problems simultaneously. It preserves the two projected identities, and its upper distributions put the large second lengths in a monotone order. The latter permits a geometric-sum bound independent of the number of lengths. The interpolation in $p$ occurs only \emph{after} applying this estimate separately to each upper plan, so the restored plan need not have the same order.
+\par

@@ -1,0 +1,1573 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,tikz}
+\usepackage[left=25mm,right=25mm,top=22mm,bottom=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The area term for lattice Fermi entropy},
+  pdfauthor={Kishan Kumar and Yashraj Shukla}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TC}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ds}{\mathrm dS}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Kdim}{(2\pi)^{1-d}}
+\newcommand{\Ufun}{\mathcal U}
+\newcommand{\MR}{\mathcal M}
+\newcommand{\MA}{\mathcal A}
+\newcommand{\Trm}{\operatorname{tr}}
+\pagestyle{plain}
+\hypersetup{hidelinks}
+\raggedbottom
+\linespread{1.035}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt plus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\footskip}{12mm}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+\allowdisplaybreaks[2]
+\title{The area term for lattice Fermi entropy}
+\author{Kishan Kumar and Yashraj Shukla}
+\date{}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\fontsize{17}{21}\selectfont\bfseries\@title\par}
+    \vskip 1em
+    {\fontsize{13}{16}\selectfont\bfseries Generalised Superintelligence\par}
+    \vskip .35em
+    {\large\@author\par}
+  \end{center}
+  \vskip .4em}
+\makeatother
+\begin{document}
+\newcommand{\mathscr}[1]{\mathfrak{#1}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{K_d}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\B}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\HS}{\mathrm{HS}}
+
+\maketitle
+
+\begin{abstract}
+We study the area term for a translation-invariant free Fermi gas on
+$\ZZ^d$ with a regular Fermi surface. An explicit formula for the boundary
+contribution holds with a power error averaged over lattice shifts and
+uniformly over shifts for convex cuts and bounded Lipschitz polyhedra
+with finitely many faces. The formula
+covers the thermal crossover. For a fixed sequence of lattice samples at
+temperatures tending to zero, we characterize when the geometric
+formula holds. The number of sites lost under each displacement with
+nonzero Fermi-projector coefficient, divided by the area scale, must
+converge to the corresponding projected area. The criterion applies
+to particle-number variance and every finite positive R\'enyi order,
+including the von Neumann entropy. If the boundary normal is parallel
+to an integer vector on sets of positive area in just $m$ unoriented
+directions, at most $m(d-1)$ displacement tests suffice. In $d\ge2$,
+agreement at zero temperature for one entropy order and any one
+ellipsoid inside a period cell is equivalent to agreement for all
+regular dispersions along the same samples. We also construct one
+smooth connected planar cut with two different subsequential area
+coefficients for every nonempty $C^2$ Fermi sea whose closure lies
+strictly inside a period cell. The same two sequences of integer
+sizes work at zero shift for all these seas and every order.
+\end{abstract}
+
+\section*{Introduction}
+
+The entropy of a large cut in a free Fermi gas has a leading term of
+order $L^{d-1}\log L$ at zero temperature. Gioev \cite{gioev} formulates
+the lattice problem. Gioev and Klich \cite{gk} relate the boundary
+logarithm to particle-number fluctuations, and Leschke, Sobolev and
+Spitzer \cite{lss} prove the leading continuum R\'enyi law. Here we
+ask whether a large lattice sample has a geometric term at the next
+order, $L^{d-1}$, and how that term changes with temperature.
+
+There are two effects at this order. The geometric coefficient
+depends on the volumes lost when translating the spatial cut and the
+occupied momentum region. Momentum translations take place on the
+torus, so the coefficient includes translations across a period.
+Sampling the spatial cut introduces a separate contribution. At a
+tangent plane containing lattice displacements, different subsets of
+sites can fall inside the cut. This changes the entropy at order
+$L^{d-1}$ even when both samples have the same macroscopic boundary.
+Figure~\ref{fig:boundary-row} illustrates the effect for a straight
+boundary.
+
+Theorem~\ref{thm:main} gives an explicit geometric formula, including
+the crossover in $LT$ after subtraction of the bulk contribution.
+For a given sampling sequence, Theorem~\ref{thm:criterion} reduces
+the vanishing of the extra term to convergence of directional pair
+counts. It uses counting determinants \cite{kl} to prove strict
+positivity at every fixed positive finite R\'enyi order when the test
+fails. The pair counts determine whether the correction vanishes.
+Theorem~\ref{thm:bad} realizes a nonconvergent sequence using a single
+bounded, connected, open $C^\infty$ domain on the unshifted lattice.
+
+Section~\ref{sec:tests} reduces the displacement test using the
+integer periods of a partly occupied boundary layer. One comparison
+of the number variance for a cubical sea with its shift mean tests
+agreement for all regular dispersions. In dimension two or higher
+one can dispense with the shift mean and use the entropy of any
+ellipsoid inside one cell. Its Fourier coefficients can vanish, but
+on every lattice line through the origin the nonzero coefficients
+generate the full line. If the test fails, a band with just one pair
+of opposite hopping vectors witnesses failure at every entropy order.
+
+Theorem~\ref{thm:common} uses binary rows along a smooth boundary to
+force excess crossings at every horizontal spacing. The two area
+terms differ by at least one fifth of the variance of the occupied
+fraction of a vertical section of the Fermi sea.
+
+For variance alone, Appendix~\ref{ap:pair} treats convex Fermi seas
+with corners and Appendix~\ref{ap:contact} allows the energy to vanish
+to higher odd order on the surface. In the latter case the crossover
+depends on a one-dimensional probability law.
+Appendix~\ref{ap:four} shows that a four-interval cancellation singles
+out the logistic law for the entropy of order two.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=0.62,font=\small\sffamily]
+\foreach \offset in {0,12} {
+  \begin{scope}[shift={(\offset,0)}]
+  \fill[black!8] (-.5,-.55) rectangle (8.5,2);
+  \draw[thick] (-.5,2)--(8.5,2);
+  \foreach \x in {0,...,8}{
+    \foreach \y in {0,1}{\fill[black] (\x,\y) circle (0.115);}
+    \foreach \y in {2,3}{\draw[black!60,fill=white] (\x,\y) circle (0.115);}
+  }
+  \end{scope}
+}
+\foreach \x in {12,14,...,20}{\fill[black] (\x,2) circle (0.115);}
+\node at (4,-1.15) {Empty boundary row};
+\node at (16,-1.15) {Alternating boundary row};
+\end{tikzpicture}
+\caption{Two lattice samples with the same macroscopic tangent line.
+For a disk Fermi sea of radius $1.9$, the alternating row contributes
+about $0.09809009$ nats per unit length to the von Neumann entropy
+relative to the mean of a full and an empty row.
+Section~\ref{sec:example} gives the integral and a spectral check.}
+\label{fig:boundary-row}
+\end{figure}
+
+The proof first localizes the lattice trace and embeds the local
+operators into cell-constant functions. Comparing finite shifts then
+isolates the contribution of tangent layers. A Schur complement reduces
+the resulting counting determinant to an operator on the lattice sites
+in the tangent plane. The local trace estimates and the one-dimensional
+thermal calculation are inputs from \cite[Sections 2--4 and 6]{heat}.
+
+\section{The results}\label{sec:results}
+
+Use angular coordinates on $\TT^d=\RR^d/(2\pi\ZZ)^d$, $d\ge1$.
+Let $e$ be real and smooth on the torus, with nonempty regular level
+$\Sigma=\{e=\mu\}$. Write
+\[
+ \Gamma=\{e<\mu\},\quad F(s)=(1+\exp s)^{-1},\quad
+ a_T=F((e-\mu)/T),\quad a_0=\1_\Gamma.
+\]
+At $p\in\Sigma$ set $v_p=|\nabla e(p)|$ and $\nu_p=\nabla e(p)/v_p$.
+The lattice Fourier multiplier $P_T$ has matrix entries
+$\widehat a_T(i-j)$ with
+$\widehat a(h)=(2\pi)^{-d}\int_{\TT^d}a(k)e^{ik\cdot h}\dd k$.
+The tests are $f_{\rm v}(x)=x(1-x)$ and
+\[
+ h_\alpha(x)=\frac{\log(x^\alpha+(1-x)^\alpha)}{1-\alpha},\qquad
+ 0<\alpha<\infty ,
+\]
+with $h_1$ given by the continuous limit. Logarithms are natural.
+For finite $\Lambda\subset\ZZ^d$ write $C_\Lambda$ for the compression
+of $P_T$ to $\Lambda$ and $P_T^{[\Lambda]}$ for the operator obtained
+by deleting both blocks between $\Lambda$ and its complement. Put
+\begin{align}
+ S_f(\Lambda,T)&=\TC f(C_\Lambda),\qquad
+ m_f(T)=(2\pi)^{-d}\int_{\TT^d} f(a_T)\,\dd k,\nonumber\\
+ \A_f(\Lambda,T)&=S_f(\Lambda,T)-\#\Lambda\,m_f(T),\qquad
+ \HH_f(\Lambda,T)=\tfrac12\TC(f(P_T^{[\Lambda]})-f(P_T)).
+ \label{def:Q}
+\end{align}
+The latter trace exists by Section \ref{sec:local}. For $h_1$ it is
+half the mutual information across the cut. Write $Q_f$ for either
+$\A_f$ or $\HH_f$. At $T=0$ both reduce to $S_f$ by the complementary
+compressions of a projection and symmetry of $f$.
+
+Let $D$ be bounded and open with compact one-sided $C^2$ boundary, or
+the interior of a bounded Lipschitz polyhedron with finitely many flat
+faces. Take $L\ge2$ and
+\[
+ \Lambda=\Lambda_{L,\theta}=\{m\in\ZZ^d:m+\theta\in LD\},\qquad
+ \theta\in[0,1)^d.
+\]
+We use the strict open-set convention throughout. Expectation in
+$\theta$ denotes the uniform distribution on this cube. All constants
+may depend on the fixed geometry and the fixed test. The measure
+$\ds$ denotes surface area, including counting measure in dimension one.
+
+\subsection{The geometric terms}
+For $E=D$ or $\Gamma$ let $n$ stand for the corresponding outward normal.
+For unit $u$, write
+\begin{align*}
+ D_E(t,u)&=|E|-|E\cap(E-tu)|,\qquad
+ V_E(u)=\tfrac12\int_{\partial E}|n\cdot u|\,\ds,\\
+ T_E(u)&=\int_0^\infty[D_E(t,u)-tV_E(u)\1_{\{t<1\}}]\frac{\dd t}{t^2}.
+\end{align*}
+For $\Gamma$ all translations are taken modulo $2\pi\ZZ^d$. Volumes
+use unnormalized Lebesgue measure. For $t>0$,
+$D_E(t,u)\le\min(|E|,tV_E(u))$ by slicing or bounded variation, and
+$D_E(t,u)=tV_E(u)+O(t^2)$ uniformly near zero. The last estimate follows
+in normal coordinates by Taylor expansion of the signed distance,
+or on flat faces by discarding a tube of radius $O(t)$ about their edges.
+
+Set $\K=(2\pi)^{1-d}$ and define
+\begin{align}
+ U_f(a,b)&=\int_0^1
+  \frac{f((1-t)a+tb)-(1-t)f(a)-tf(b)}{t(1-t)}\,\dd t,\qquad
+ b_f=\pi^{-2}U_f(0,1),\label{def:U}\\
+ B_f(T,n)&=\frac{\K}{8\pi^2}\int_{\TT^d}\dd k
+      \int_{\RR}U_f(a_T(k),a_T(k+tn))\,\frac{\dd t}{t^2},\quad T>0 .
+ \label{def:B}
+\end{align}
+Here $b_{h_\alpha}=(1+\alpha^{-1})/6$ and $b_{f_{\rm v}}=\pi^{-2}$.
+With $\Phi_f(x)=\int_\RR U_f(F(s),F(s+x))\dd s$ write
+\[
+ c_f=b_f(1+\log(2\pi))+
+ \frac1{\pi^2}\int_0^\infty [\Phi_f(x)-\pi^2b_f x\1_{\{x>1\}}]\frac{\dd x}{x^2}.
+\]
+In particular $c_{h_1}=0.495017908135\ldots$ as evaluated in \cite{heat}.
+Set $\kk_\lambda(t)=\lambda^2/\sinh^2(\lambda t)$,
+$\kk_0(t)=t^{-2}$, $\lambda_p=\pi LT/v_p$ and
+$\Psi_D(u,\lambda)=\int_0^\infty D_D(t,u)(t^{-2}-\kk_\lambda(t))\dd t$.
+Writing $a=|n_x\cdot\nu_p|$ and using $0\log 0=0$, define
+\begin{align}
+ \B_f(L,T)&=\int_{\partial D} B_f(T,n_x)\,\ds_x
+  +\frac{\K b_f}2\int_\Sigma\ds_p\int_0^\infty
+      [D_D(t,\nu_p)-tV_D(\nu_p)]\kk_{\lambda_p}(t)\,\dd t,\quad T>0,
+ \label{eq:warm}\\
+ \cL_f(L,T)&=\frac{\K b_f}2\left\{\int_{\partial D}T_\Gamma(n_x)\,\ds_x+
+    \int_\Sigma [T_D(\nu_p)-\Psi_D(\nu_p,\lambda_p)]\,\ds_p\right\}\nonumber\\
+ &\quad+\frac{\K}4\int_{\partial D}\int_\Sigma
+       a[b_f\log L+c_f-2b_f+b_f\log a]\,\ds_p\,\ds_x .
+ \label{eq:cold}
+\end{align}
+For instance at $T=0$ with one spatial interval of length one and
+one occupied arc of length $m<2\pi$, $T_\Gamma(1)=1+\log(2\sin(m/2))$
+and the expression reduces to $b_f\log(2L\sin(m/2))+c_f$.
+
+\begin{theorem}[Average and uniform sampling]\label{thm:main}
+Let $e$, $\Sigma$ and $D$ satisfy the hypotheses above. For each fixed
+test $f$, each choice $Q_f\in\{\A_f,\HH_f\}$ and every finite
+$T_0>0$, there are $C,\epsilon>0$ such that for all $L\ge2$,
+\begin{align}
+ \E_\theta|L^{1-d}Q_f(\Lambda,T)-\B_f(L,T)|&\le C L^{-\epsilon},
+                   &&0<T\le T_0,\label{eq:avg}\\
+ \E_\theta|L^{1-d}Q_f(\Lambda,T)-\cL_f(L,T)|&\le C(L^{-\epsilon}+T^\epsilon),
+                   &&0\le T\le T_0 .\label{eq:avgcold}
+\end{align}
+If every line cuts $D$ in at most a fixed number of intervals, both
+bounds hold with the supremum in place of expectation. This includes
+convex bodies in the stated class and all the stated polyhedra. For
+arbitrary $D$ in our class and every shift, both left sides without
+expectation are bounded by a constant, uniformly in their respective
+parameter ranges.
+\end{theorem}
+
+In particular the coefficient of $L^{d-1}\log L$ at zero temperature is
+the same for all shifts. At bounded $LT$ the entire change of the
+unnormalized local entropy divided by $L^{d-1}$ is also independent of
+the shift to within a power error. An explicit formula appears in
+Section \ref{sec:local}.
+
+\subsection{The exact criterion for a given sequence}
+
+For $h\in\ZZ^d$ define
+\begin{equation}
+ e_L(h)=L^{1-d}\#\{m\in\Lambda:m+h\notin\Lambda\}
+           -\tfrac12\int_{\partial D}|h\cdot n_x|\,\ds_x,\qquad
+ p_h=\widehat{\1_\Gamma}(h).
+ \label{eq:discrepancy}
+\end{equation}
+The statistic uses only one pair of sites at a time.
+
+\begin{theorem}[The extra area cost]\label{thm:criterion}
+Under the same hypotheses on $e$, $\Sigma$ and $D$, take any sequence
+$L\to\infty$, arbitrary shifts $\theta=\theta_L$ and temperatures
+$T=T_L\ge0$ tending to zero. For either choice of $Q_f$ put
+$R_f=L^{1-d}Q_f(\Lambda,T)-\cL_f(L,T)$.
+For each of the stated tests the following conditions are equivalent:
+\begin{enumerate}
+ \item $R_f\to0$.
+ \item $e_L(h)\to0$ for every $h$ with $p_h\ne0$.
+\end{enumerate}
+In fact, along any subsequence on which all $e_L(h)$ and $R_f$ converge,
+their limits $e(h)$ and $R_f^*$ satisfy
+\begin{equation}
+ e(h)\ge0,\qquad R_f^*\ge c(f)\sum_{h\in\ZZ^d}|p_h|^2 e(h)
+ \quad\text{for some }c(f)>0.
+ \label{eq:extra}
+\end{equation}
+For variance the right side with $c(f)=1$ is the exact limit.
+The full correction is specified by the conditional increments in
+\eqref{eq:layer}. If for every nonzero $h$ with $p_h\ne0$ the set
+$\{x\in\partial D:n_x\cdot h=0\}$ has surface measure zero, the
+geometric formula holds for all shifts with an $o(1)$ error as $L\to\infty$
+and $T\to0$. In particular this holds for almost every rotation of a
+fixed $C^2$ cut.
+\end{theorem}
+
+\begin{theorem}[Failure of convergence]\label{thm:bad}
+For a round disk $\Gamma$ of radius one in $\TT^2$ there is a bounded
+connected open $C^\infty$ domain $D$ such that
+$S_f(LD\cap\ZZ^2,0)/L$ minus its predicted logarithmic term fails to have
+a limit through integer $L$. One domain and two subsequences work
+simultaneously for all the stated tests.
+\end{theorem}
+
+\section{Localization on the lattice}\label{sec:local}
+
+We give the details of the transfer to lattice sites. The auxiliary
+continuum argument used below consists of the one-dimensional resolvent
+computation and regularity estimates in Sections 2--4 of \cite{heat}.
+No asymptotic formula for lattice entropy is assumed.
+
+\subsection{Trace estimates}
+For $0<q\le1$ put $\|K\|_q^q=\sum_j s_j(K)^q$. Use the subadditivity of
+this power sum. All constants in this section are uniform for
+$0\le T\le T_0$. A lattice cube $B$ of side $s\ge1$ satisfies
+\begin{equation}
+       \|\1_B P_T\1_{(3B)^c}\|_q^q\le C_q s^{d-1}.
+       \label{eq:cube}
+\end{equation}
+Indeed take a Schwartz convolution kernel on $\RR^d$ with integral one
+and Fourier transform supported in a ball of radius $1/2$ and equal to
+one near zero. Periodize the rescaling to width $1/s$ and smooth $a_T$
+by convolution. The result has hopping range $\le s/2$ and contributes
+zero between the two masks. The remainder is bounded, for every $N$, by
+$C_N(1+s\dist(k,\Sigma))^{-N}$. To see this, away from the surface use
+$|\partial^j a_T|\le C_j\dist(k,\Sigma)^{-j}$ on the half-distance ball,
+Taylor expansion with the vanishing moments of the kernel, and rapid
+decay outside the ball. At $T=0$ use constancy on the ball.
+
+On a frequency cube of side at most $1/s$, the Fourier map restricted
+to $B$ costs a bounded $q$-power sum. After centering, expand the
+exponential into rank-one terms. Each term has both volume factors
+$s^{d/2},s^{-d/2}$ and a summable factorial denominator with fixed
+exponential numerator. Multiplication by the remainder costs its
+supremum on the frequency cube to power $q$. The number of cubes within
+distance $R/s$ of $\Sigma$ is at most $C s^{d-1}(1+R)^d$ by the tubular
+estimate and compactness. Summing the dyadic bounds proves \eqref{eq:cube}.
+
+If $U$ lies in a ball of radius $Cr$ and the $s$-neighborhood of its
+spatial boundary contains $O(r^{d-1}s)$ sites for $1\le s\le C'r$,
+then
+\[
+             \|\1_U P_T\1_{U^c}\|_q^q\le C_q r^{d-1}\log(2+r).
+\]
+Here one can use the boundary of the union of unit cells of $U$.
+Partition $U$ into maximal dyadic cubes with their triples in $U$,
+filling leftover sites singly. Failure of the parent condition gives
+$O((r/s)^{d-1})$ cubes at level $s$. Sum \eqref{eq:cube}, using the
+rank bound at side one. The neighborhood hypothesis holds for boxes and
+their crops by $LD$ at $r\le C_D L$, by local surface area bounds.
+
+We recall precisely the trace estimates used from \cite{heat}, Section 2.
+For contractions $0\le A,B\le I$ with $A-B$ in all the indicated ideals,
+the trace of $g(A)-g(B)$ acts on $g'$ by a measure with absolute mass at
+most $C_q\|A-B\|_q^q |I'|^{1-q}$ on any interval $I'\subset[0,1]$.
+This applies to the tests here and to the logarithms
+$\ell_z(t)=\log(1+zt)$, $z>-1$. The proof splits the perturbation at
+singular value $|I'|$ and uses rank and trace norm, followed by the
+endpoint resolvent integrals. In particular the traces in
+\eqref{def:Q} exist and $|Q_f(U,T)|\le C r^{d-1}\log(2+r)$ for the crops.
+For the one-sided trace use the diagonal block of the trace-class
+difference, with the trace norm estimate of that section.
+
+We also use the following quantitative implication from the same section.
+If a functional of $g'$ satisfies the above interval bound with
+$\|A-B\|_q^q$ replaced by $O_q(\log(2+r))$ for all $0<q<1$, then a bound
+$O(r^{-\kappa}D_z^M)$ on $\ell_z$ or $f_z(t)=t/(1+zt)$ implies
+$O(r^{-\delta})$ on every fixed test here, for some $\delta>0$. Here
+$D_z=1+|z|+(1+z)^{-1}$. The reduction uses analytic interpolation near
+$z=0$ and splits each endpoint resolvent integral at a small inverse
+power of $r$. Subtracting a bounded multiple of $U_g(0,1)$ preserves the
+interval bound by its derivative density $\log((1-t)/t)$.
+
+A change of one site changes $Q_f$ by at most a constant even for
+arbitrary masks. For $S_f$ this follows from interlacing and the finite
+total variation of $f$, and for $\HH_f$ from the uniform rank bound for
+the change of $P_T^{[U]}$. We will also use the same bound when adding
+a site to a compression in an arbitrary order.
+
+\subsection{The exact embedding and the thermal response}
+For a finite set $U$ at scale $r$ let $E$ be the union of its cells
+$(m+\theta+[-1/2,1/2)^d)/r$. Embed $\ell^2(\ZZ^d)$ isometrically as the
+cell-constant functions by multiplying the value in each cell by $r^{d/2}$.
+For any periodic bounded symbol $a$, the continuum multiplier
+$a(k-i\nabla/r)$ on this subspace is exactly the lattice multiplier with
+symbol $a(k+\cdot)$. Indeed this holds for each exponential by translation
+through whole cells, then by Fej\'er approximation and bounded strong
+convergence on both spaces. Cell masks commute with the embedding.
+The corresponding claim for inverses follows by reduction of the
+subspace. Only the demodulated constant vector is needed here.
+
+For $a_{T,w}=F((e-\mu)/T-w)$, $a_{0,w}=a_0$, write $S_g(U,T,w)$ for
+the shifted trace. Put $\tau=rT$, $q_p=w\tau/v_p$ and define
+\[
+ {\cal J}_{\lambda,u}(E)=
+ \int_{u^\perp}\dd y\int_{E_{u,y}\times E_{u,y}}
+      [(s-t)^{-2}-\kk_\lambda(s-t)]\dd s\,\dd t,\qquad
+ E_{u,y}=\{s:y+su\in E\}.
+\]
+Assume $E$ lies in a fixed ball with bounded perimeter, as holds for
+our crops since each unit boundary face is within bounded physical
+distance of the continuous boundary. For some $\eta,\kappa>0$,
+$\tau\le r^\eta$ and $|w|\le\log r$ we have
+\begin{align}
+ &r^{1-d}\big[S_{f_z}(U,T,w)-S_{f_z}(U,0)\big]\nonumber\\
+ &\quad=\K\int_\Sigma\left[
+   \frac{q_p|E|}{2\pi(1+z)}
+   +\frac{U_{f_z}(0,1)}{4\pi^2}
+       {\cal J}_{\pi\tau/v_p,\nu_p}(E)\right]\ds_p+O(D_z^M r^{-\kappa}).
+ \label{eq:response}
+\end{align}
+For the proof let $R_{T,k}$ be defined by $R_{T,k}=(I+zC_{T,k})^{-1}$, where
+$C_{T,k}$ compresses $a_{T,w}(k-i\nabla/r)$ to $E$. The exact expression
+for the left side, by the rank-one Fourier integral for the difference
+of the two multipliers and the resolvent identity, is
+\[
+ \frac r{(2\pi)^d}\int_{\TT^d}[a_{T,w}(k)-a_0(k)]
+    \langle R_{0,k}\1_E,R_{T,k}\1_E\rangle\,\dd k .
+\]
+The factor $r$ includes $r^d$ from the two restricted constant vectors.
+The integration is over one torus, even though the embedded resolvents
+now act on the full continuum.
+
+Here are the error estimates needed to apply the flat calculation of
+\cite{heat}, Section 3. Put $\xi_0=1/(2(d+1))$, $\sigma=1/8$ and
+$0<\rho<\sigma\xi_0/3$. Retain only $k=p+t\nu_p/r$, $|t|\le r^\rho$
+with $\eta<\rho/3$, at superpolynomially small cost. The Jacobian
+is $r^{-1}(1+O(|t|/r))$. On $|\xi|\le r^{\xi_0}$ the scaled energy is
+$v_p(t+\xi\cdot\nu_p)+O(r^{2\xi_0-1})$. By monotonicity the squared
+difference of each multiplier from its flat version integrates there
+to $O(r^{(d+1)\xi_0-1})$ even at $T=0$, by shifting along $\nu_p$.
+The scalar prefactor has integrated replacement error $O(r^{2\rho-1})$
+in $t$. All these operations are local on the torus.
+
+The flat inverse applied to $\1_E$ has $H^\sigma$ norm bounded by
+$C D_z^M(1+\tau)^M$ independently of the number of intervals on individual
+lines. This is the regularity bound in \cite{heat}, Section 3.2, proved
+by the line Hilbert transform and translation differences of indicators.
+Its Fourier supremum is bounded by its support and $L^2$ norm. Applying
+the inverse difference identity to this vector, and using the Sobolev
+bound outside the low-frequency ball, costs at most
+$C D_z^{M'}(1+\tau)^{M'}(r^{-1/4}+r^{-\sigma\xi_0})$ per vector.
+This controls all repeated frequency zones simultaneously. Choose
+$M'\eta<\sigma\xi_0/3$ to retain a power after the $t$ integration.
+The remaining line integral is exactly the flat thermal change of
+\cite{heat}, Section 3.1, multiplied by $2\pi$. That computation
+conjugates the compressed negative-frequency projection by its
+Cauchy integral phase, then changes coordinates by $s\mapsto e^{2\lambda s}$.
+It gives the two terms in \eqref{eq:response}. Integrating from $0$ to
+$z$ gives the corresponding formula for $\ell_z$, replacing $1/(1+z)$
+by $\log(1+z)$ and $U_{f_z}$ by $U_{\ell_z}$.
+
+For $U=\Lambda$, $r=L$, $w=0$ and $LT$ bounded one may pass directly
+to entropy. Indeed the difference of the two compressed multipliers
+has $q$-power sum $O_q(L^{d-1})$ by the frequency-cube argument for
+\eqref{eq:cube}, using the exponential layer bound for $a_T-a_0$.
+Apply the trace reduction above. Also $|E\triangle D|=O(1/L)$ and
+the line kernel difference has $L^1(\RR)$ norm $2\lambda$.
+Consequently, uniformly in all shifts,
+\begin{equation}
+ L^{1-d}(S_f(\Lambda,T)-S_f(\Lambda,0))
+ =\frac{\K b_f}4\int_\Sigma {\cal J}_{\lambda_p,\nu_p}(D)\,\ds_p
+   +O(L^{-\epsilon}) .
+ \label{eq:change}
+\end{equation}
+
+\subsection{Two changes separated by a distance of order \texorpdfstring{$r$}{r}}
+For a finite-set functional $G$ and disjoint sets $X,Y,Z$ write
+$\Delta_{X,Y}G(Z)=G(XZY)+G(Z)-G(XZ)-G(ZY)$, with juxtaposition
+denoting union. The lattice sets lie in a box of size $Cr$ and satisfy
+the preceding boundary estimates. Suppose $X,Y$ are separated by at
+least $r$ in physical space, up to bounded changes at their edges.
+For rescaled cells $E_X,E_Y$ define
+\[
+ I_T=\int_\Sigma\ds_p\int_{\nu_p^\perp}\dd y
+  \int_{(E_X)_{\nu_p,y}}\dd s\int_{(E_Y)_{\nu_p,y}}\dd t\,
+           \kk_{\pi rT/v_p}(s-t).
+\]
+Then, uniformly in $0\le T\le T_0$,
+\begin{equation}
+   r^{1-d}\Delta_{X,Y} Q_f(Z,T)=-\frac{\K b_f}{2} I_T+O(r^{-\delta}).
+   \label{eq:mix}
+\end{equation}
+The expression for $I_T$ is unchanged up to $O(1/r)$ if each cell
+set is replaced by the actual scaled continuous crop, since the
+symmetric differences have volume $O(1/r)$ and the two changes stay
+separated. This replacement is made only for crops, including boxes.
+
+For completeness consider first $\tau\ge r^\eta$ and the shifted
+resolvent test. Put $B=P_{T,w}^{1/2}$, $K_U=B\1_U B$,
+$R_U=(I+zK_U)^{-1}$. A smooth function of the rescaled position equal
+to one on $X$ and zero on $Y$ has iterated commutator of order $j$ with
+$B$ bounded by $C_j\tau^{-j}$. Indeed expand the cutoff as a Fourier
+integral. The corresponding finite differences of the periodic symbol
+cost the product of the step lengths times
+$C_j r^{-j}(1+T^{-j})$, by the bounded derivatives of $\sqrt F$ and
+compactness of the torus. The masks commute with the cutoff. The product
+rule and the inverse rule give
+$\|\1_X B R_U B\1_Y\|\le C_jD_z^{M_j}\tau^{-j}$.
+The mixed resolvent trace is the trace of
+$R_{XZY}K_X R_{ZY}-R_{XZ}K_X R_Z$. Subtract the left and then the
+right resolvent to expose a factor $K_X R_U K_Y$ or its reverse.
+The two outside Hilbert--Schmidt costs are $O(r^{d/2})$ each.
+Taking $j$ large proves a power saving after normalization.
+Integration in $z$ proves it for the logarithm.
+
+For $\tau\le r^\eta$ apply the logarithmic version of
+\eqref{eq:response} at the four masks. The volume terms cancel and
+only pairs between $X$ and $Y$ remain. Subtract the result at
+$T_*=r^{-1+\eta}$, where the preceding bound applies and $I_{T_*}$
+is exponentially small. This gives \eqref{eq:mix} for $S_{\ell_z}$
+with $b_{\ell_z}=\log^2(1+z)/(2\pi^2)$, with polynomial losses in $D_z$,
+including the shift $w$.
+
+For the exterior use the exact identity
+\[
+  2\HH_{\ell_z}(U,T)=S_{\ell_z}(U,T)+
+           S_{\ell_{-z/(1+z)}}(U,T,\log(1+z)).
+\]
+Block determinant elimination gives the product of the two determinants
+of the compressions of $I+zP_T$ and its inverse to $U$, as in \cite{heat},
+Section 4.3. Here the off-diagonal perturbations are finite rank.
+Both logarithms have the same $b$. For $|\log(1+z)|>\log r$ enlarge
+the power of $D_z$ and use the rank bound instead.
+
+For $\HH$ the trace reduction follows from the boundary estimates. For
+the one-sided mixed trace, partition the ambient box by a fixed fine grid
+on the rescaled space separating $X$ from $Y$. Split each compression into
+the two blocks on the union of grid cubes meeting $X$ and its complement.
+The traces of the diagonal blocks cancel in the mixed difference. The
+off-diagonal $q$-power cost is $O_q(r^{d-1}\log(2+r))$ by the cube bound
+on this grid cut. The trace reduction applies, proving \eqref{eq:mix}.
+
+\section{Removing the nonlocal part}\label{sec:win}
+
+For a continuous set $A$ in physical coordinates write
+\[
+ \Rr_T(A)=\frac{\K b_f}2\int_\Sigma\ds_p\int_1^\infty
+             D_A(t,\nu_p)\kk_{\pi T/v_p}(t)\,\dd t .
+\]
+For a sampled set $U$ paired with $A$ define
+$G(U,A)=Q_f(U,T)-\Rr_T(A)$. The mixed difference of $\Rr_T$ counts
+the cross-overlaps between the two separated changes, with a minus
+sign. Integrating over positive $t$ counts a pair once using the two
+orders. Rescaling gives the main term of \eqref{eq:mix} times $r^{d-1}$.
+For crops by boxes with two end strips separated by at least $r$, we obtain
+\begin{equation}
+                 |\Delta_{X,Y}G(Z)|\le C r^{d-1-\delta}.
+                 \label{eq:Gmix}
+\end{equation}
+The same convention pairs every lattice crop with its continuous crop.
+On boxes of widths comparable to $r$ we also have
+$|G|\le C r^{d-1}\log(2+r)$ by the trace estimates and the volume and
+perimeter bounds on $D_A$.
+
+\subsection{Translated boxes of integer widths}
+Take the left-anchored half-open box $B_\ell=\prod_i[0,\ell_i)$ with
+integer widths. Write $B_\ell^\ZZ=B_\ell\cap\ZZ^d$.
+For a dyadic integer $r$ write $\mathcal D_r=\prod_{i=1}^d \Delta_i(r)$,
+where $\Delta_i(r)$ differences the values at $\ell_i=2r$ and $r$ and
+divides by $r$. Put $A=LD$. With $U_z=\{m:m+\theta\in z+B_\ell\}$ define
+\begin{equation}
+ H(L,\theta;r)=\mathcal D_r\int_{\RR^d}
+ \left[G(\Lambda\cap U_z,A\cap(z+B_\ell))
+        -\1_A(z)G(B_\ell^\ZZ,B_\ell)\right]\dd z.
+ \label{eq:H}
+\end{equation}
+The box term is independent of the shift because the widths are integers.
+We claim that
+\begin{equation}
+ |G(\Lambda,A)-H(L,\theta;r)|\le C L^{d-1}r^{-\delta}.
+ \label{eq:win}
+\end{equation}
+Telescope $\mathcal D_{2r}-\mathcal D_r$ one coordinate at a time. On
+the changed coordinate the operator applied to a width function $W$ is
+\[
+ \frac{W(4r)-2W(3r)+W(2r)}{2r}+
+ \frac{W(3r)-2W(2r)+W(r)}r.
+\]
+Each numerator is the mixed difference on the two end strips of width
+$r$ of the longest box there. One intermediate crop begins $r$ later,
+which disappears under translation integration. Thus the result is the
+integral of a cropped mixed difference less $\1_A(z)$ times the
+full-box mixed difference. It is supported within $Cr$ of $\partial A$,
+of volume $O(L^{d-1}r)$ for $r\le C_D L$. By \eqref{eq:Gmix} and the
+total denominator of order $r^d$, consecutive scales differ by at most
+$C L^{d-1}r^{-\delta}$.
+
+At $r$ greater than the coordinate spans of both $A$ and the occupied
+sites, the width differences of the first integral give $G(\Lambda,A)$
+exactly. In each coordinate the full-coverage range grows by $r$, and
+the two partial-coverage integrals are independent of width. This
+argument applies separately to the continuous and discrete terms.
+The remaining subtraction is $-|A|g(r)$, with
+$g(r)=\mathcal D_rG(B_\ell^\ZZ,B_\ell)$. The box estimate gives
+$g(r)\to0$ and \eqref{eq:Gmix} gives $|g(2r)-g(r)|\le C r^{-1-\delta}$.
+This yields \eqref{eq:win} by summing over scales.
+
+\subsection{Mean boundary density}
+For a fixed box let $q(B')=Q_f(B',T)$ on subsets of $B=B_\ell^\ZZ$,
+and write $\chi(m)=\1_\Lambda(m)$. Then
+\begin{equation}
+ \int Q_f(\Lambda\cap U_z,T)\dd z
+ =\sum_{m\in\ZZ^d}q(\{a\in B:\chi(m+a)=1\}).
+ \label{eq:count}
+\end{equation}
+Indeed each possible lower lattice corner occurs over a set of
+translations of volume one. After averaging in $\theta$, the right side
+becomes the integral over $z$ of $q(\{a:z+a\in A\})$. Subtract
+$\1_A(z)q(B)$, and replace $A$ by its tangent half-space in a box.
+At a point $Lx$ of the boundary, write $z=Lx+t n_x$,
+$|t|\le C r$. The Jacobian divided by $L^{d-1}$ is $1+O(r/L)$.
+For each $a$ the indicator can be wrong only for a $t$-interval of
+length $C r^2/L$ since the signed distance differs from $t+n_x\cdot a$
+by this amount. Each changed site costs $O(1)$.
+For the continuous term $\Rr_T$, the same estimate follows by Fubini
+over points of $B_\ell$ since this functional is Lipschitz in volume of
+symmetric difference. At polyhedral edges simply discard the
+$Cr$-neighborhood of the lower-dimensional faces, with volume
+$O(L^{d-2}r^2)$. For $r=o(L)$ this proves
+\begin{align}
+ L^{1-d}\E_\theta H(L,\theta;r)&=c_r(D,T)+O(r^2/L),\nonumber\\
+ c_r(D,T)&=\mathcal D_r\int_{\partial D}\ds_x\int_\RR
+ [G(B\cap H_t,B_\ell\cap H_t)-\1_{\{t<0\}}G(B,B_\ell)]\dd t ,
+ \label{eq:cr}
+\end{align}
+where $H_t=\{a:t+n_x\cdot a<0\}$. The crude bound on every integrand
+before differencing is $C r^d$. For fixed $r$ the preceding limit is
+uniform in $T$. Comparing $r,2r$ via \eqref{eq:win} and letting $L$
+tend to infinity shows $|c_{2r}-c_r|\le Cr^{-\delta}$. The limit
+$c_\infty(D,T)$ is approached uniformly at that rate. Taking $r$ a
+small positive power of $L$ gives
+\begin{equation}
+      L^{1-d}\E_\theta G(\Lambda,A)
+                  =c_\infty(D,T)+O(L^{-\epsilon}).
+      \label{eq:cinf}
+\end{equation}
+
+\subsection{Quantitative bounds on the fluctuations}\label{sec:fluc}
+Only the lattice term of \eqref{eq:H} depends on $\theta$. We supply
+details of the estimates allowing the absolute value \emph{inside} the
+expectation. For a unit vector $n$ order the offsets $a\in B$ by $n\cdot a$,
+breaking ties lexicographically. Write $P_a$ for the preceding offsets
+and $c_a=q(P_a\cup\{a\})-q(P_a)$. These numbers are bounded uniformly,
+and $\sum c_a=q(B)$. The linear expression $\sum c_a\chi(m+a)$ is exact
+on a prefix in this order. For a general pattern the error is at most
+$Cr^d$ times its number of inversions, pairs $a\prec b$ with earlier
+site absent and later one present.
+
+Take a smooth partition of unity $\varphi_j$ of physical space on
+cubes of side $s=\sqrt L$ with bounded overlap and derivatives of
+order $k\le2$ bounded by $C_k s^{-k}$. It can be made by rescaling
+translates of one compactly supported bump and normalizing the sum.
+Use $r\le c s$. In a patch within $Cs$ of the boundary choose $n_j$
+at a nearby point on the boundary, and use the above order for this
+patch. For polyhedra use a face normal outside patches touching a
+$Cs$-neighborhood of edges and discard the latter in the local error
+estimates at cost $O(r^{C_d}L^{d-2}s)$, by the tube count for a layer
+of thickness $O(r)$ along those faces. The constants $C_d$ below can
+be enlarged from line to line.
+
+For the linear part subtract $\chi(m)q(B)$ first. Its summed difference
+from the integral with the same smooth weights and continuum indicators
+is $O(r^{C_d}L^{d-1}/s)$. Indeed move the shift $a$ onto the weight,
+obtaining $\varphi_j(x-a)-\varphi_j(x)$, with bounds $Cr/s,Cr/s^2$ for
+its value and first derivative. Comparing cell by cell, cells within
+bounded distance of the boundary use the first bound, other cells
+in the active $Cs$-neighborhood use the derivative bound. The two cell
+counts are $O(L^{d-1})$ and $O(L^{d-1}s)$ with bounded overlap. No
+patch farther away contributes to the original difference. Sum over
+offsets and bound the coefficients by a constant. Returning the
+subtraction, $\#\Lambda-|A|=O(L^{d-1})$ costs
+$O(L^{d-1}\log(2+r)/r)$ after $\mathcal D_r$, since
+$|q(B)|\le C r^{d-1}\log(2+r)$.
+
+An inversion for $a\prec b$ in an active smooth patch requires
+$0\le n_j\cdot(b-a)\le C r s/L$ by the distance expansion along
+the segment joining the sites. The physical starting point lies in a
+normal strip of thickness $O(r s/L)$ at the earlier site. In the
+translation integral the total volume for each pair is at most
+$C L^{d-1}r s/L$. This bounds the expected number of such inversions
+by the same quantity, without any independence assumption.
+
+For an estimate uniform in $\theta$, suppose that all line sections
+have at most $M$ intervals. Write $h=b-a$ and project the active patch
+orthogonally to $h^\perp$. The points at a transition lie in a box of
+width $O(s)$ along the tangent and thickness
+$O(s^2/L+rs/L)$ normal to the tangent. Since $|n_j\cdot h|\le C r s/L$,
+their projections have width $O(1+r)$ in the projected normal direction
+and width $O(s)$ in the other $d-2$ directions. Different lattice
+lines parallel to $h$ project to points at distance at least $1/|h|$,
+by the integer minors of $h$ and their displacement. Packing gives at
+most $C r^{C_d}s^{d-2}$ such lines per patch. Each has at most
+$2M|h|$ transitions, by splitting into progressions with step $h$.
+There are $O((L/s)^{d-1})$ patches. In dimension one there are no
+inversions for large $L$ and $r=o(L)$. This proves the same bound up
+to powers of $r$ uniformly for the finite-section class.
+
+Taking both the sampled sum and the averaged sum relative to the same
+linear integral, we conclude from \eqref{eq:win} that
+\begin{equation}
+ \E_\theta L^{1-d}\left|Q_f(\Lambda,T)-\E_\theta Q_f(\Lambda,T)\right|
+ \le C\left(r^{-\delta}+\frac{\log(2+r)}r+
+                 r^{C_d}(s^{-1}+s/L)\right).
+ \label{eq:fluc}
+\end{equation}
+For the stated finite-section class replace the outer expectation by
+the supremum. A sufficiently small power of $L$ for $r$ proves a power
+gain. Without any section bound, changing $\theta$ affects at most
+$O(L^{d-1})$ sites. The uniform single-site estimate gives the crude
+constant bound after normalization.
+
+\section{Identifying the geometric term}
+
+\subsection{Fixed positive temperature on the torus}
+We prove the required fixed-temperature trace formula by a walk
+calculation. This avoids identifying a lattice coefficient with a
+continuum coefficient just by analogy. Fix $T>0$ and abbreviate $a=a_T$.
+Its Fourier coefficients decay faster than any power. First use the
+monomial $f(t)=t^j$ with $j\ge2$. Expand the trace in closed walks of
+displacements $u_1,\ldots,u_j$ with sum zero, weighted by
+$\prod_i\widehat a(u_i)$, using the convention that the matrix entry on each step has the target as its row index. Averaging the number of possible origins over the
+shift gives the intersection volume of translates of $LD$ by the
+negatives of the partial sums $s_k$. Relative to $|LD|$, the loss divided by
+$L^{d-1}$ tends to
+\[
+         \int_{\partial D}\max(0,n_x\cdot s_1,\ldots,n_x\cdot s_j)\,\ds_x.
+\]
+This follows by the same normal-coordinate estimate as in
+\eqref{eq:cr}. The uniform majorant $C_j\sum_i|u_i|$ follows from the
+translation bound and a union bound. It allows termwise passage to the
+limit. For the exterior relative trace use the reversed normal. All
+infinite-volume diagonal differences are summed as losses due to
+walks hitting the other party, with the same summable bound.
+
+For real increments in a uniformly random order the expected maximum
+including zero is $\sum_{k=1}^j \E(S_k)_+/k$ where $S_k$ is the partial
+sum. This is the first-moment permutation identity of
+Spitzer \cite{spitzer}. One short proof is to consider the successive
+increases of the running maximum. Conditional on the first $k$ increments
+as a multiset, rotate those increments cyclically. The sum over rotations
+of the last increase is the positive part of their total. For nonpositive
+total all last increases vanish. For positive total extend the increments
+periodically to the left. At the step ending a length-$k$ word the
+previous running maximum is the maximum over the last $k$ preceding
+positions, since earlier periods are lower. The increases over a period
+sum to the total. Dividing by $k$ proves the identity.
+
+Our weights allow permutation averaging. On a closed walk each projected
+partial sum has mean zero, so its expected positive part is half of its
+expected modulus. Pairing $k$ with $j-k$ gives the boundary density
+for the relative trace,
+\begin{equation}
+ -\frac j4\sum_{k=1}^{j-1}\frac1{k(j-k)}
+   \sum_{h\in\ZZ^d}|n\cdot h|\,\widehat{a^k}(h)\widehat{a^{j-k}}(-h).
+ \label{eq:walk}
+\end{equation}
+It is even in the normal. To verify the coefficient in \eqref{def:B},
+use $U_{\ell_z}(b,c)=\frac12(\log(1+zb)-\log(1+zc))^2$ by
+one-variable integration. Parseval and
+$\int_\RR(1-\cos(tu))\,\dd t/t^2=\pi |u|$ turn \eqref{def:B} into
+$\frac14\sum_h|n\cdot h|\,|\widehat{\ell_z(a)}(h)|^2$ for real $z$
+near zero. Comparison of Taylor coefficients proves \eqref{eq:walk}.
+
+For this fixed $T$, every compression has spectrum in a compact
+subinterval of $(0,1)$. Approximate $f$ there by polynomials in $C^2$.
+The trace error after bulk subtraction is bounded by half the supremum
+of the second derivative error times $\|\1_\Lambda P_T\1_{\Lambda^c}\|_{\HS}^2$.
+Indeed apply Taylor's formula to the spectral measure of $P_T$ at
+each eigenvector of its compression. For an infinite exterior the
+corresponding trace estimate follows first for polynomials by finite
+compression of the two blocks together, keeping the off-diagonal
+Hilbert--Schmidt norm bounded. The polynomial differences converge
+in trace norm by telescoping the off-diagonal perturbation, of finite
+rank here. One may take the polynomial approximants for $f$ from its
+locally analytic expansion on a sufficiently thin Bernstein ellipse
+about the spectral interval, so the trace differences converge also
+by the resolvent identity on a smaller contour. The squared norm is
+$O_T(L^{d-1})$ by the rapid decay of the kernel and a boundary strip
+count for each displacement. On the integral side use the second
+derivative bound on $U$ times the squared occupation difference.
+Consequently
+\[
+       \lim_{L\to\infty} L^{1-d}\E_\theta Q_f(\Lambda,T)
+                 =\int_{\partial D} B_f(T,n_x)\,\ds_x .
+\]
+
+\subsection{Eliminating the fixed-temperature limit}
+The limit of $L^{1-d}\Rr_T(LD)$ at fixed $T>0$ is
+$\frac{\K b_f}2\int_\Sigma V_D(\nu_p)
+ \int_1^\infty t\kk_{\pi T/v_p}(t)\dd t\,\ds_p$
+by the translation bound. The difference of these two limits identifies
+$c_\infty(D,T)$ in \eqref{eq:cinf} for \emph{every} positive $T$.
+Substitute into that uniform estimate and rescale the remaining
+overlap integral. Extending its lower limit from $1/L$ to zero costs
+$O(1/L)$ by the quadratic translation estimate. This proves
+\eqref{eq:avg} together with \eqref{eq:fluc}. No rate depending on $T$
+has entered from the fixed-temperature calculation.
+
+For clarity, the finite part of the torus coefficient is, uniformly
+over unit $n$ and with $a=|n\cdot\nu_p|$,
+\begin{align}
+ B_f(T,n)=\frac{\K b_f}2 T_\Gamma(n)+\frac{\K}4\int_\Sigma a
+ [b_f\log(a v_p/T)+c_f-b_f(1+\log(2\pi))]\,\ds_p+O(T^\epsilon).
+ \label{eq:cal}
+\end{align}
+Here is the adaptation of the local integral estimate of \cite{heat},
+Section 6. Fix a small positive $\gamma<\min(1,\alpha)$ (use any
+$\gamma<1$ for variance), $\beta=\gamma/2$. Then $U_f$ is jointly
+$\beta$-H\"older by interpolating the numerator estimate
+$C\min(t,1-t)^\gamma$ in \eqref{def:U} with the bound on its variation.
+For $G(s,y)=U_f(F(s),F(s+y))$ at bounded $y$ one has
+\[
+ |G|+|\partial_sG|\le Ce^{-\gamma|s|}y^2,\qquad
+ |\partial_yG|\le Ce^{-\gamma|s|}|y|.
+\]
+Indeed the interpolation error formula factors out the squared
+occupation difference and averages $f''$ with a bounded weight.
+Use $|f^{(j)}(x)|\le C_j[x(1-x)]^{\gamma-j}$ for $1\le j\le3$.
+In particular $\Phi_f(x)=O(x^2)$ near zero. For large $x$ replacing
+both occupations by steps costs bounded integrated error by H\"older
+continuity, giving $\Phi_f(x)=\pi^2 b_f |x|+O(1)$.
+
+Use evenness of the inner momentum integral in the displacement and
+take $R=T^{-\omega}$ with $0<\omega<\min(1/5,\beta/(2+4\beta))$.
+For $t\ge TR$ replacing both occupations by steps costs $O(T)$ in
+the momentum integral uniformly in all translations, by the regular
+level tube and compactness. Thus this part gives
+$\frac{\K b_f}2(T_\Gamma(n)+V_\Gamma(n)\log(1/(TR)))+
+ O(R^{-1}+TR)$. This step retains all torus windings.
+For $0<t<TR$ use $t=Tx$ and $k=p+Ts\nu_p/v_p$. Only $|s|\le C R$
+is needed up to superpolynomial errors by exponential tail decay,
+with the $x^2$ bound near zero. The scaled energy and increment are
+$s+O(TR^2)$ and $x v_p n\cdot\nu_p+O(TRx)$. The bounded-$y$ derivative
+estimates for $x\le1$ and H\"older continuity for $1\le x\le R$ give
+error $O(TR^3+R(TR^2)^\beta)$ including the Jacobian. The retained
+contribution is
+\[
+   \frac{\K}{4\pi^2}\int_\Sigma\frac{\ds_p}{v_p}
+              \int_0^R\Phi_f(a v_p x)\frac{\dd x}{x^2}.
+\]
+The inner integral divided by $v_p$ is
+$\pi^2 a[b_f\log(a v_p R)+c_f-b_f(1+\log(2\pi))]+O(1/R)$.
+For $a v_p R<1$ both quantities are $O(1/R)$ by the small-argument
+bound and boundedness of $u|\log u|$ on $[0,1]$. This proves \eqref{eq:cal}.
+
+Finally
+\[
+ \int_0^\infty[D_D(t,u)-tV_D(u)]\kk_\lambda(t)\dd t
+ =T_D(u)-\Psi_D(u,\lambda)-V_D(u)[1-\log(2\lambda)] .
+\]
+Integrate at a common lower cutoff using the primitive of
+$t\kk_\lambda(t)$ and let the cutoff vanish. Substitution cancels the
+explicit velocity and temperature logarithms in \eqref{eq:cal}.
+At fixed $L$ the interior entropy is continuous down to $T=0$ by
+finite dimension, and $\Psi_D(u,\lambda)\le |D|\lambda$. Use this
+first for $\A_f$ and then purity at zero. This proves
+Theorem \ref{thm:main}.
+
+\section{What a fixed sample adds}\label{sec:layers}
+
+We now keep a prescribed sequence of shifts. We may assume that the
+boundary is $C^2$. For polyhedra the conclusion on entropy follows
+from Theorem \ref{thm:main}, and \eqref{eq:discrepancy} tends to zero
+by the face calculation below with the edge tubes discarded.
+
+\subsection{A sign constraint from long translations}
+Write $N_L(h)$ for the count in \eqref{eq:discrepancy} and $V(h)$ for
+the subtracted surface integral, including the factor $1/2$.
+There is a direct reason why a fixed displacement cannot have a
+negative limiting discrepancy. Changing the shift changes membership
+at only $O(L^{d-1})$ sites, since every affected unit cell meets a
+bounded neighbourhood of the boundary. Each changed site affects
+at most two terms of the count, independently of $h$. Averaging over
+shifts tiles space by unit cells and gives $|LD\setminus(LD-h)|$.
+For any positive integer $m$, the first exit along a path of $m$ steps
+of size $h$ gives $N_L(mh)\le mN_L(h)$. Hence
+\[
+ \liminf_{L\to\infty}L^{1-d}N_L(h)
+ \ \ge\ \frac{V(mh)-C}{m}=V(h)-\frac{C}{m}.
+\]
+Here the first variation of translated volume is taken at fixed $m$.
+Letting $m$ increase proves the sign constraint. This also explains
+why distinct displacements cannot cancel a persistent excess in the
+zero-temperature variance, whose weights are $|p_h|^2$. The boundary
+patterns below retain the information needed for the entropy tests.
+
+\subsection{Rooted patterns at the boundary}
+Let $\Omega$ be the space $\{0,1\}^{\ZZ^d}$ in the product topology
+with the two constant configurations removed. Let
+$\chi_m(a)=\chi(m+a)$. For each $m$ project $(m+\theta)/L$ to a nearest
+point $x_m$ of $\partial D$, arbitrary in case of ambiguity. Define
+\[
+        \mu_L=L^{1-d}\sum_{m\in\ZZ^d}\delta_{(x_m,\chi_m)}
+                 \quad\hbox{on }\partial D\times\Omega .
+\]
+An atom which is constant is omitted. On each compact subset the masses
+are uniformly bounded. Indeed a compact set of nonconstant patterns
+has both values within a common finite box, putting the root in a
+bounded physical tube. Pass to a vaguely convergent subsequence, with
+limit $\mu$. Equivalently one can exhaust $\Omega$ by the compact open
+sets of patterns taking both values on successively larger boxes and
+use diagonal selection. The following properties will be used:
+\begin{enumerate}
+\item The measure is invariant under shifts of the pattern alone.
+For any fixed shift, projections of roots active on a compact cylinder
+move only $O(1/L)$ on the scaled surface, by the tubular neighborhood
+map. The assertion follows by reindexing the sum.
+\item For $\mu$-almost every $(x,\chi')$, writing $n=n_x$, one has
+\[
+          n\cdot a<n\cdot b \quad\Longrightarrow\quad
+                       \chi'(a)\ge\chi'(b).
+\]
+For each fixed pair with normal separation bounded away from zero
+this follows from the signed distance expansion at an active root.
+Use a countable union over the separation threshold and the pairs.
+\item As measures of $x$ on the boundary, for every $h\in\ZZ^d$,
+\begin{equation}
+        \int_\Omega(\chi'(0)-\chi'(h))\,\dd\mu(x,\chi')
+                             = n_x\cdot h\,\ds_x .
+ \label{eq:flux}
+\end{equation}
+For a smooth ambient test $\varphi$, replace $\varphi(x_m)$ by
+$\varphi((m+\theta)/L)$ with vanishing error on the active tube. Move
+the difference onto the test to get a Riemann sum for
+$\int_D h\cdot\nabla\varphi$. The divergence theorem and approximation
+give the identity, including for bounded Borel weights of $x$.
+\end{enumerate}
+For a polyhedron the same flux calculation on the relative interiors
+of the faces, with $O_h(L^{d-2})$ discarded sites, proves the earlier
+assertion since two tied sites on one flat face are treated identically.
+
+Define $H=H(x)=\{h\in\ZZ^d:n_x\cdot h=0\}$, the subgroup of integer
+vectors tangent at $x$. It takes only countably many values since every
+subgroup of $\ZZ^d$ is finitely generated. Let $\sigma$ be the restriction
+of $\mu$ to patterns nonconstant on $H$. It is invariant under shifts
+in $H$ on each stratum of fixed subgroup. It has finite mass, and its
+projection to the boundary is bounded by $C\ds$. Here is a way to see
+the bound even when the shortest nonzero vector of $H$ is large.
+First require two different values among the offsets in a fixed finite
+box with $|n_x\cdot a|,|n_x\cdot b|<1/4$. For $L$ sufficiently large
+depending on the box, the signed distance of the root to the boundary
+is then at most one in physical units. Disjoint unit cells about these
+roots fit in a tube of bounded thickness. Testing with a continuous
+nonnegative surface weight bounds the limiting integral over this
+open cylinder condition by $C$ times the surface integral of the weight,
+by the tubular change of variables. The constant is independent of the
+box. Increase the boxes and restrict to exact ties.
+
+In particular the following limit exists along the chosen subsequence:
+\begin{equation}
+ e(h)=\int_{\{x:h\in H(x)\}}\chi'(0)(1-\chi'(h))\,\dd\sigma(x,\chi').
+ \label{eq:e}
+\end{equation}
+Indeed on $n\cdot h>0$ the product in this integral equals
+$\chi'(0)-\chi'(h)$ by monotonicity, and on $n\cdot h<0$ it vanishes.
+The former contribution to the full integral is
+$\int (n_x\cdot h)_+\ds_x$ by \eqref{eq:flux}, precisely the quantity
+subtracted in \eqref{eq:discrepancy}. The remaining contribution occurs
+on the tied layer. This proves $0\le e(h)\le C$, uniformly in $h$ after
+taking limits.
+
+\subsection{Insertion costs}
+For $E\subset\ZZ^d\setminus\{0\}$, write
+\[
+ \gamma_f(E)=S_f(E\cup\{0\},0)-S_f(E,0)
+\]
+first for finite $E$. Its continuous extension to arbitrary $E$ in
+the product topology exists and is bounded by $\int_0^1|f'(t)|\dd t$.
+Indeed the bound follows by interlacing for any absolutely continuous
+test vanishing at zero. For polynomials the difference of the two
+compressions, extended by zero, has rank at most two and varies
+continuously in trace norm with $E$. Its nonconstant column is a
+restriction of $P_0\delta_0$. The compressions themselves vary strongly,
+so telescoping yields the assertion. Approximate the derivative in
+$L^1$ by polynomials, then integrate from zero. This proves continuity
+and also uniform approximation over all subsets. The same definition
+applies to complex tests with integrable derivative.
+
+Order all sites by the pair $(n_x\cdot a,a)$ using the lexicographic
+tie break, and write $P^-_x$ for the strict predecessors of zero.
+For $\mu$-typical sites with $\chi'(0)=1$ all sites in
+$N=\{a:n_x\cdot a<0\}$ are occupied. The only possible holes in the
+past lie in $H$. We claim the exact excess formula
+\begin{equation}
+ R_f^*=\int \chi'(0)
+   \left[\gamma_f(P^-_x\cap\{\chi'=1\})-\gamma_f(P^-_x)\right]
+                       \dd\sigma(x,\chi').
+ \label{eq:layer}
+\end{equation}
+In particular the right side depends only on the distribution of
+the occupied sites in the tangent layer, together with the normal.
+
+To prove it fix the box widths first. The normalized difference between
+the sampled and shift-averaged quantities can be computed with
+\eqref{eq:H} to error $C r^{-\delta}$ by \eqref{eq:win}. The continuous
+terms cancel. In \eqref{eq:count} subtract $\chi(m)q(B)$, paying
+$O(\log(2+r)/r)$ after taking the width differences as in
+Section \ref{sec:fluc}. The remaining integrand on rooted patterns
+is a continuous cylinder function vanishing on the two constant
+patterns. At fixed $r$ we can replace $q$ by $S_f(\cdot,0)$ in its
+limit as $T_L\to0$, since only finitely many patterns occur. For $\HH_f$
+this continuity follows by the logarithmic exterior identity, or by
+strong convergence with trace-norm convergence of its finite-rank
+off-diagonal perturbations and the trace estimate of Section
+\ref{sec:local}. At zero the two functionals agree.
+
+Take the limiting measure $\mu$ and subtract the linear expression
+$\sum_{a\in B} c_a(\chi'(a)-\chi'(0))$ of Section \ref{sec:fluc}, now
+with order given by the exact normal. Its integral is
+$-\int_{\partial D}\sum_a c_a n_x\cdot a\,\ds_x$ by \eqref{eq:flux}.
+This is exactly the averaged half-space term of \eqref{eq:cr} for the
+discrete functional, since those patterns are prefixes. In particular
+no convergence against discontinuous functions of the normal was
+assumed.
+
+Expand the remaining error by inserting occupied sites in order.
+By shifting each term to its inserted site, the error at fixed $B$ is
+\[
+ \int\chi'(0)\sum_{a\in B}
+ \left[\gamma_f((B-a)\cap P^-_x\cap\{\chi'=1\})
+       -\gamma_f((B-a)\cap P^-_x)\right]\dd\sigma .
+\]
+The replacement of $\mu$ by $\sigma$ follows from monotonicity, since
+the integrand at an occupied site vanishes unless the tied layer is
+partial. For an arbitrarily large fixed neighborhood of the origin,
+all but a vanishing proportion of $a$ have $B-a$ containing it as
+$r\to\infty$. Uniform continuity of the insertion cost shows that
+the sum divided by $\#B$ converges to the integrand of \eqref{eq:layer}.
+The normalized width difference satisfies $\mathcal D_r \#B=1$ and
+the sum of the absolute coefficients times $\#B$ is bounded by $3^d$.
+The measure $\sigma$ is finite. Sending $r\to\infty$, and using
+\eqref{eq:avgcold} for the mean, proves \eqref{eq:layer}, in particular
+existence of the limit on the chosen subsequence.
+
+\section{Reducing the correction to one lattice layer}
+
+For a complex parameter $z$ with $|\Im z|<\pi$ put
+$f^{[z]}(p)=\log(1+(e^z-1)p)$, with logarithm continued from zero
+along the strip. We evaluate the right side of \eqref{eq:layer} as
+a linear functional $\mathscr R$ of tests, without a symmetry
+requirement. At fixed $x$ the scalar symbol of the corresponding
+counting operator is
+\[
+              I+(e^z-1)P_0=\exp(zP_0).
+\]
+Let $G$ denote the convolution operator with entries $p_{h-k}$ on
+$\ell^2(H)$. It is the compression of $P_0$ to the tangent layer, so
+$0\le G\le I$.
+
+\begin{lemma}[Elimination of the strict lower half-space]\label{lem:layer}
+Compress $\exp(zP_0)$ to $N\cup H$, with $N=\{a:n_x\cdot a<0\}$.
+Its Schur complement after eliminating $N$ is $\exp(zG)$ on $H$.
+For any $B\subset H\setminus\{0\}$, $\gamma_{f^{[z]}}(N\cup B)$ is
+the logarithm of the scalar Schur complement at the origin in
+$\exp(zG)$ compressed to $B\cup\{0\}$.
+\end{lemma}
+\begin{proof}
+First take real $z$ and approximate the logarithm of the symbol,
+$z\1_\Gamma$, by its rectangular Fej\'er means $l$. Split the finite
+Fourier sum as $l_-+l_0+\overline{l_-}$ according to displacements in
+$N$, $H$ and $-N$. The commuting multiplier $V$ with symbol $\exp(l_-)$
+and its inverse preserve $\ell^2(N)$ and $\ell^2(N\cup H)$ and induce
+the identity on the quotient. This follows from the norm-convergent
+exponential series and closure of $N$ under addition. Factor
+$\exp(l)=V^*\exp(l_0)V$ in multiplier notation. In the quadratic form
+on a vector supported on $H$, minimize over additions from $N$.
+The change of variable by $V$ is bijective on this affine space,
+and $\exp(l_0)$ has no couplings between the two subspaces. The
+minimum therefore gives the compression of $\exp(l_0)$ to $H$.
+
+The Fej\'er multipliers converge strongly with uniform bounds, as do
+their compressions to $H$, which for $l$ are those of $l_0$. Since
+$l_0$ preserves the layer, its exponential restricted there is the
+exponential of this compression. Uniform strict positivity ensures
+strong convergence of the inverse compressions in the Schur complement.
+This proves the first statement for real $z$. For $|\Im z|<\pi$ the
+operators on either side, after rotation by $-\Im z/2$, have real part
+bounded below by $\cos(\Im z/2)\min(1,e^{\Real z})I$. So do their
+compressions. Holomorphic continuation proves the identity throughout
+the strip, including for irrational normals.
+
+For finite compressions the determinant quotient for an insertion is
+the scalar Schur complement. Taking increasing finite portions of the
+past gives the same identity in the limit by strong convergence of
+the inverse compressions and continuity of the insertion costs.
+One may extend each inverse problem by the identity on the unused
+subspace. Nested elimination gives the second claim, with analytic
+logarithms fixed at $z=0$.
+\end{proof}
+
+\subsection{Averages over the tied layer}
+On the stratum with a fixed $H$, choose integer coordinates in this
+free abelian group and take the boxes $B_j=[-j,j]^{\operatorname{rank}H}$
+in these coordinates. Write $A_j=B_j\cap\{\chi'=1\}$.
+For finite $A\subset H$ put
+\begin{align}
+  L_A(z)&=\log\det\big((e^{zG})_A\big)-z\TC G_A,\qquad
+  W_A=\|\1_{H\setminus A}G\1_A\|_{\HS}^2.
+  \label{eq:LA}
+\end{align}
+Empty sets give zero. The logarithm is the sum of the analytic
+insertion logarithms. For every stratum of positive $\sigma$-mass,
+\begin{equation}
+ \int_{\text{stratum}}\chi'(0)
+   \left[\gamma_{f^{[z]}}(P^-_x\cap\{\chi'=1\})-\gamma_{f^{[z]}}(P^-_x)\right]\dd\sigma
+ =\lim_{j\to\infty}\int_{\text{stratum}}\frac{L_{A_j}(z)}{\#B_j}\,\dd\sigma .
+ \label{eq:LAavg}
+\end{equation}
+To verify the baseline subtraction, the strict predecessors of zero
+in the full lexicographically refined order form a semigroup with
+trivial tied subgroup. Repeating the proof of Lemma \ref{lem:layer}
+with that order shows $\gamma_{f^{[z]}}(P^-_x)=z p_0$. Now sum the
+insertion logarithms in $A_j$ using the tie order. By invariance under
+shifts in $H$ each term can be rooted at zero. For most roots the
+translated box contains any prescribed finite subset of $H$ as $j$
+grows. Apply the same continuity argument as for \eqref{eq:layer},
+with $N$ always included, and Lemma \ref{lem:layer}. This proves
+\eqref{eq:LAavg}. The bounds by $\int_0^1|(f^{[z]})'|$ for insertion
+and by $|z|$ for the linear part permit summing over strata by dominated
+convergence. For the subgroup of rank zero there is no partial layer.
+
+Differentiation twice at zero gives $W_A$ from $L_A$, and $p(1-p)$
+from $f^{[z]}$. Analytic convergence on compact substrips follows
+from the same local uniform bounds, justifying the derivative.
+Direct counting gives
+\begin{equation}
+ \mathscr R(f_{\rm v})=\lim_{j\to\infty}\int\frac{W_{A_j}}{\# B_j}\,\dd\sigma
+      =\sum_h |p_h|^2 e(h).
+ \label{eq:variance}
+\end{equation}
+Indeed for each fixed $h\in H$ the fraction of $B_j$ leaving the box
+under translation by $h$ tends to zero. On the remaining sites use
+the pattern invariance and \eqref{eq:e}. The summable majorant is
+$\sigma(\partial D\times\Omega)|p_h|^2$ by Parseval. The boxes in this
+formula and below are chosen separately on each stratum.
+
+If every $e(h)$ with $p_h\ne0$ vanishes then almost every partial
+pattern on $H$ is constant on cosets of the subgroup generated by
+those $h\in H$ with $p_h\ne0$. This follows by \eqref{eq:e} for both
+signs of $h$ and invariance under the countably many shifts. The
+operator $G$ and all its exponentials preserve these cosets. At an
+occupied root, removing unoccupied predecessors on the tied layer
+therefore cannot change the scalar Schur complement. Thus
+$\mathscr R(f^{[z]})=0$ throughout the strip. By expansion using
+$e^z-1$ near zero this holds for every polynomial vanishing at zero.
+Approximation of derivatives in $L^1$ proves sufficiency for all our
+tests, including orders less than one where a uniform upper comparison
+to variance need not be available.
+
+\section{Why every positive entropy order sees the same defect}
+
+When the order exceeds one, an insertion cost difference need not have
+a useful sign by itself. The average in \eqref{eq:LAavg} admits a
+stronger representation. In finite dimension this representation also
+follows from Zhang's tilted Bernoulli variance formula
+\cite[Theorem 1.3]{zhang}, applied by Cauchy--Binet to the projection
+determinantal law on row indices of $V$ in an eigenbasis of $G$.
+That law is strongly Rayleigh since its generating determinant has
+strictly positive imaginary part at the matrix level when all its
+variables do. We give a direct matrix proof to expose the sign in
+\eqref{eq:pick}.
+
+\begin{lemma}[Positive representation]\label{lem:positive}
+Let $G$ be any Hermitian contraction with $0\le G\le I$ on a Hilbert
+space and let $V$ be an isometry from a space of finite dimension $k$.
+There exists a positive measure $\eta$ on $[0,1]$ of mass $k$ such that
+for $|\Im z|<\pi$,
+\begin{equation}
+ \log\det(V^*e^{zG}V)=
+         \int_{[0,1]}\log(1-p+p e^z)\,\dd\eta(p).
+ \label{eq:bernoulli}
+\end{equation}
+The logarithms vanish at zero. The masses may be nonintegral.
+\end{lemma}
+\begin{proof}
+First take finite dimension and diagonalize $G$ with eigenvalues $a_j$.
+On the slit plane $w\notin(-\infty,0]$ let $D(w)=\det(V^*w^G V)$
+and $g(w)=wD'(w)/D(w)$. Invertibility follows by rotation through
+$-\arg(w)/2$. Put $d_j=w^{a_j}$, $M=V^*\diag(d_j)V$ and $R=VM^{-1}V^*$.
+Logarithmic differentiation gives $g=\sum_j a_j d_j R_{jj}$.
+For $\theta=\arg w\in(0,\pi)$,
+\begin{equation}
+ \Im g(w)=\tfrac12\sum_{j,l}(a_j-a_l)\sin((a_j-a_l)\theta)
+                         |d_j d_l|\,|R_{lj}|^2\ \ge0.
+ \label{eq:pick}
+\end{equation}
+Indeed $\Im(d_j M^{-1})$ can be written as
+$M^{-*}\Im(d_j M^*)M^{-1}$ or
+$M^{-1}\Im(d_j M^*)M^{-*}$. Conjugate by $V,V^*$ and take entry $jj$.
+These give the same formula for $\Im(d_jR_{jj})$ with $|R_{lj}|^2$
+or $|R_{jl}|^2$. Use both forms and exchange the indices in one.
+The sign follows from $|a_j-a_l|\le1$.
+
+By Cauchy--Binet, $D(w)$ is a positive linear combination of powers
+$w^\lambda$ with $0\le\lambda\le k$ and $D(1)=1$. Denote the smallest
+and largest exponents with positive weights by $a,b$. The Pick property
+\eqref{eq:pick} gives
+\[
+ g(w)=a+\int_{(0,\infty)}\frac{w}{w+s}\,\dd\nu(s),\qquad
+       \nu\ge0,\quad \nu((0,\infty))=b-a .
+\]
+For an elementary verification, $g-a$ is $O(|w|^\delta)$ near zero
+and $g-b$ is $O(|w|^{-\delta})$ near infinity for some $\delta>0$,
+uniformly on the slit plane (the single-power case is immediate).
+The upper boundary values of $D$ have finitely many zeros $-s$,
+since there are none near either end and the upper branch continues
+analytically through each interior point of the cut. A zero of
+multiplicity $m$ contributes an atom $m$ to $\nu$, by the residue of
+$(g-a)/w$. Subtract these simple poles. The Cauchy formula around
+the cut for the remaining function gives density
+$\Im g(-s+i0)/(\pi s)$, nonnegative by \eqref{eq:pick}.
+The small and large circles vanish by the stated bounds.
+Let $w\to+\infty$ to get the total mass.
+
+Integrate in $z=\log w$ from zero. Transport $\nu$ by $s\mapsto1/(1+s)$
+and add masses $a$ at one and $k-b$ at zero. This proves
+\eqref{eq:bernoulli}. For general $G$, compress to increasing finite
+subspaces containing the range of $V$ in the separable cyclic space
+generated by that range. Strong convergence, the uniform sector bound
+and weak compactness of the measures give the identity in the limit.
+\end{proof}
+
+In particular the second derivative at zero gives
+$\int p(1-p)\dd\eta=W_A$ for the isometry of the occupied set $A$
+in \eqref{eq:LA}. On tests $f$ vanishing at zero, the coefficient
+comparison of \eqref{eq:LAavg} at $e^z-1=0$ now gives, first for
+polynomials,
+\begin{equation}
+ \mathscr R(f)=\lim_{j\to\infty}
+   \int\frac1{\#B_j}\int_{[0,1]}
+              (f(p)-p f(1))\,\dd\eta_{A_j}(p)\,\dd\sigma .
+ \label{eq:positiveR}
+\end{equation}
+For clarity, a measurable choice is automatic since there are only
+countably many finite subsets for each subgroup. The measures have
+mass at most $\# B_j$ before normalization. On the left use continuity
+in the derivative $L^1$ norm, and on the right the uniform test norm.
+Approximating derivatives extends the identity to the stated tests.
+In particular all the entropy orders have nonnegative excess, because
+$h_\alpha(0)=h_\alpha(1)=0$ and $h_\alpha\ge0$.
+
+For $0<p<1$ put $q=\max(p,1-p)$. Bounding each probability to the
+power $\alpha-1$ by $q^{\alpha-1}$, with the inequality reversed for
+$\alpha<1$, gives $h_\alpha(p)\ge-\log q\ge1-q\ge p(1-p)$. At order
+one use continuity. Equations \eqref{eq:positiveR} and \eqref{eq:variance}
+thus give \eqref{eq:extra} with $c(f)=1$. Conversely, if the sum
+in \eqref{eq:variance} vanishes, the limiting measures in
+\eqref{eq:positiveR} can have mass only at $0,1$, giving a second proof
+of sufficiency. For any $0<\gamma<\min(1,\alpha)$ the upper bound
+$h_\alpha(p)\le C_\gamma[p(1-p)]^\gamma$ and Jensen's inequality give
+\[
+            R_{h_\alpha}^*\le C_{D,\alpha,\gamma}
+                        \left(\sum_h|p_h|^2e(h)\right)^\gamma .
+\]
+For $\alpha>1$ one can take $\gamma=1$.
+
+Every original sequence admits a subsequence of the rooted limits used
+above, and the argument can be applied to every further subsequence.
+This proves the equivalence and the subsequence assertion in
+Theorem \ref{thm:criterion}. The normal condition follows from the
+surface density bound on $\sigma$ and \eqref{eq:e}. For any fixed $h\ne0$
+the forbidden normals have spherical measure zero, so Fubini and
+countability give the rotation statement.
+
+\section{A smooth boundary without a limiting area term}\label{sec:bad}
+
+Use coordinates $(x,y)$ in the plane. Start with a bounded smooth convex
+body with the horizontal segment $0\le x\le1$, $y=0$ in its top boundary
+and the body below the segment. Such a body is obtained, for example,
+from $y(y+2)+\phi(-x)+\phi(x-1)<0$, where $\phi=0$ on the negative
+half-line and $\phi''(s)=e^{-1/s}$ for $s>0$, with zero initial data.
+We modify only the upper graph over $(0,1)$. Use positive bumps on
+disjoint closed subintervals with total length less than $1/100$ and
+total variation of heights less than $1/100$. Use a translate and
+rescaling of $\exp(-1/(1-t^2))\1_{\{|t|<1\}}$ for every bump.
+
+Every finite stage has a uniform finite bound on the number of intervals
+in any line section. Each bump has only finitely many changes of
+convexity, and the rest of the original body is convex. At stage $j$
+choose a new integer $N_j$, larger than all preceding scales, for which
+$|e_{N_j}(h)|<1/j$ for all integer $|h|\le j$ on the current finite
+stage. This choice is possible by the finite-section crossing estimate,
+or as follows. On each lattice line parallel to $h$, the discrete
+lost sites are bounded by the number of continuum interval endpoints
+times the step multiplicity. The transverse grid is uniform. For
+almost every transverse point the line intersects the smooth boundary
+transversely, the count is locally constant and all lengths and gaps
+stay positive locally. The exceptional set is compact and null by
+the critical value theorem. Uniform boundedness and a covering of
+that set by finitely many intervals of arbitrarily small total length
+give Riemann convergence to the projected area, with the factor
+$|h|$ in \eqref{eq:discrepancy}.
+
+Protect all grid abscissae of the form $k/N_j$ in $[0,1]$, together
+with every earlier protected grid. Choose $M_j>N_j$ so large that
+among disjoint pairs $(2k/M_j,(2k+1)/M_j)$ in $(0,1)$, at least
+$M_j/3$ pairs avoid the protected points and the existing bump
+intervals at both ends. This is possible by the total length bound,
+since only finitely many points and intervals have been specified.
+Add one sufficiently narrow positive bump at the left member of
+each selected pair. Its support avoids all protected points, all
+other $M_j$ grid points and all other bumps. Choose the heights
+so small that the sum at this stage has $C^j$ norm and total variation
+at most $2^{-j}/200$. Protect the entire $M_j$ grid in $[0,1]$ and
+repeat. The sum is $C^\infty$ at every point including accumulation
+points. The modified open body remains bounded and connected.
+
+All old lattice samples are preserved exactly. For fixed $h$, the
+projected boundary fluxes at finite stages approach the final ones by
+$C^1$ convergence, so $e_{N_j}(h)\to0$ for the final domain. At $M_j$
+each selected pair contributes a lost horizontal site at $y=0$ under
+$h=(1,0)$. These transitions give a positive excess even after the
+ordinary horizontal flux of the body is accounted for. Indeed on every
+row $-2<y<0$ the section is a single unchanged interval, with
+$2M_j-o(M_j)$ nonempty such rows. Each contributes one lost site.
+The original projected flux is two and the added flux is bounded by
+one half the total variation of the bumps. Hence $\liminf_j
+e_{M_j}((1,0))\ge1/3-1/200$. For the disk of radius one,
+$p_{(1,0)}>0$ since $\cos k_1>0$ throughout the disk. Compactness
+and Theorem \ref{thm:criterion} now give zero excess along $N_j$
+and excess bounded away from zero along $M_j$ for every fixed
+test. After passing to a single vaguely convergent subsequence of the
+rooted pattern measures on $M_j$, the argument for \eqref{eq:layer}
+gives a limit for every test along that subsequence. The extracted
+measures depend only on the sample geometry. This proves
+Theorem~\ref{thm:bad}.
+
+The gap can be bounded independently of the test. The mean of $k_1^2$
+over the unit disk is $1/4$, so $\cos k_1\ge1-k_1^2/2$ yields
+$p_{(1,0)}\ge7/(32\pi)$. Even retaining only $1/20$ of a unit of
+excess in this direction, the two limits differ by at least
+$(7/(32\pi))^2/20>3/12500$. In particular, for every $a,b\in\RR$
+there are arbitrarily large integers $L$ for which
+\[
+ \left|L^{-1} S_f(LD\cap\ZZ^2,0)-a\log L-b\right|>3/25000 .
+\]
+An incorrect slope makes the error unbounded on the first subsequence.
+At the correct slope no constant lies within $3/25000$ of both limits.
+
+\input{SamplingTests}
+
+\input{CommonCut}
+
+\section{The cost of an alternating row}\label{sec:example}
+
+Consider the two-dimensional disk Fermi sea $|k|<R<\pi$. Take a strip
+infinite along the first axis, with $N$ full rows and an optional last
+row. Compare the entropy per unit length for an alternating last row
+with the mean for a full and an empty last row. At each fixed $N$ the
+per-length traces mean the Bloch integrals for the two-site period.
+The limiting increment can be read directly from
+Lemma \ref{lem:layer}, without a spatial corner approximation.
+
+The multiplier on the tied row is $g(k)=\sqrt{(R^2-k^2)_+}/\pi$ on
+$[-\pi,\pi]$. Pair momenta $k,k-\pi$, $0<k<\pi$, and put
+$\Delta=g(k)-g(k-\pi)$. The two full-column compressions on the
+half-lines have boundary Schur entries $\exp(zg(k))$ and
+$\exp(zg(k-\pi))$. Keeping just the normalized sum of the two boundary
+sites gives their arithmetic mean. The logarithm relative to the
+geometric mean is
+\[
+                      L(z)=\log\cosh(z\Delta/2).
+\]
+The limit from finite strips follows by strong convergence of the
+inverse compressions for real $z$, then the insertion continuity
+argument and bounded convergence in momentum. Per lattice spacing the
+contribution is integrated with $\dd k/(2\pi)$ over $(0,\pi)$.
+For variance the integrand is $\Delta^2/4$. For $h_1,h_2$ it is
+respectively
+\begin{equation}
+ \int_0^\infty\frac{2\log\cosh(t\Delta/2)}{4\sinh^2(t/2)}\,\dd t,
+ \qquad -2\log\cos(\pi\Delta/4).
+ \label{eq:row}
+\end{equation}
+For the first expression use
+$h_1(p)=\int_0^\infty[f^{[t]}(p)+f^{[-t]}(p)]\dd t/(4\sinh^2(t/2))$,
+by the substitution $s=(e^t-1)^{-1}$ and differentiation in $p$.
+The second follows by factoring $p^2+(1-p)^2$.
+
+For reproducibility, at $\alpha\ne1$ the general integrand is
+\begin{align*}
+ \frac{2}{1-\alpha}\sum_{\substack{j>0\ {\rm odd}\\j<\alpha}}
+   \log\cos\left(\frac{\pi\Delta}2(1-j/\alpha)\right)
+ +\int_0^\infty
+ \frac{\alpha\sin(\pi\alpha)\,2\log\cosh(t\Delta/2)}
+ {2\pi(1-\alpha)(\cosh(\alpha t)+\cos(\pi\alpha))}\,\dd t .
+\end{align*}
+Omit the integral for integer orders. To verify the formula apply the
+Cauchy integral to $h_\alpha'$ in the plane cut on the two exterior
+rays from $0,1$. It is $O(1/|z|)$ at infinity and the endpoint
+singularities are integrable. Each zero of
+$p^\alpha+(1-p)^\alpha$ has ratio $p/(1-p)=e^{\pm i\pi j/\alpha}$
+for the indicated odd $j$ and gives a pole of residue $1/(1-\alpha)$.
+For the negative cut the upper argument of the sum is
+$\arg(1+e^{i\pi\alpha}(s/(1+s))^\alpha)$ at $p=-s+i0$.
+Its derivative in $s$ divided by $\pi(1-\alpha)$ gives the real
+logarithm weight. Pair the reflected cut and use $s=(e^t-1)^{-1}$.
+Integrating back from $p=0$ yields the displayed formula by replacing
+each test $f^{[z]}$ by $L(z)$ and pairing conjugates. The integrals
+converge also in the insertion norm, by quadratic cancellation at
+$t=0$ and the exponential tail.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+Depth & Variance & $h_1$ & $h_2$ & $h_6$\\
+\midrule
+64  &0.03211028&0.09809220&0.08188666&0.06542648\\
+256 &0.03211028&0.09809022&0.08191484&0.06621249\\
+512 &0.03211028&0.09809013&0.08191949&0.06664392\\
+960 &0.03211028&0.09809010&0.08192033&0.06677222\\
+\midrule
+Limit &0.03211028&0.09809009&0.08192045&0.06680329\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The check uses $R=1.9$. At depths $64,256,512,960$ the
+numbers of quadrature nodes per momentum interval are respectively
+$768,1536,3072,6144$. The code \texttt{row.py} diagonalizes
+the individual strip fibers, using the exact interval coefficients
+$g\,\mathrm{sinc}(\pi g j)$ with $\mathrm{sinc}(v)=\sin(v)/v$.
+Each paired fiber adds a single marked direction to the direct sum of
+the two depth-$N$ matrices. The finite-depth entries use numerical
+quadrature. Coarser quadrature can produce a spurious overshoot at
+order six. At depth $960$, doubling the order from $3072$ to $6144$
+changes the order-six entry by less than $10^{-9}$.
+The variance identity is exact before momentum integration
+at every depth, since in the average of the full and empty reference
+only the last-row covariance affects that difference.
+
+\input{variance}
+
+\section*{Formal proofs}
+In Lean, frequencies are in turns. Reversing both the Fourier sign
+and the index difference preserves the matrix in Section~\ref{sec:results}.
+All declarations below belong to \texttt{Lattice}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Lean declaration \\
+\midrule
+Theorems~\ref{thm:main} and \ref{thm:criterion}, operator traces
+ & \texttt{CrystalMain.sampling}\\
+Theorem~\ref{thm:bad}, two subsequences & \texttt{Failure.theorem\_three}\\
+Fitting error at arbitrarily large scales & \texttt{FailureGap.robust}\\
+Corollary~\ref{cor:rational}, relevant normals & \texttt{RationalSampling.criterion}\\
+Corollary~\ref{cor:finite}, finite lists & \texttt{FiniteSampling.finite}, \texttt{FiniteSampling.bounded}\\
+Corollary~\ref{cor:probe}, variance test & \texttt{ProbeLaw.universal\_iff}\\
+Cosine dispersion and common list & \texttt{ProbeLaw.witness}, \texttt{ProbeLaw.counts}\\
+Corollary~\ref{cor:dilations}, dilations & \texttt{EntropyProbe.generic}, \texttt{.infinite\_iff}\\
+Equation~\eqref{eq:ellipsoid-line}, integer generators & \texttt{EllipsoidModes.line}\\
+Corollary~\ref{cor:ellipsoid}, entropy and variance & \texttt{EllipsoidProbe.entropy}, \texttt{.number}\\
+Cooling and the disk in Theorem~\ref{thm:bad} & \texttt{EllipsoidProbe.cooling}, \texttt{.disk}\\
+Theorem~\ref{thm:common}, all three limits & \texttt{RowFailure.common}\\
+Uniform excess at every spacing & \texttt{RowRate.both}\\
+Section variance and support bound & \texttt{RowMarginal.parseval\_line}, \texttt{RowStrip.interior}\\
+Disk constant and fitting error & \texttt{RowDisk.formula}, \texttt{RowDisk.robust}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The proof of Corollary~\ref{cor:rational} in Lean works with a finite
+measure on sites near the boundary. It uses translation of the root
+to exclude dense height groups, then successive second differences
+of projected areas to exclude rational axes of zero area. The proof
+above uses the locally finite measure $\mu$ and its surface density
+bound to make the second step directly.
+
+\section*{Research methodology}
+The authors used Generalised Superintelligence's Discovery Engine,
+a model-agnostic AI research system, to develop the mathematical
+arguments, conduct computational experiments, formalize proofs in Lean
+and prepare the manuscript. The research was conducted from
+14 to 18 December 2026. The authors take full responsibility for the
+results and all claims made in this paper.
+
+\clearpage
+\small
+\begin{thebibliography}{99}
+\bibitem{gioev} D. Gioev.
+\href{https://doi.org/10.1155/IMRN/2006/95181}{Szeg\H{o} limit theorem for
+operators with discontinuous symbols and applications to entanglement
+entropy}. Int. Math. Res. Not. \textbf{2006}, Art.~95181 (2006).
+\bibitem{gk} D. Gioev and I. Klich.
+\href{https://doi.org/10.1103/PhysRevLett.96.100503}{Entanglement entropy of
+fermions in any dimension and the Widom conjecture}.
+Phys. Rev. Lett. \textbf{96}, 100503 (2006).
+\bibitem{lss} H. Leschke, A. V. Sobolev and W. Spitzer.
+\href{https://doi.org/10.1103/PhysRevLett.112.160403}{Scaling of R\'enyi entanglement
+entropies of the free Fermi-gas ground state: a rigorous proof}.
+Phys. Rev. Lett. \textbf{112}, 160403 (2014).
+\bibitem{kls} S. Kim, K.-A. Lee and H. Shahgholian.
+\href{https://doi.org/10.3934/dcds.2019234}{Homogenization of the boundary
+value for the Dirichlet problem}. Discrete Contin. Dyn. Syst.
+\textbf{39}, 6843--6864 (2019).
+\bibitem{heat} K.~Kumar and Y.~Shukla.
+\emph{The area term across the thermal crossover of a free Fermi gas}.
+Sections 2--4 and 6 (2026).
+\bibitem{countpair} K.~Kumar and Y.~Shukla.
+\emph{The area term in the entropy of a free Fermi gas}.
+Appendix B (2026).
+\bibitem{spitzer} F. Spitzer.
+\href{https://doi.org/10.1090/S0002-9947-1956-0079851-X}{A combinatorial
+lemma and its application to probability theory}.
+Trans. Amer. Math. Soc. \textbf{82}, 323--339 (1956).
+\bibitem{kl} I. Klich and L. Levitov.
+\href{https://doi.org/10.1063/1.3149497}{Many-body entanglement, a new
+application of the full counting statistics}.
+AIP Conf. Proc. \textbf{1134}, 36--45 (2009).
+\bibitem{zhang} X. Zhang.
+\href{https://doi.org/10.5281/zenodo.23851299}{Optimal cumulant
+inequalities and exact-variance Bennett concentration for Strong
+Rayleigh measures and sector-free polynomials}. Preprint, Theorem 1.3
+(2026).
+\bibitem{ch} H. Casini and M. Huerta.
+\href{https://doi.org/10.1088/1126-6708/2009/03/048}{Remarks on the
+entanglement entropy for disconnected regions}.
+J. High Energy Phys. \textbf{03} (2009), 048.
+\bibitem{abc} C. A. Ag\'on, P. Bueno and H. Casini.
+\href{https://doi.org/10.1007/JHEP08(2021)084}{Is the EMI model a QFT?
+An inquiry on the space of allowed entropy functions}.
+J. High Energy Phys. \textbf{08} (2021), 084.
+\bibitem{ares} F. Ares, J. G. Esteve and F. Falceto.
+\href{https://doi.org/10.1103/PhysRevA.90.062321}{Entanglement of
+several blocks in fermionic chains}. Phys. Rev. A \textbf{90}, 062321 (2014).
+\end{thebibliography}
+\end{document}

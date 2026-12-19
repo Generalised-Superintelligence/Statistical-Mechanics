@@ -1,0 +1,55 @@
+\section{The coefficient and a remainder smaller than area}\label{a:remainder}
+Equations \eqref{eq:area-box-remainder} and \eqref{area-cal-coefficient} give \eqref{a:main} and \eqref{a:local}. The projected measure identity
+$\int_{\partial\Gamma}|n\cdot\nu_p|\ds_p=2|\pi_n\Gamma|$
+identifies the two expressions for $c_\Gamma$. We record a quantitative strengthening, then evaluate the result for convex bodies.
+
+\subsection{Taking the window scale to grow with the body}
+For these $C^2$ boundaries the error in \eqref{a:main} is actually
+\begin{equation}\label{a:better}
+                   O(L^{d-1-\epsilon})\qquad\text{for some }\epsilon>0 .
+\end{equation}
+The exponent may depend on $d,\alpha$ and is not optimized. This bound does not require a rate in the one-dimensional determinant input. The latter identifies the limit of $c_r$, whereas \eqref{eq:area-box-slab-bound} gives the rate along dyadic scales.
+
+To verify this take $0<q<\beta<\min(1,\alpha)$, $\rho=(\beta-q)/(1-q)$. Differentiating the entropy test gives $|h_\alpha'(t)|\le C[t(1-t)]^{\beta-1}$, also at order one for $0<t<1$. Integration gives the $\beta$-H\"older estimate on $[0,1]$. For two masks $E,F$ in a box of side $O(r)$ with $r\ge1$, the difference of their momentum compressions has trace norm at most $p_\Gamma(0)|E\triangle F|$. Hence the ordered eigenvalue differences $d_j$ obey
+$\sum|d_j|\le p_\Gamma(0)|E\triangle F|$ by trace norm variation. This also follows by adding positive and negative parts separately. Equation \eqref{area-cal-unit} gives $\sum |d_j|^q\le C r^d$. Interpolation yields
+\[
+ |S(E)-S(F)|\le C\sum|d_j|^\beta
+       \le C r^d (|E\triangle F|/r^d)^\rho .
+\]
+The same bound holds for $R$ by its Lipschitz bound in measure.
+
+In the window comparison giving \eqref{eq:area-box-tangent}, take $1\le r=o(L)$. The error of the tangent plane in height is $O_A(r^2/L)$ on the rescaled body's physical window. Thus $|E\triangle F|\le C_A r^{d+1}/L$ by integrating over the plane. The normalized Jacobian differs from one by $O_A(r/L)$, and the individual functionals have size $O(r^d)$ by \eqref{area-cal-unit} and \eqref{eq:area-r-deficit}. Integration over the normal strip of width $O(r)$ and multiplication by the box factor $r^{-d}$ give
+\[
+ \left|L^{1-d}H_B(LA;r)-\int_{\partial A}c_r(n_x)\ds_x\right|
+            \le C_A r(r/L)^\rho .
+\]
+Together with \eqref{eq:area-box-uniform} and the uniform dyadic tail for $c_r$, the normalized error is $O(r^{-\delta}+r^{1+\rho}L^{-\rho})$. Choose $r$ dyadic within a factor two of $L^{\rho/(1+\rho+\delta)}$. This proves \eqref{a:better} with $\epsilon=\rho\delta/(1+\rho+\delta)$. The geometric expansion after \eqref{eq:area-box-geometric} also has normalized error $O(1/L)$ by \eqref{eq:area-box-small-deficit}. Thus the power improvement holds for the full two-term expansion.
+
+\subsection{Geometry for convex bodies}
+If $A$ is convex, its deficit along a ray of length $\ell$ is $\min(t,\ell)$ for $t>0$. The finite part is
+\[
+ \int_0^\infty \frac{\min(t,\ell)-t\1_{\{t<1\}}}{t^2}\,\dd t=1+\log\ell .
+\]
+For a quantitative bound, write $P$ for the orthogonal projection
+of $A$ on the transverse hyperplane and fix an interior parallel
+segment of length $b>0$. For $0<t<b$, contraction of $P$ by
+$1-t/b$ about the projected segment leaves only chords of length
+at least $t$ in the contracted set, by convexity. Thus
+$|\{y\in P:\ell(y)<t\}|\le d|P|t/b$ for all $t>0$.
+The logarithm is integrable. Moreover the deficit differs from
+$t|P|$ by at most $d|P|t^2/b$, so that truncating the centered
+integral at $1/L$ costs at most $d|P|/(bL)$. Projection to $\nu_p^\perp$ has two sheets on the spatial boundary and Jacobian $a=|n_x\cdot\nu_p|$. Thus the spatial finite part contributes $(K_d b_\alpha/4)\int a(1+\log\ell_A)$, integrated against $\ds_x\ds_p$. Projection in the other direction converts the first integral of \eqref{a:local} to half a surface integral. The two constant terms proportional to $\int a$ cancel, giving
+\begin{equation}\label{a:convex}
+ \frac{S(LA)}{L^{d-1}}=\frac{K_d}{4}\int_{\partial A}\!\int_{\partial\Gamma}
+    a\,[b_\alpha\log(L\ell_A m_\Gamma a)+c_\alpha]\,\ds_p\,\ds_x
+            +O(L^{-\epsilon}).
+\end{equation}
+The expression is invariant under exchange of position and momentum as required by Fourier singular values. The term $\log a$ comes from the width of a slab measured along an oblique line. Dropping it preserves the leading logarithm and changes the coefficient under investigation. This finishes Theorem~\ref{a:area}. \hfill$\square$
+
+\subsection{Separated spatial regions}
+For fixed bounded finite-perimeter $A_1,A_2$ at positive distance, Proposition~\ref{a:mixed} with empty conditioning gives
+\[
+ S(LA_1)+S(LA_2)-S(L(A_1\cup A_2))
+    =L^{d-1}\frac{K_db_\alpha}{2}I(A_1,A_2)+O(L^{d-1-\delta}).
+\]
+A constant rescaling arranges separation one. Adding finitely many mutually separated regions yields the sum over unordered pairs at this order, since $I$ is additive over disjoint unions in either argument. The same argument works with a compact $C^2$ Fermi surface of several components. The slab computation in Section~\ref{area-calibration} used convexity to make each momentum fiber a single interval. Section~\ref{a:dual} derives the absolute formula without convexity.

@@ -1,0 +1,146 @@
+\section{A uniform estimate for a mixed entropy difference}
+For any trace test $f$ vanishing at zero write $S_f(D)=\TC f(C_D)$ when finite. For disjoint $X,Y,Z$ define, using juxtaposition for union,
+\[
+ J_f(X,Y\mid Z)=S_f(XZY)+S_f(Z)-S_f(XZ)-S_f(ZY).
+\]
+Set
+\begin{align}
+ \Ufun(f)&=\int_0^1 \frac{f(u)-(1-u)f(0)-uf(1)}{u(1-u)}\,\dd u,\label{a:U}\\
+ I(X,Y)&=\int_{\partial\Gamma}\ds_p\int_{\nu_p^\perp}\dd y
+ \int_{X_{\nu_p,y}}\!\dd s\int_{Y_{\nu_p,y}}\!\frac{\dd t}{(s-t)^2}.\label{a:I}
+\end{align}
+The substitution $u=1/(1+e^v)$ gives $\Ufun(h_\alpha)=\pi^2 b_\alpha$ by integrating $\log(1+e^{-v})$ on the positive half-line. Also $\Ufun(f_z)=\log(1+z)/(1+z)$ for $f_z(u)=u/(1+zu)$, $z>-1$.
+
+\begin{proposition}\label{a:mixed}
+Suppose $X,Y,Z$ lie in a fixed ball, each has perimeter bounded by a fixed constant, and $\operatorname{dist}(X,Y)\ge1$. Their boundaries may touch $Z$. There are $\delta>0$ and $C<\infty$ independent of the three sets such that, for $r\ge1$,
+\begin{equation}\label{a:power}
+ \left|r^{1-d}J_{h_\alpha}(rX,rY\mid rZ)
+ +\frac{K_d b_\alpha}{2}I(X,Y)\right|\le C r^{-\delta}.
+\end{equation}
+In particular the mixed difference of $B=S-R$ is $O(r^{d-1-\delta})$. No convexity of $\Gamma$ is needed for this proposition. A bounded open momentum set with compact one-sided $C^2$ boundary suffices.
+\end{proposition}
+Here perimeter can be taken to mean total variation of the indicator. We use only the translation bound $\|\1_E(\cdot+w)-\1_E\|_1\le C|w|$, and finite interval sections almost everywhere in each direction. These follow by approximation with smooth functions and the one-dimensional slicing property of bounded variation. For the latter, convolve the indicator with smooth approximate identities. The integrals over parallel lines of their line variations are uniformly bounded by total variation. A subsequence converges in $L^1$ on almost every line. Lower semicontinuity and Fatou then give finite line variation almost everywhere. A bounded indicator with this property on a line equals a finite union of intervals up to null sets.
+
+\subsection{Why use two copies?}
+Work in the scaled coordinates, with $P_r=\1_\Gamma(-i\nabla/r)$ and its two-copy version $P_r^{(2)}$. Let
+\[
+ M_1=\operatorname{diag}(M_{XZY},M_Z),\qquad
+ M=\operatorname{diag}(M_{XZ},M_{ZY}).
+\]
+Choose a smooth planar rotation $W(x)$ equal to the identity on $X$ and a quarter turn on $Y$, with $W-I$ supported in a fixed ball. All derivatives are bounded uniformly in the sets. For example convolve the indicator of the $1/3$-neighbourhood of $Y$ with a smooth probability density supported in the ball of radius $1/6$ and multiply by $\pi/2$ to obtain the angle. Then $W M_1 W^*=M$, including on $Z$. Write
+\[
+ A_r=W M_1 P_r^{(2)} M_1 W^*,\qquad B_r=M P_r^{(2)} M,\qquad
+ A_r-B_r=M[W,P_r^{(2)}]W^* M .
+\]
+Thus the mixed trace is $\TC(f(A_r)-f(B_r))$. This identity removes any singularity from narrow gaps between the conditioning set and the marked sets.
+
+For every $0<q\le1$ the commutator satisfies
+\begin{equation}\label{a:schatten}
+ \sum_j s_j([W,P_r^{(2)}])^q\le C_q r^{d-1},
+\end{equation}
+where $s_j$ denotes singular values. In momentum space its entries, up to a fixed Fourier factor, are
+\[
+ \widehat{(W-I)}(\xi-\eta)
+     [\1_{r\Gamma}(\eta)-\1_{r\Gamma}(\xi)].
+\]
+Partition both variables into unit cubes. For a fixed integer cube displacement $m$ the number of nonzero pairs is $O(r^{d-1}(1+|m|)^d)$. Indeed a contributing cube is within distance $O(1+|m|)$ of the boundary. Use the tubular volume bound for thickness below $c r$ and a bounding ball otherwise. Each block is the difference of two one-sided restrictions of a smooth kernel. On a slightly enlarged cube pair all derivatives of the latter are $O_N((1+|m|)^{-N})$ for every $N$. A smooth cutoff and a Fourier series on the enlarged pair give a sum of rank-one operators with rapidly decreasing coefficients in both Fourier indices and $m$. Their factor vectors have uniformly bounded norms, also after restriction. Sum the $q$-th powers using the Schatten inequality $\|D+E\|_q^q\le\|D\|_q^q+\|E\|_q^q$ for $q\le1$. This proves \eqref{a:schatten} and in particular trace class. The same estimate holds for $A_r-B_r$.
+
+Let $\xi_r(u)$ be the eigenvalue count of $A_r$ above $u$ minus that of $B_r$, multiplied by $r^{1-d}$. For intervals $J\subset[0,1]$,
+\begin{equation}\label{a:ss}
+ \int_J|\xi_r(u)|\,\dd u\le C_q |J|^{1-q}.
+\end{equation}
+Split the self-adjoint perturbation at singular value $|J|$. Its large part changes a count by at most its rank. The integral for the small part is at most its trace norm, by splitting into positive and negative parts and using monotonicity. Finite compressions and Fatou give the same bound for compact operators. Equation \eqref{a:schatten} gives \eqref{a:ss}. The normalized mixed trace is $\int f'(u)\xi_r(u)\dd u$ for the tests below. This follows from the counting formula on each spectrum, using the finite traces. Similarly,
+$\Ufun(f)=-\int_0^1 f'(u)\log(u/(1-u))\dd u$ by integration by parts.
+
+\subsection{A one-dimensional inverse and its regularity}
+Let $H_+$ and $H_-$ denote projections onto positive and negative real frequencies on a line. Use $H_{\pm,E}=M_E H_\pm M_E$. On a finite union $E$ of bounded intervals $[a_i,b_i]$ set
+\[
+ \psi_E(s)=\sum_i\log\left|\frac{s-a_i}{s-b_i}\right|,\qquad
+ V_E=\exp\!\left(-\frac{i\log(1+z)}{2\pi}\psi_E\right),\quad z>-1.
+\]
+Then
+\begin{equation}\label{a:inverse}
+ f_z(H_{+,E})=(1+z)^{-1} V_E H_{+,E} V_E^* .
+\end{equation}
+Complex conjugation gives the $H_-$ version. For completeness, the Cauchy transform $\mathcal C g(w)=(2\pi i)^{-1}\int_E g(t)/(t-w)\,\dd t$ has boundary values on $E$ equal to $H_{+,E}g$ and $H_{+,E}g-g$ from above and below. This is the Fourier projection formula, obtained first by the Poisson kernel. With $l=\log(1+z)$ and $D=\exp(-l\mathcal C\1_E)$ one has $D_-=e^l D_+$ on $E$ and $D_+=e^{-l/2}V_E$. Both $D,D^{-1}$ are bounded by the Poisson bound on the real part of $\mathcal C\1_E$. For a smooth test $v$ supported in the interiors take $F=D\mathcal C(v/D_-)$. Its jump $g$ satisfies $(1+z)F_+-F_-=v$. Cauchy's formula gives $F=\mathcal C g$ by shrinking small circles around the endpoints, where $F$ stays bounded, and using decay at infinity. Hence $g+zH_{+,E}g=v$ and $H_{+,E}g=F_+$ gives \eqref{a:inverse}. Use density for the extension.
+
+Here is the quantitative regularity that makes the boundary approximation summable. For a unit vector $\nu$ put $P_{\nu,t}=\1_{\{\xi\cdot\nu<-t\}}(-i\nabla)$, and
+\[
+ Q_{E,\nu,t}=M_E P_{\nu,t}M_E,\qquad
+ D_z=1+|z|+(1+z)^{-1}.
+\]
+On lines parallel to $\nu$ this compression is a modulated $H_{-,E}$, so
+\begin{equation}\label{a:realres}
+ (I+zQ_{E,\nu,t})^{-1}
+ = I-\frac{z}{1+z}\overline{V_E} Q_{E,\nu,t} V_E .
+\end{equation}
+The phase uses the line section at the given transverse point and is extended off the section by the same logarithmic formula. It has unit modulus, and its argument is a constant times the directional Hilbert transform of $\1_E$. This description follows by integrating the principal value of $1/(s-u)$ over the component intervals.
+
+For fixed support and perimeter bounds as in Proposition~\ref{a:mixed}, take a masked constant vector and apply any fixed finite number of the following operations. These are multiplication by the masks, by $W,W^*$ or their entries, application of $P_{\nu,t}$, or the resolvents in \eqref{a:realres}. The resulting vector $v$ satisfies
+\begin{equation}\label{a:regular}
+ \|v\|_2+\|v\|_4+\|v\|_{H^\sigma}\le C D_z^m
+\end{equation}
+for some $\sigma>0$ and finite $m$, uniformly in $t,\nu$ and all masks. The constants can depend on the number of operations. The statement applies to all unions used here.
+
+Indeed the half-space projections are bounded on $L^4$ uniformly by modulation, rotation, Fubini and the $L^4$ bound for the Hilbert transform. They preserve every $L^2$ translation difference estimate. For each indicator the $L^2$ norm of a translation difference is $O(|w|^{1/2})$. This bound holds for its directional Hilbert transform by the $L^2$ contraction property, and for the corresponding phase with an extra factor $C|\log(1+z)|$ by the Lipschitz bound on the exponential of a purely imaginary number. Interpolating with boundedness of the phase or indicator gives a translation difference in $L^4$ of size $O(D_z |w|^{1/4})$. The product rule and H\"older with $L^4,L^4$ thus preserve an $L^2$ translation bound with exponent $1/4$. Smooth multipliers obey the same bound. By \eqref{a:realres} the entire finite product has this property with polynomial dependence on $D_z$. Integrating the squared differences with weight $|w|^{-d-2\sigma}$ gives \eqref{a:regular} for any $0<\sigma<1/4$. The bound has no dependence on the number or length of the intervals on individual lines.
+
+\subsection{Trace at a tangent plane, with a power error}
+For real $z>-1$ write $R_A=(I+zA_r)^{-1}$, $R_B=(I+zB_r)^{-1}$. The resolvent identity gives
+\[
+ f_z(A_r)-f_z(B_r)=R_A M [W,P_r^{(2)}] W^* M R_B .
+\]
+Write $V_r=W^* M R_B R_A M$ and $D_r=[W,P_r^{(2)}]$. Cyclicity gives $\TC V_r D_r$. Let $e_{k,j}(x)=e^{ir k\cdot x}e_j$ where $e_j$ are the two coordinate vectors. With inner products linear in the second variable,
+\begin{equation}\label{a:planes}
+ r^{1-d}\TC V_r D_r
+  =\frac{r}{(2\pi)^d}\int_{\RR^d}
+      \sum_{j=1}^2\langle V_r^* e_{k,j},D_r e_{k,j}\rangle\,\dd k .
+\end{equation}
+The two end masks in $V_r$ make the first vector square integrable with norm at most $C D_z^2$. To justify the identity, insert Fourier cutoffs on both sides of $V_r D_r$. The two factors acting on a bounded frequency window are Hilbert--Schmidt with the displayed plane-wave columns and Fourier normalization, as is checked by Fourier inversion on bounded tests. Their pairing gives the truncated integral. Remove the cutoffs by trace class and the following decay bound.
+
+After removing $e^{ir k\cdot x}$, $P_r$ becomes $P_{r,k}$ with multiplier $\1_\Gamma(k+\xi/r)$. The commutator vector becomes
+\[
+   \big(\1_\Gamma(k)-P_{r,k}^{(2)}\big)(W-I)e_j .
+\]
+Its norm is at most $C_N(1+r\,\operatorname{dist}(k,\partial\Gamma))^{-N}$ for each $N$, by Fourier decay of the smooth compact multiplier. In a fixed tubular neighbourhood write $k=p+t\nu_p/r$ with Jacobian $r^{-1}(1+O(|t|/r))$ against $\ds_p\dd t$. The exterior of this tube is negligible to any prescribed inverse power of $r$. The Jacobian error costs $O(D_z^2/r)$.
+
+We compare the demodulated expression with the one using $P_{\nu_p,t}$ instead of $P_{r,k}$. Denote the latter expression by $F(p,t)$, taking the sum over $j$. It obeys the same rapid bound in $t$. The replacement error before integration is estimated for $|t|\le r^\eta$, where $\eta>0$ will be chosen small. For $v$ of bounded support satisfying \eqref{a:regular}, the Fourier transform is bounded by $C D_z^m$ from the $L^1$ norm. On $|\xi|\le r^\theta$, with $\eta<\theta=1/(2(d+1))$, a disagreement in the two multipliers requires
+\[
+ |t+\nu_p\cdot\xi|\le C r^{2\theta-1}.
+\]
+This follows by Taylor expansion of signed distance. The strip in this ball has volume at most $C r^{(d+1)\theta-1}$. On the exterior use the $H^\sigma$ bound. It follows that
+\[
+ \|(P_{r,k}-P_{\nu_p,t})v\|_2
+ \le C D_z^m (r^{-1/4}+r^{-\theta\sigma}).
+\]
+This applies directly to $(W-I)e_j$. For $V_r^* e_{k,j}$, telescope the products with the tangent factors on the input side. At a resolvent use
+\[
+ (I+zT_r)^{-1}-(I+zT_0)^{-1}
+ =z(I+zT_r)^{-1}(T_0-T_r)(I+zT_0)^{-1}.
+\]
+Every input reaching a changed projection has bounded support because of the inner mask. It satisfies \eqref{a:regular} since the limiting rotated resolvent is the conjugate by $W$ of two scalar resolvents. On the output side only operator norms are needed. We get a common power gain with a polynomial cost in $D_z$. Choose $\eta<\theta\sigma/2$ and integrate over $|t|\le r^\eta$, using rapid decay outside. For some $\kappa>0$ and finite $m'$,
+\begin{equation}\label{a:flattrace}
+ r^{1-d}J_{f_z}(rX,rY\mid rZ)=
+ (2\pi)^{-d}\int_{\partial\Gamma}\ds_p\int_\RR F(p,t)\dd t
+ +O(D_z^{m'}r^{-\kappa}).
+\end{equation}
+This step uses the regularity of the limiting inverse only. No uniform bound on a curved Fourier projection on $L^4$ is assumed.
+
+\subsection{Computing the line trace with conditioning}
+For each normal $\nu=\nu_p$ split coordinates into $y+s\nu$. The tangent projection acts on each line as $e^{-its}H_- e^{its}$. All the masks and $W$ commute with this modulation. Thus the two tangent vectors in the pairing defining $F(p,t)$, restricted to a line and multiplied by $e^{its}$, are the corresponding zero-shift operators acting on $e^{its}e_j$. Their pairing is integrable in $t,y$. The commutator acting on this plane wave has rapid decay in $|t|$, uniformly by smoothness in $s$ of the compactly supported entries of $W-I$. The other vector is bounded by $C D_z^2$ and vanishes outside a bounded set of $y$.
+
+On a line $[W,H_-]$ is trace class. On a bounded square its kernel off the diagonal is a smooth divided difference extending across the diagonal. Outside a larger square one coordinate lies in a fixed bounded interval and the other is at least twice as far from the origin. Expanding $1/(s-u)$ in powers of the smaller coordinate divided by the larger gives summable rank-one norms by the geometric ratio and square integrability of $1/u$ at infinity. We can therefore use the one-dimensional version of the Fourier cutoff argument in \eqref{a:planes}. The $t$ integral gives $2\pi$ times the trace on each line. In particular we are taking no Hilbert-space trace of the entire direct integral of tangent operators.
+
+On almost every line the desired trace is the difference of $f_z$ applied to the two rotated and unrotated compressions of $H_-$. This difference is trace class by the resolvent identity. For the calculation conjugate by complex conjugation to use $H_+$, since all spatial matrices are real and the trace is real. Use the notation $X,Y,Z$ for the line sections in this paragraph. First restrict the difference to closed subintervals of their interiors, staying away from the finitely many endpoints of the masks. On each common diagonal block the distributional identity terms cancel. The singular kernels from \eqref{a:inverse} have a removable difference since their matrix multipliers agree at equal arguments. Thus we may integrate the trace of the resulting smooth diagonal, for instance by a smooth extension and an absolutely summable Fourier expansion on each restricted square. Exhaustion gives the full trace by trace-class continuity under strongly convergent cutoffs.
+
+In that diagonal the term from differentiating $W$ on $Z$ has trace zero since $\operatorname{tr}(W'W^*)=0$. On $X,Y$ the rotation is constant. The phase derivative in \eqref{a:inverse}, times the singular kernel $i/(2\pi(s-u))$, contributes $\log(1+z)/(4\pi^2(1+z))$ times the signed sum of the derivatives of $\psi$. On $Z$ this sum is zero by additivity of $\psi$ in indicators. On $X$ it is $\psi_Y'$, and on $Y$ it is $\psi_X'$. The two integrals agree and each equals
+\[
+ -\int_X\dd s\int_Y\frac{\dd u}{(s-u)^2}.
+\]
+This calculation works unchanged if a component of $Z$ touches an endpoint of either set. Separation of $X$ and $Y$ keeps the final integral bounded.
+
+Consequently the functional
+\begin{equation}\label{a:error}
+ \mathcal L_r(f)=r^{1-d}J_f(rX,rY\mid rZ)+
+               \frac{K_d}{2\pi^2}\Ufun(f)I(X,Y)
+\end{equation}
+satisfies $|\mathcal L_r(f_z)|\le C D_z^{m'}r^{-\kappa}$ for all real $z>-1$. For tests with $f(0)\ne0$ subtract that constant before taking any trace. The uniform spectral estimate \eqref{a:ss} applies also to \eqref{a:error} by the logarithmic density for $\Ufun$. The next section passes this estimate to $h_\alpha$ with a positive power gain. This completes the proof of Proposition~\ref{a:mixed} subject to that reduction. \hfill$\square$
